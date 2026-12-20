@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Baufeldplaner – Testseite</title>
+<style>
+body{font:18px/1.5 Segoe UI,Arial,sans-serif;margin:24px;max-width:640px}
+h1{font-size:28px;margin:0 0 16px}
+#status{display:inline-block;padding:14px 20px;color:#fff;background:#666;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Baufeldplaner – Testseite</h1>
+<p>Wenn du das liest, öffnet sich die Seite wie eine Website.</p>
+<p id="status">Prüfe Fassung …</p>
+<p>Grün mit „Fassung 9“: Versionsprüfung über ownCloud funktioniert auch von GitHub aus.<br>
+Rot: Das Versionsbild aus ownCloud ließ sich nicht laden.</p>
+<script>
+(function () {
+  var p = document.getElementById('status');
+  var img = new Image();
+  img.onload = function () {
+    p.textContent = 'Aktuelle Fassung laut ownCloud: ' + img.naturalWidth + ' (erwartet: 9)';
+    p.style.background = img.naturalWidth === 9 ? '#1e7a3c' : '#b36b00';
+  };
+  img.onerror = function () {
+    p.textContent = 'Versionsbild aus ownCloud nicht geladen.';
+    p.style.background = '#b3261e';
+  };
+  img.src = 'https://cloud.nesseler.de/owncloud/index.php/s/5tmgspL2uQdZjZU/download?path=%2F&files=version.png&t=' + Date.now();
+})();
+</script>
+</body>
+</html>
