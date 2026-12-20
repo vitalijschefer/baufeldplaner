@@ -2,6 +2,56 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<style id="bfp-sperre-css">
+#bfpSperre{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;
+  background:#f4f6f8;font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#1b2a38}
+#bfpSperre .k{max-width:460px;margin:16px;padding:28px 32px;background:#fff;border:1px solid #d5dde5;border-radius:8px}
+#bfpSperre h2{margin:0 0 8px;font-size:22px}
+#bfpSperre p{margin:0 0 16px}
+#bfpSperre button,#bfpSperre a.b{display:inline-block;min-height:44px;padding:10px 20px;border:0;border-radius:6px;
+  background:#c8102e;color:#fff;font:inherit;cursor:pointer;text-decoration:none}
+#bfpSperre small{display:block;margin-top:16px;color:#52677d}
+</style>
+<script id="bfp-sperre">
+// Startsperre der Web-Fassung: Planer erst freigeben, wenn version.png im ownCloud diese Fassung bestätigt.
+(function(){
+  var NR=10, BILD='https://cloud.nesseler.de/owncloud/index.php/s/5tmgspL2uQdZjZU/download?path=%2F&files=version.png', WEB='https://vitalijschefer.github.io/baufeldplaner/', FASSUNG='i · 2026.12.17', fertig=false;
+  window.BFP_WEB_NR=NR;
+  function tasten(e){ if(document.getElementById('bfpSperre')){ e.stopImmediatePropagation(); } }
+  addEventListener('keydown',tasten,true);
+  function zeigen(titel,text,knopf,aktion){
+    var s=document.getElementById('bfpSperre'); if(!s) return;
+    s.innerHTML='<div class="k"><h2></h2><p></p>'+(knopf?'<button type="button"></button>':'')+
+      '<small>Baufeldplaner '+FASSUNG+' \u00b7 Ver\u00f6ffentlichung '+NR+'</small></div>';
+    s.querySelector('h2').textContent=titel; s.querySelector('p').textContent=text;
+    if(knopf){ var b=s.querySelector('button'); b.textContent=knopf; b.onclick=aktion; }
+  }
+  function neuLaden(){
+    if(location.href.indexOf(WEB)===0){ location.replace(WEB+'?v='+Date.now()); }
+    else { location.href=WEB; }
+  }
+  function ergebnis(w){
+    if(fertig) return; fertig=true;
+    var los=function(){
+      if(w===null){
+        zeigen('Keine Verbindung','Die Fassung des Baufeldplaners kann nicht gepr\u00fcft werden. Bitte Internetverbindung pr\u00fcfen.','Erneut pr\u00fcfen',function(){location.reload();});
+      } else if(w>NR){
+        zeigen('Neue Fassung verf\u00fcgbar','Diese Fassung ist veraltet. Bitte den Baufeldplaner \u00fcber den Link neu \u00f6ffnen.','Neue Fassung laden',neuLaden);
+      } else {
+        var s=document.getElementById('bfpSperre'); if(s) s.remove();
+        removeEventListener('keydown',tasten,true);
+      }
+    };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',los); else los();
+  }
+  var img=new Image();
+  img.onload=function(){ ergebnis(img.naturalWidth); };
+  img.onerror=function(){ ergebnis(null); };
+  setTimeout(function(){ ergebnis(null); },10000);
+  img.src=BILD+'&t='+Date.now();
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Baufeldplaner</title>
 <style id="lib-leaflet-css">/* leaflet-1.9.4.min.css, eingebettet 04.12.2026 (vorher CDN) */
@@ -6497,6 +6547,7 @@ body.lb.lb-schwebend.fd-fahrer{--lb-links:12px}
 </style>
 </head>
 <body>
+<div id="bfpSperre"><div class="k"><h2>Fassung wird geprüft …</h2></div></div>
 <div class="rahmen">
   <nav class="navi" aria-label="Arbeitsschritte">
     <div class="marke"><span class="marke-zeichen" id="markeZeichen"></span><span class="marke-text"><b>nesseler</b><span>Baufeldplaner</span></span></div>
