@@ -62,6 +62,43 @@ main{display:block}section{position:relative;top:0;margin-bottom:8px}#display{he
 @media(max-width:365px){header small,header svg{display:none}header h1{white-space:nowrap;font-size:16px}#plan{height:185px}#options small{font-size:12px}}
 @media(max-height:520px) and (min-width:650px){main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:5px;padding:5px}
 section{position:sticky;top:0}header small,header svg{display:none}header{padding:3px 8px}#plan{height:170px}#display{height:max(140px,calc(100svh - 202px))}.pad{padding:6px}#hint{font-size:12px}button{min-height:36px}.sp{margin-top:6px}}
+body.setup #view,body.setup #switch,body.setup #endSetup,body:not(.setup) #room{display:none}
+body.setup main{display:block;max-width:880px}
+body.setup aside{display:grid;grid-template-columns:1fr 1fr}
+body.setup #room{grid-column:1;grid-row:1;padding:20px}
+body.setup #drawing{grid-column:2;grid-row:1;padding:20px}
+body.setup aside>details{grid-column:1/-1}
+body.setup #plan{height:275px}
+body.setup #room input{min-height:47px;font-weight:600}
+#extras{padding:10px 0;border:none}
+#extras summary{font-size:13px;font-weight:600;color:#466370}
+#startCam,#record{font-size:17px;min-height:52px}
+#record:disabled{opacity:1;color:#4f6970;background:#e6eeef;border-color:#d6e5e6}
+#record.locked,#stepbar .active{color:white;background:#096ac6}
+#msg.locked{background:#005eae}
+#hint{line-height:1.45}
+#snap[aria-pressed=true]{background:#e8f4ff;border:1px solid #9bc9ef;color:#075b9c}
+#cameraTools .row{flex-wrap:wrap}
+#lens{flex:1 1 130px}
+#sensors{background:var(--green);color:white}
+#camInfo{max-width:900px;margin:6px auto}
+#room .modeChoice{display:flex;align-items:center;gap:8px;margin-top:8px}
+#room .modeChoice input{width:20px;min-height:20px;height:20px;accent-color:var(--green)}
+#distances{color:#00634e;font-weight:650;font-variant-numeric:tabular-nums}
+#roomIntro{font-size:14px}
+@media(max-width:760px){
+ body.setup aside{display:flex;flex-direction:column}
+ body.setup #room{order:-1;padding:14px}
+ body.setup #drawing{padding:12px}
+ body.setup #plan{height:210px}
+ body.measuring #display{height:clamp(195px,calc(100svh - 335px),570px)}
+ body.measuring header small,body.measuring #pack{display:none}
+ #record{min-width:105px}#hint{font-size:14px}
+}
+@media(max-height:520px) and (min-width:650px){
+ body.measuring #display{height:max(140px,calc(100svh - 210px))}
+ #record{min-height:40px}
+}
 </style>
 <!-- Three.js and GLTFLoader
 The MIT License
@@ -87,14 +124,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 -->
 </head>
-<body>
+<body class="setup">
 <header><svg viewBox="0 0 36 36"><path d="M4 13V5h8m12 0h8v8M4 23v8h8m12 0h8v-8M18 1v34M10 18h16"/><circle cx="18" cy="18" r="6"/></svg>
-<div class="grow"><h1>Büro-AR</h1><small>Lokaler Versuch · Innenecke</small></div>
-<button id="pack">Handy-Datei</button><button id="switch">Handykamera</button></header>
+<div class="grow"><h1>Büro-AR</h1><small>Stationierung · Innenecke</small></div>
+<button id="pack">Handy-Datei</button><button id="endSetup">Maße</button><button id="switch">Handykamera</button></header>
 <div class="warn" id="boot">Büro-AR lädt … Bleibt dieser Hinweis stehen, öffne die heruntergeladene HTML-Datei direkt im Browser. Eine Cloud-Vorschau kann die Anwendung blockieren.</div>
+<div id="camInfo" class="warn" role="status" hidden></div>
 <main>
 <section id="view">
-<div id="camInfo" class="warn" role="status" hidden></div>
 <div id="stepbar" aria-label="Messfolge"></div>
 <div id="display">
 <video id="video" playsinline muted autoplay hidden></video>
@@ -108,11 +145,12 @@ THE SOFTWARE.
 <p id="cameraHelp"></p>
 </div>
 <div id="hint" role="status"></div>
-<div class="row sp"><button id="back">Zurück</button><button id="aim" class="grow">Zur Marke</button><button id="record" class="primary grow">1 setzen</button><button id="reset">Neu</button></div>
-<div class="row sp" id="shortcuts"><button id="demo" class="grow">Beispiel durchrechnen</button><button id="goRoom">Wände eintragen</button></div>
+<div class="row sp"><button id="back">Zurück</button><button id="aim" class="grow">Zur Marke</button><button id="record" class="primary grow">Setzen</button><button id="snap" aria-pressed="true">Fang an</button><button id="reset">Neu</button></div>
+<p id="distances" hidden></p>
+<div class="row sp" id="shortcuts"><button id="demo" class="grow">Beispiel durchrechnen</button></div>
 <div id="treeShortcuts" class="row sp" hidden><button class="grow primary" id="seeTrees">Paket ansehen</button><button id="zoomPack" hidden>4× Zoom</button><button id="editTrees">Baumauswahl</button></div>
 <div class="row sp" id="review" hidden><button id="goResults" class="grow">Standorte vergleichen</button><button class="grow primary" id="ar">Modell zeigen</button></div>
-<label class="row sp"><input type="checkbox" id="guides" checked style="min-height:18px;width:18px;height:18px;accent-color:#00695a">Peilmarken im Modellbild anzeigen</label>
+<label id="guideRow" class="row sp"><input type="checkbox" id="guides" checked style="min-height:18px;width:18px;height:18px;accent-color:#00695a">Peilmarken im Modellbild anzeigen</label>
 <p class="warn" id="error" role="alert" hidden></p>
 </div>
 </section>
@@ -130,22 +168,30 @@ THE SOFTWARE.
 <div id="check" hidden>
 <button id="preview" class="full primary sp">Standort übernehmen und Modell zeigen</button>
 <h2 class="sp">Laservergleich</h2>
-<p>Horizontale Abstände zu den vier Marken. Laserwert in Metern eintragen. Abweichung in cm.</p><div id="laser"></div>
+<p>Horizontale Abstände zu den Messpunkten. Laserwert in Metern eintragen. Abweichung in cm.</p><div id="laser"></div>
 </div>
 </div>
-<details id="room" open><summary>1 · Wände und Peilmarken</summary>
-<p>Die Wände bilden eine 90°-Innenecke. Alle Maße in Metern ab der gemeinsamen Ecke. Markierungen auf der Wand reichen, wenn die Enden verdeckt sind.</p>
+<div id="room"><h2 style="font-size:20px">1 · Maße der Innenecke</h2>
+<p id="roomIntro">Beide Wände ab der gemeinsamen 90°-Ecke messen. Die Höhe vom Boden bis zur Kameralinse eintragen.</p>
 <div class="grid sp">
-<label>Wand A · links<input id="a" inputmode="decimal" value="5"></label>
-<label>Wand B · rechts<input id="b" inputmode="decimal" value="4"></label>
-<label>Marke 2 auf A<input id="gapA" inputmode="decimal" value="1,5"></label>
-<label>Marke 3 auf B<input id="gapB" inputmode="decimal" value="1,5"></label>
+<label>Wand A · links (m)<input id="a" inputmode="decimal" value="5" enterkeyhint="next"></label>
+<label>Wand B · rechts (m)<input id="b" inputmode="decimal" value="4" enterkeyhint="next"></label>
 </div>
-<p>1 und 4 liegen an den äußeren Enden der angegebenen Strecken. Mit beiden Zwischenmaßen auf 0 wird die gemeinsame Ecke zweimal angepeilt.</p>
-<div class="grid sp"><label>Höhe der Linse<input id="hold" inputmode="decimal" value="1,55"></label><label>Bildwinkel quer (°)<input id="fov" inputmode="decimal" value="62"></label></div>
-<button id="apply" class="primary full sp">Grundriss übernehmen</button><p class="warn" id="roomError" hidden></p>
+<label class="sp">Linsenhöhe (m)<input id="hold" inputmode="decimal" value="1,55" enterkeyhint="done"></label>
+<details id="extras"><summary>Weitere Einstellungen</summary>
+<label class="modeChoice"><input type="checkbox" id="four">Vier getrennte Messpunkte</label>
+<div id="separate" class="grid sp" hidden>
+<label>Marke 2 auf A (m)<input id="gapA" inputmode="decimal" value="0"></label>
+<label>Marke 3 auf B (m)<input id="gapB" inputmode="decimal" value="0"></label>
+</div>
+<label class="sp">Horizontaler Bildwinkel (°)<input id="fov" inputmode="decimal" value="62"></label>
 </details>
-<details id="model" open><summary>2 · GLB und Position</summary>
+<p class="warn" id="roomError" hidden></p>
+<button class="primary full" id="startCam">2 · Kamera starten</button>
+<p id="sequence"></p>
+<button id="simulate" class="full sp">Ohne Kamera üben</button>
+</div>
+<details id="model"><summary>Modell und Position · <span id="currentModel">Prüftisch</span></summary>
 <div class="row sp"><button class="grow" id="load">GLB öffnen</button><button id="restore">Prüftisch</button></div>
 <input type="file" id="file" accept=".glb,model/gltf-binary" hidden>
 <div id="trees" hidden>
@@ -176,12 +222,12 @@ THE SOFTWARE.
 <button id="position" class="primary full sp">Position übernehmen</button>
 <p class="warn" id="modelError" hidden></p>
 </details>
-<details><summary>3 · Test im Büro</summary>
+<details><summary>Hinweise zum Bürotest</summary>
 <p>Die Beispielmaße sind frei gewählt. Im Büro die Strecken ab der Innenecke messen, Marken mit Klebeband kennzeichnen und die Höhe bis zur Kameralinse eintragen.</p>
 <p>„Handy-Datei“ speichert Grundriss und GLB in einer neuen HTML-Datei zum Übertragen. Die Datei enthält das Modell. Die Berechnung läuft lokal.</p>
-<p>„Handykamera“ antippen und Kamera freigeben. Falls angeboten, „Sensoren freigeben“ antippen. Die Rückkamera wählen und das Handy am selben Standort aufrecht halten. Die vier Marken mit der Mittellinie in Reihenfolge anpeilen. Beim Zielen zählt die Richtung, nicht die Höhe der Marke.</p>
-<p>Die beiden Öffnungswinkel können zwei Lösungen ergeben. Prüfe den Schwenk von 2 zu 3 und die Laserentfernungen. Tippe auf den passenden Standort. Ein kleiner Winkelfehler ist kein Genauigkeitsnachweis.</p>
-<p>Für die Überlagerung den horizontalen Bildwinkel des sichtbaren Kamerabilds eintragen. Die gestrichelten Linien müssen beim Drehen auf den Marken liegen. Der Bildwinkel hat keinen Einfluss auf die Stationierung.</p>
+<p>„Kamera starten“ antippen und Kamera und Sensoren freigeben. Vom selben Standort langsam von links nach rechts schwenken. Die blaue Linie zeigt den Kantenvorschlag. Nur bei passender Kante „Setzen“ antippen. Grün bestätigt die gespeicherte Richtung. Falls die Kante zu wenig Kontrast hat, „Fang an“ antippen und manuell zielen.</p>
+<p>Bei vier Messpunkten können die beiden Öffnungswinkel zwei Lösungen ergeben. Prüfe den Schwenk von 2 zu 3 und die Laserentfernungen. Tippe auf den passenden Standort. Ein kleiner Winkelfehler ist kein Genauigkeitsnachweis.</p>
+<p>Für die Überlagerung den horizontalen Bildwinkel des sichtbaren Kamerabilds eintragen. Die grünen Linien müssen beim Drehen auf den Marken liegen. Der Bildwinkel hat keinen Einfluss auf die Stationierung.</p>
 <p>Die Vorschau verfolgt Drehungen vom selben Punkt. Nach dem Gehen oder einem Wechsel der Bildschirmorientierung neu stationieren. Keine automatische Verdeckung oder Absteckfreigabe.</p>
 </details>
 </aside>
@@ -3949,6 +3995,123 @@ for(const id of ['packScale','treeScale'])$(id).onchange=()=>{
   setTreeScale();orientModel();if(visible&&!live)aim();
 };
 
+// Nur einen schmalen Streifen des unveränderten Kamerabilds auswerten.
+// Die gespeicherten Peilungen und die Fanglinie benutzen denselben Bildwinkel.
+const strip=document.createElement('canvas'),pixels=strip.getContext('2d',{willReadFrequently:true});
+const stripW=112,stripH=176;
+strip.width=stripW;strip.height=stripH;
+let snapLock=null,pendingEdge=null,timer=0,frameTime=-1;
+const snapEnabled=()=>$('snap').getAttribute('aria-pressed')==='true';
+const focal=()=>W/(2*Math.tan(room.fov*R/2)*simZoom());
+function clearCatch(){snapLock=pendingEdge=null}
+function paintSight(angle,color,number){
+  const delta=wrap(angle-heading);
+  if(Math.abs(delta)>Math.PI/2-.005)return;
+  const f=focal(),co=Math.cos(roll),si=Math.sin(roll);
+  const at=y=>{
+    const x=Math.tan(delta)*(f*Math.cos(pitch)+y*Math.sin(pitch));
+    return [W/2+x*co-y*si,H/2+x*si+y*co];
+  };
+  const span=Math.max(W,H),mid=at(0);
+  const a=at(-span),b=at(span);
+  line2(a,b,'#0c2338bb',6);line2(a,b,color,3.5);
+  if(number){badge(at(-H*.24),number,'#007545');return}
+  line2([mid[0]-15,mid[1]],[mid[0]+15,mid[1]],'#103049',6);
+  line2([mid[0]-15,mid[1]],[mid[0]+15,mid[1]],color,3);
+  if(snapLock){
+    g.beginPath();g.arc(...mid,12,0,Math.PI*2);g.strokeStyle=color;g.lineWidth=3;g.stroke();
+  }
+}
+function simCatch(p){
+  if(!snapEnabled()){clearCatch();return}
+  const angle=wrap(dir(truth(),p)-offset);
+  snapLock=Math.abs(wrap(angle-heading))<(snapLock?5:2.6)*R?{angle,time:performance.now()}:null;
+}
+function readEdges(){
+  const w=video.videoWidth,h=video.videoHeight;
+  if(!w||!h||video.readyState<2||!W||!H)return [];
+  // object-fit:cover, anschließend die durch die Handhaltung bedingte Drehung aufheben.
+  const scale=Math.min(stripH/(H*.78),360/W),k=Math.max(W/w,H/h)*scale;
+  const f=focal()*scale;
+  pixels.setTransform(1,0,0,1,0,0);pixels.clearRect(0,0,stripW,stripH);
+  pixels.translate(stripW/2,stripH/2);pixels.rotate(-roll);
+  pixels.drawImage(video,-w*k/2,-h*k/2,w*k,h*k);
+  const data=pixels.getImageData(0,0,stripW,stripH).data;
+  const span=Math.min(stripH/2-3,Math.floor(H*scale*.38));
+  if(span<14)return [];
+  const score=[],extent=Math.min(43,Math.ceil(f*Math.tan(6*R)));
+  // Wände haben oft nur einen schwachen Helligkeitssprung. Der Übergang
+  // muss über mehrere Höhenbereiche dieselbe Richtung behalten.
+  for(let x=-extent;x<=extent;x++){
+    let up=0,down=0,positive=0,negative=0,rows=0;
+    for(let y=-span;y<=span;y+=2){
+      const u=Math.round(stripW/2+x*(Math.cos(pitch)+y*Math.sin(pitch)/f));
+      if(u<3||u>=stripW-3)continue;
+      const i=((stripH/2+y)*stripW+u)*4;
+      if(!data[i-9]||!data[i+11])continue;
+      const lum=j=>data[j]+2*data[j+1]+data[j+2];
+      const diff=(lum(i+4)+lum(i+8)-lum(i-8)-lum(i-12))/8;
+      rows++;
+      if(diff>7){up++;positive+=Math.min(diff,55)}
+      if(diff< -7){down++;negative+=Math.min(-diff,55)}
+    }
+    const hits=Math.max(up,down);
+    score.push(rows>span*.7&&hits>=rows*.51?Math.max(positive,negative)/rows:0);
+  }
+  const found=[];
+  for(let i=1;i<score.length-1;i++){
+    if(score[i]<6||score[i]<score[i-1]||score[i]<=score[i+1])continue;
+    const dx=(score[i+1]-score[i-1])/(score[i]+score[i-1]+score[i+1]);
+    const delta=Math.atan((i-extent+dx)/f);
+    if(Math.abs(delta)>R*(snapLock?5.5:2.8))continue;
+    const angle=wrap(heading+delta);
+    if(reads.length&&wrap(angle-reads.at(-1))<2.8*R)continue;
+    found.push({angle,rank:score[i]/(1+Math.abs(delta)*32)});
+  }
+  return found;
+}
+function trackEdge(candidates,now){
+  if(snapLock&&(now-snapLock.time>280||Math.abs(wrap(snapLock.angle-heading))>5.5*R))clearCatch();
+  if(snapLock){
+    const diff=candidates.map(c=>wrap(c.angle-snapLock.angle)).sort((a,b)=>Math.abs(a)-Math.abs(b))[0];
+    if(Math.abs(diff)<1.15*R){
+      snapLock.angle=wrap(snapLock.angle+.24*diff);snapLock.time=now;
+    }
+    return;
+  }
+  const best=candidates.sort((a,b)=>b.rank-a.rank)[0];
+  if(!best){pendingEdge=null;return}
+  if(!pendingEdge||now-pendingEdge.time>210||Math.abs(wrap(best.angle-pendingEdge.angle))>.85*R){
+    pendingEdge={angle:best.angle,count:1,time:now};return;
+  }
+  pendingEdge.angle=wrap(pendingEdge.angle+.45*wrap(best.angle-pendingEdge.angle));
+  pendingEdge.time=now;
+  if(++pendingEdge.count>=3){snapLock=pendingEdge;pendingEdge=null}
+}
+function stopScanning(){clearInterval(timer);frameTime=-1;clearCatch()}
+function startScanning(){
+  stopScanning();
+  timer=setInterval(()=>{
+    if(!live||complete()||!snapEnabled()||sensorIssue())return;
+    const now=performance.now();
+    if(frameTime===video.currentTime){
+      if(snapLock&&now-snapLock.time>280){clearCatch();draw()}
+      return;
+    }
+    frameTime=video.currentTime;
+    try{trackEdge(readEdges(),now)}
+    catch{
+      clearCatch();$('snap').setAttribute('aria-pressed','false');$('snap').textContent='Manuell';
+      message('error','Bildauswertung nicht verfügbar. Mittellinie manuell ausrichten.');
+    }
+    draw();
+  },55);
+}
+$('snap').onclick=()=>{
+  const on=!snapEnabled();clearCatch();$('snap').setAttribute('aria-pressed',String(on));
+  $('snap').textContent=on?'Fang an':'Manuell';draw();
+};
+
 const preset=JSON.parse($('preset').textContent);
 $('preset').textContent='{}';
 const originalHTML='<!doctype html>\n'+document.documentElement.outerHTML;
@@ -3964,8 +4127,11 @@ const simZoom=()=>detail&&visible&&!live&&collection&&loadedData===collection.bi
 let live=false,starting=false,stream=null,last=0,heading=0,pitch=0,roll=0,drag=null;
 const offset=37*R,video=$('video'),hud=$('hud'),g=hud.getContext('2d');
 const truth=()=>[-room.a*.8,-room.b*.75];
-const markers=()=>[[-room.a,0],[-room.gapA,0],[0,-room.gapB],[0,-room.b]];
-const labels=['A außen','A innen','B innen','B außen'];
+const sharedCorner=()=>room.gapA===0&&room.gapB===0;
+const markers=()=>sharedCorner()?[[-room.a,0],[0,0],[0,-room.b]]:[[-room.a,0],[-room.gapA,0],[0,-room.gapB],[0,-room.b]];
+const pointNames=()=>sharedCorner()?['A links','Innenecke','B rechts']:['A außen','A innen','B innen','B außen'];
+const complete=()=>reads.length===markers().length;
+const setup=()=>document.body.classList.contains('setup');
 const modelXY=()=>[-model.u,-model.v];
 function message(id,text=''){$(id).hidden=!text;$(id).textContent=text}
 function focusView(){if(innerWidth<=760)$('view').scrollIntoView({block:'start'})}
@@ -3976,11 +4142,12 @@ function showSites(){
   scrollToPanel(list.bottom-plan.top<=innerHeight?'plan':'results');
 }
 function solveOffice(P,A){
-  const angles=[wrap(A[1]-A[0]),wrap(A[3]-A[2])];
+  if(![3,4].includes(P.length)||P.length!==A.length)throw Error('Messpunkte unvollständig.');
+  const end=P.length-1,angles=[wrap(A[1]-A[0]),wrap(A[end]-A[end-1])];
   if(angles.some(x=>x<3*R||x>175*R))throw Error('Markenfolge oder Sichtwinkel prüfen. Die beiden Marken jeder Wand müssen gut getrennt sein.');
   // Jede Wand liefert genau einen orientierten Ortskreis. Den Schwenk
   // dazwischen erst zur unabhängigen Kontrolle der Schnittpunkte verwenden.
-  const C=[...circles(P.slice(0,2),A.slice(0,2)),...circles(P.slice(2),A.slice(2))];
+  const C=[...circles(P.slice(0,2),A.slice(0,2)),...circles(P.slice(-2),A.slice(-2))];
   if(C.length!==2)throw Error('Zu kleiner Öffnungswinkel.');
   const d=len(sub(C[1].c,C[0].c)),[r,s]=C.map(c=>c.r);
   if(d<1e-6||d>r+s+1e-6||d<Math.abs(r-s)-1e-6)throw Error('Keine eindeutigen Schnittpunkte. Marken prüfen und neu peilen.');
@@ -3988,10 +4155,10 @@ function solveOffice(P,A){
   for(const p of seeds(C)){
     if(!p.every(Number.isFinite)||p.some(x=>x>=-.02)||P.some(q=>len(sub(q,p))<.1))continue;
     const target=P.map(q=>dir(p,q)),residual=target.map((a,i)=>wrap(a-A[i]));
-    if(Math.abs(wrap(residual[1]-residual[0]))>1e-5||Math.abs(wrap(residual[3]-residual[2]))>1e-5)continue;
+    if(Math.abs(wrap(residual[1]-residual[0]))>1e-5||Math.abs(wrap(residual[end]-residual[end-1]))>1e-5)continue;
     if(result.some(q=>len(sub(q.xy,p))<.001))continue;
     const correction=Math.atan2(residual.reduce((n,x)=>n+Math.sin(x),0),residual.reduce((n,x)=>n+Math.cos(x),0));
-    result.push({xy:p,correction,delta:Math.abs(wrap(residual[2]-residual[1]))/R,distances:P.map(q=>len(sub(q,p)))});
+    result.push({xy:p,correction,delta:end===2?null:Math.abs(wrap(residual[2]-residual[1]))/R,distances:P.map(q=>len(sub(q,p)))});
   }
   if(!result.length)throw Error('Kein plausibler Standort vor beiden Wänden. Reihenfolge oder Maße prüfen.');
   return result.sort((a,b)=>a.delta-b.delta)
@@ -4000,14 +4167,14 @@ function renderResults(){
   $('results').hidden=!sites.length;$('options').replaceChildren();$('laser').replaceChildren();
   if(!sites.length)return;
   $('count').textContent=sites.length===2?'Zwei Standorte aus den Wandwinkeln':'Ein Standort aus den Wandwinkeln';
-  const shared=len(sub(markers()[1],markers()[2]))<.001;
-  $('summary').textContent='Öffnung A '+fmt(wrap(reads[1]-reads[0])/R,1)+'° · B '+fmt(wrap(reads[3]-reads[2])/R,1)+'°. '+(shared?'Beide mittleren Peilungen treffen dieselbe Ecke.':'Je kleiner die Abweichung beim Schwenk von 2 nach 3, desto besser passt der Standort.');
+  const shared=sharedCorner();
+  $('summary').textContent='Öffnung A '+fmt(wrap(reads[1]-reads[0])/R,1)+'° · B '+fmt(wrap(reads.at(-1)-reads.at(-2))/R,1)+'°. '+(shared?'Drei Peilungen, keine unabhängige Winkelkontrolle.':'Je kleiner die Abweichung beim Schwenk von 2 nach 3, desto besser passt der Standort.');
   sites.forEach((s,i)=>{
     const b=document.createElement('button');b.dataset.site=i;
-    b.innerHTML='<b>S'+(i+1)+' · Abweichung '+fmt(s.delta,1)+'°</b><small>Wand A '+fmt(-s.xy[1])+' m · Wand B '+fmt(-s.xy[0])+' m</small><small>'+s.distances.map((d,k)=>(k+1)+' → '+fmt(d)+' m').join(' · ')+'</small>';
+    b.innerHTML='<b>S'+(i+1)+(shared?' · Innenecke':' · Abweichung '+fmt(s.delta,1)+'°')+'</b><small>Wand A '+fmt(-s.xy[1])+' m · Wand B '+fmt(-s.xy[0])+' m</small><small>'+s.distances.map((d,k)=>(k+1)+' → '+fmt(d)+' m').join(' · ')+'</small>';
     b.onclick=()=>select(i);$('options').append(b);
   });
-  for(let i=0;i<4;i++){
+  for(let i=0;i<reads.length;i++){
     const l=document.createElement('label');
     l.innerHTML='<span></span><input aria-label="Laserwert '+(i+1)+'" inputmode="decimal" placeholder="m"><output></output>';
     l.querySelector('input').oninput=compare;$('laser').append(l)
@@ -4038,7 +4205,7 @@ function select(i){
     compare();
     if(sites[i].delta>2)note='Der Zwischenschwenk weicht um mehr als 2° ab. Prüfe den Standort vor der Einblendung.';
     else if(!live)note='Simulation · Lagefehler '+fmt(len(sub(sites[i].xy,truth())),3)+' m';
-    else if(len(sub(markers()[1],markers()[2]))<.001)note='Die gemeinsame Ecke ist keine unabhängige Kontrolle. Bitte Laserabstände prüfen.';
+    else if(sharedCorner())note='Die gemeinsame Ecke ist keine unabhängige Kontrolle. Bitte Laserabstände prüfen.';
   }
   message('quality',note);update();
 }
@@ -4231,16 +4398,14 @@ function renderPlan(){
     h+='<circle id="modelCenter" cx="'+x+'" cy="'+y+'" r="4.6" fill="#873800" stroke="white" stroke-width="1.7"/></g>';
   }
   $('plan').setAttribute('aria-label','Grundriss. GLB-Mitte zu Wand A '+fmt(model.v,3)+' m, zu Wand B '+fmt(model.u,3)+' m.');
-  if(!live&&!sites.length)h+=pin(map(truth()),'T','#536c7b');
-  const same=len(sub(points[1],points[2]))<.001;
+  if(!setup()&&!live&&!sites.length)h+=pin(map(truth()),'T','#536c7b');
   points.forEach((point,i)=>{
-    if(same&&i===2)return;
-    const active=i===reads.length||(same&&i===1&&reads.length===2);
-    h+=pin(map(point),same&&i===1?'2/3':i+1,active?'#ce660b':i<reads.length?'#087544':'#425e70',same&&i===1?14:10);
+    const active=!setup()&&i===reads.length;
+    h+=pin(map(point),i+1,active?'#096ac6':i<reads.length?'#087544':'#425e70',11);
   });
   sites.forEach((s,i)=>{h+='<g data-place="'+i+'" style="cursor:pointer">'+pin(map(s.xy),'S'+(i+1),chosen===i?'#006453':'#25629a',14)+'</g>'});
   $('plan').innerHTML=h;
-  $('mapHelp').textContent=placing?'Im Plan die Mitte der Modellunterseite antippen.':sites.length?'S steht für Standort. Die gestrichelten Linien zeigen vom gewählten Standort zu den Marken.':'Orange zeigt das Modell. Die Innenecke oben rechts ist der Nullpunkt.'+(live?'':' T ist der Übungsstandort.');
+  $('mapHelp').textContent=placing?'Im Plan die Mitte der Modellunterseite antippen.':sites.length?'S steht für Standort. Die gestrichelten Linien zeigen vom gewählten Standort zu den Marken.':'Orange zeigt das Modell. Die Innenecke oben rechts ist der Nullpunkt.'+(live||setup()?'':' T ist der Übungsstandort.');
   $('place').setAttribute('aria-pressed',String(placing));
 }
 $('place').onclick=()=>{placing=!placing;renderPlan()};
@@ -4267,6 +4432,7 @@ function badge(point,t,c){
   g.textAlign='center';g.fillStyle='white';g.font='bold 14px system-ui';g.fillText(t,x,y+5);
 }
 function sensorIssue(){
+  if(starting)return 'Kamera startet …';
   if(!live)return '';
   if(front)return 'Zum Peilen Rückkamera wählen';
   if(!last&&sensorWarning)return sensorWarning;
@@ -4287,7 +4453,7 @@ function draw(){
     renderer.render(scene,cam);
     if(!visible){
       P.forEach((p,i)=>{
-        if(len(sub(P[1],P[2]))<.001&&i===(n===2?1:2))return;
+        if(i<n)return;
         const col=i<n?'#087644':n===i?'#d56809':'#124d61';
         line2(xy(p,.22),xy(p,2.77),col,3);
         badge(xy(p,room.hold+.6),i+1,col);
@@ -4307,38 +4473,44 @@ function draw(){
         msg=Math.abs(delta)>10*R?(delta<0?'← Zum Modell':'Zum Modell →'):'Neigung zum Modell anpassen';
       }
     }
-    if(!visible||$('guides').checked)P.forEach((p,i)=>{
-      line2(xy(p,0),xy(p,3),'#06a66c',2,[6,4]);
-      if(live)badge(xy(p,room.hold+.4),i+1,'#087644');
-    });
     msg=msg||'S'+(chosen+1)+' · '+(visible?'Modell eingeblendet':'Ausrichtung prüfen');
-  }else if(n===4)msg=msg||'Standort im Grundriss wählen';
-  else{
-    const c=[W/2,H/2];
-    for(const [color,w] of [['#152730b0',5],['#ffcc58',2]]){
-      const dx=H*Math.tan(roll)/2;
-      line2([c[0]+dx,0],[c[0]-dx,H],color,w);
-      line2([c[0]-14,c[1]],[c[0]+14,c[1]],color,w);
-    }
+  }else if(n===P.length)msg=msg||(sites.length?'Standort im Grundriss wählen':'Letzte Peilung prüfen');
+  if(!visible||$('guides').checked)reads.forEach((a,i)=>paintSight(a,'#05cc76',i+1));
+  if(n<P.length){
+    if(issue)clearCatch();
+    if(!live)simCatch(P[n]);
+    if(snapLock&&Math.abs(wrap(snapLock.angle-heading))>5.5*R)clearCatch();
+    const caught=!!snapLock,justSet=n>0&&Math.abs(wrap(heading-reads.at(-1)))<2.5*R;
+    if(!justSet||caught||!snapEnabled())paintSight(caught?snapLock.angle:heading,caught?'#168dff':'#ffce54');
     const delta=live?0:wrap(dir(truth(),P[n])-heading-offset);
-    msg=msg||(Math.abs(delta)<.6*R?(live?'Mittellinie auf Marke '+(n+1):'Marke '+(n+1)+' mittig'):(delta<0?'← Nach links schwenken':'Nach rechts schwenken →'));
+    msg=msg||(caught?'Kante gefangen · '+pointNames()[n]:justSet?n+' gesetzt · nach rechts →':!snapEnabled()?'Manuell · Mittellinie ausrichten':
+      !live&&Math.abs(delta)>3*R?(delta<0?'← Nach links schwenken':'Nach rechts schwenken →'):'Kante zur Mitte führen');
   }
-  $('msg').textContent=msg;$('msg').className=issue?'bad':visible?'ok':'';
+  $('msg').textContent=msg;$('msg').className=issue?'bad':visible||msg.includes('gesetzt')?'ok':snapLock?'locked':'';
   $('bearing').textContent=live&&!last?'–':fmt(deg(heading),1)+'° rel.';
-  $('record').disabled=!!issue||n===4;
+  $('record').disabled=!!issue||complete()||(snapEnabled()&&!snapLock);
+  $('record').classList.toggle('locked',!!snapLock);
 }
 function update(){
   const n=reads.length;
   $('mode').textContent=live?cameraName:'Simulation';
   $('switch').textContent=starting?'Abbrechen':live?'Kamera aus':'Handykamera';
+  const labels=pointNames(),done=complete();
+  $('stepbar').style.gridTemplateColumns='repeat('+labels.length+',minmax(0,1fr))';
   $('stepbar').innerHTML=labels.map((t,i)=>'<span class="'+(i<n?'saved':i===n?'active':'')+'">'+(i<n?'✓ ':i+1+' ')+t+'</span>').join('');
-  $('hint').textContent=n<4?'Marke '+(n+1)+' · '+labels[n]+' anvisieren. '+(live?'Am selben Punkt bleiben.':'Im Bild wischen oder „Zur Marke“ wählen.'):
-    !sites.length?'Peilungen korrigieren.':chosen<0?'Standort auswählen und Entfernungen prüfen.':'S'+(chosen+1)+' gewählt. '+(live?'Nur drehen, am Ort bleiben.':'Zum Umsehen im Bild wischen.');
-  $('back').disabled=!n;$('record').hidden=n===4;
-  $('record').textContent=(n+1)+' setzen';$('aim').hidden=live||(n===4&&chosen<0);
-  $('aim').textContent=n===4?'Zum Modell':'Zur Marke';$('demo').hidden=live;
+  $('hint').textContent=!done?(n+1)+' von '+labels.length+' · '+(sharedCorner()?['Linkes Ende von Wand A','Gemeinsame Innenecke','Rechtes Ende von Wand B'][n]:labels[n])+' anvisieren.'+(live?' Am selben Ort bleiben.':''):
+    !sites.length?'Peilungen korrigieren.':chosen<0?'Standort auswählen und Entfernungen prüfen.':'Standort bestimmt. '+(live?'Nur drehen, am Ort bleiben.':'Zum Umsehen im Bild wischen.');
+  $('back').disabled=!n;$('record').hidden=done;
+  $('record').textContent='Setzen';
+  $('snap').hidden=done||!live;$('guideRow').hidden=!done;
+  $('reset').hidden=!n||(!done&&live);
+  $('aim').hidden=live||(done&&chosen<0);
+  $('aim').textContent=done?'Zum Modell':'Zur Kante';$('demo').hidden=live;
   $('sample').hidden=live;
-  $('shortcuts').hidden=!!sites.length;$('review').hidden=!sites.length;
+  $('currentModel').textContent=loadedName||'Prüftisch';
+  $('sequence').textContent=sharedCorner()?'Links → Innenecke → rechts. Blaue Linie prüfen und setzen. Grün bestätigt die Peilung.':'Vier Marken von links nach rechts anpeilen.';
+  message('distances',chosen<0?'':sites[chosen].distances.map((d,i)=>(i+1)+' · '+fmt(d)+' m').join('   /   '));
+  $('shortcuts').hidden=!!sites.length||live;$('review').hidden=!sites.length;
   $('treeShortcuts').hidden=!collection||live;
   $('zoomPack').hidden=!visible||$('treeMode').value!=='all';
   $('zoomPack').textContent=detail?'Übersicht':'4× Zoom';
@@ -4348,7 +4520,7 @@ function update(){
   renderPlan();draw();
 }
 function reset(){
-  detail=false;
+  clearCatch();detail=false;
   reads=[];sites=[];chosen=-1;visible=false;placing=false;message('error');
   if(!live){pitch=roll=0;heading=dir(truth(),markers()[0])-offset+14*R}
   renderResults();update();
@@ -4357,26 +4529,28 @@ function solveNow(){
   try{sites=solveOffice(markers(),reads);renderResults()}
   catch(e){sites=[];message('error',e.message)}
   update();
-  if(sites.length){placing=false;renderPlan();showSites()}
+  if(sites.length){placing=false;if(sites.length===1){select(0);preview()}else{renderPlan();showSites()}}
 }
 $('record').onclick=()=>{
-  if(reads.length===4||sensorIssue())return;
+  if(complete()||sensorIssue())return;
+  if(snapEnabled()&&(!snapLock||live&&(performance.now()-snapLock.time>280||Math.abs(wrap(snapLock.angle-heading))>5.5*R))){clearCatch();draw();return}
   message('error');
-  if(reads.length%2&&wrap(heading-reads.at(-1))<3*R){message('error','Zur rechten Marke schwenken. Die Richtungen müssen mindestens 3° auseinanderliegen.');return}
-  reads.push(heading);
-  if(reads.length===4)solveNow();else update();
+  const angle=snapLock?.angle??heading;
+  if(reads.length&&(sharedCorner()||reads.length%2)&&wrap(angle-reads.at(-1))<3*R){message('error','Weiter nach rechts schwenken. Die Richtungen müssen mindestens 3° auseinanderliegen.');return}
+  reads.push(angle);clearCatch();
+  if(complete())solveNow();else update();
 };
-$('back').onclick=()=>{reads.pop();sites=[];chosen=-1;visible=false;message('error');renderResults();update()};
+$('back').onclick=()=>{clearCatch();reads.pop();sites=[];chosen=-1;visible=false;message('error');renderResults();update()};
 $('reset').onclick=reset;
 $('demo').onclick=()=>{
   if(live)return;
-  reset();reads=markers().map(p=>wrap(dir(truth(),p)-offset));heading=reads[3];solveNow()
+  reset();reads=markers().map(p=>wrap(dir(truth(),p)-offset));heading=reads.at(-1);solveNow()
 };
 function aim(){
   if(live)return;
-  const end=reads.length===4?modelXY():markers()[reads.length];
+  const end=complete()?modelXY():markers()[reads.length];
   heading=dir(truth(),end)-offset;
-  pitch=reads.length===4&&size?Math.atan2(model.z+model.factor*size[2]/2-room.hold,len(sub(truth(),end))):0;
+  pitch=complete()&&size?Math.atan2(model.z+model.factor*size[2]/2-room.hold,len(sub(truth(),end))):0;
   draw()
 }
 $('aim').onclick=aim;
@@ -4391,12 +4565,13 @@ $('zoomPack').onclick=()=>{detail=!detail;aim();update()};
 $('editTrees').onclick=()=>scrollToPanel('model');
 $('sample').onclick=()=>{
   if(live||loading)return;
+  if(setup()&&!begin(false))return;
   if(valuesChanged()){message('modelError','Bitte zuerst geänderte Maße oder die Position übernehmen.');return}
   $('demo').click();
   if(sites.length){select(0);preview()}
   $('view').scrollIntoView({block:'start'});
 };
-$('goRoom').onclick=()=>scrollToPanel('room');
+$('endSetup').onclick=()=>{if(starting||live)stop();enterSetup()};
 $('goResults').onclick=showSites;
 $('guides').onchange=draw;
 hud.onpointerdown=e=>{if(!live){drag=[e.pointerId,e.clientX,e.clientY,heading,pitch];hud.setPointerCapture(e.pointerId)}};
@@ -4409,16 +4584,52 @@ hud.onlostpointercapture=()=>drag=null;
 function valuesChanged(){
   return [...roomKeys,...modelKeys].some(k=>parse($(k).value)!==({...room,...model})[k]);
 }
-$('apply').onclick=()=>{
+function applyRoom(report=true){
   const v=fields(roomKeys),{a,b,gapA,gapB,hold,fov}=v;
-  if(!Object.values(v).every(Number.isFinite)||a<.2||a>80||b<.2||b>80||gapA<0||gapB<0||a-gapA<.1||b-gapB<.1||hold<=0||hold>3||fov<15||fov>140){
-    message('roomError','Wandlängen 0,2 bis 80 m, Marken mindestens 10 cm auseinander, Haltehöhe bis 3 m und Bildwinkel 15 bis 140° eingeben.');return
+  if(!Object.values(v).every(Number.isFinite)||a<.2||a>80||b<.2||b>80||gapA<0||gapB<0||a-gapA<.1||b-gapB<.1||hold<=0||hold>3||fov<15||fov>140||($('four').checked&&!gapA&&!gapB)){
+    if(report)message('roomError','Bitte Maße prüfen. Wände 0,2 bis 80 m, Linsenhöhe über 0 bis 3 m, Bildwinkel 15 bis 140°. Bei vier Punkten unterschiedliche Marken wählen.');
+    return false;
   }
   message('roomError');
-  const moved=['a','b','gapA','gapB'].some(k=>room[k]!==v[k]);
-  room=v;makeRoom();if(moved)reset();else update();
-  focusView()
+  if(roomKeys.some(k=>v[k]!==room[k])){room=v;makeRoom();reset()}
+  return true;
+}
+function enterSetup(){
+  document.body.className='setup';
+  message('camInfo');reset();scrollTo(0,0);
+}
+function begin(camera){
+  if(!applyRoom())return false;
+  if(valuesChanged()){
+    $('position').click();
+    if(valuesChanged()){scrollToPanel('model');return false}
+  }
+  document.activeElement?.blur();
+  $('snap').setAttribute('aria-pressed','true');$('snap').textContent='Fang an';
+  document.body.className='measuring';
+  message('camInfo');reset();scrollTo(0,0);
+  if(camera)openCamera();
+  return true;
+}
+$('four').checked=!sharedCorner();
+$('separate').hidden=sharedCorner();
+$('four').onchange=()=>{
+  const multi=$('four').checked;
+  $('separate').hidden=!multi;
+  fill({gapA:multi?Math.min(1.5,room.a/3):0,gapB:multi?Math.min(1.5,room.b*.375):0});
+  applyRoom();
 };
+for(const id of roomKeys){
+  $(id).onchange=()=>applyRoom(false);
+  $(id).onkeydown=e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      if(id==='a'||id==='b')$(id==='a'?'b':'hold').focus();else $(id).blur();
+    }
+  };
+}
+$('startCam').onclick=()=>begin(true);
+$('simulate').onclick=()=>begin(false);
 $('position').onclick=()=>{
   const v=fields(modelKeys);
   if(!Object.values(v).every(Number.isFinite)||v.u<0||v.v<0||v.factor<=0||v.opacity<1||v.opacity>100){
@@ -4431,7 +4642,7 @@ $('position').onclick=()=>{
     const height=Number($('treeScale').value);
     if(Math.abs(model.factor-(height?height/size[2]:1))>1e-6)$('treeScale').value='factor';
   }
-  if(visible&&!live)aim();focusView()
+  if(visible&&!live)aim();if(setup())scrollToPanel('drawing');else focusView()
 };
 $('load').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
@@ -4444,7 +4655,8 @@ $('file').onchange=async e=>{
 };
 $('restore').onclick=async()=>{await load(raw64(demoBytes),'Prüftisch.glb');update()};
 $('pack').onclick=()=>{
-  if(valuesChanged()){message('error','Bitte geänderte Werte zuerst unter „Grundriss übernehmen“ oder „Position übernehmen“ bestätigen.');focusView();return}
+  if(setup()&&!applyRoom())return;
+  if(valuesChanged()){message('camInfo','Bitte Modellposition zuerst übernehmen.');scrollTo(0,0);return}
   if(!object||loading)return;
   try{
     const data={settings:{...room,...model},name:loadedName,full:!!collection&&loadedData===collection.bin.buffer};
@@ -4457,8 +4669,8 @@ $('pack').onclick=()=>{
     for(let i=0;i<bytes.length;i+=786432)parts.push(encode(bytes.subarray(i,i+786432)));
     parts.push('"}',originalHTML.slice(at+2));
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'text/html;charset=utf-8'}));a.download='Buero-AR-mit-Modell.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    message('error','Handy-Datei mit Grundriss und Modell erstellt. Diese HTML-Datei kannst du über die Cloud übertragen.');
-  }catch(e){message('error',e.message)}
+    message('camInfo','Handy-Datei mit Grundriss und Modell erstellt. Diese HTML-Datei kannst du über die Cloud übertragen.');
+  }catch(e){message('camInfo',e.message)}
 };
 let scheduled=false,front=false,cameraName='Kamera',sensorWarning='',cameraRun=0,startTime=0;
 const sensorAccess=()=>typeof window.DeviceOrientationEvent?.requestPermission==='function';
@@ -4496,6 +4708,7 @@ $('sensors').onclick=async()=>{
   }
 };
 function stop(){
+  stopScanning();
   cameraRun++;starting=false;live=false;last=0;window.removeEventListener('deviceorientation',orient);
   stream?.getTracks().forEach(t=>t.stop());stream=null;
   video.srcObject=null;video.hidden=true;$('cameraTools').hidden=true;
@@ -4514,7 +4727,7 @@ async function lenses(run,deviceId){
 async function openCamera(id){
   if(valuesChanged()){message('camInfo','Geänderte Werte zuerst übernehmen.');return}
   const run=++cameraRun;
-  starting=true;$('switch').textContent='Abbrechen';
+  starting=true;clearCatch();draw();$('switch').textContent='Abbrechen';
   message('camInfo','Kamera startet … Bitte den Kamerazugriff im Browser erlauben.');
   const timeout=setTimeout(()=>{
     if(cameraRun===run&&starting)message('camInfo','Warte auf Kamerafreigabe. Bitte die Kamera in den Website-Einstellungen und den Android-Berechtigungen für Chrome prüfen.');
@@ -4535,13 +4748,13 @@ async function openCamera(id){
     startTime=performance.now();sensorWarning=window.DeviceOrientationEvent?'':'Keine Bewegungssensoren verfügbar';
     $('cameraTools').hidden=false;
     message('camInfo',renderer?'':'WebGL fehlt. Nur Kameravorschau möglich.');
-    reset();cameraHelp();lenses(run,settings.deviceId);
+    reset();cameraHelp();lenses(run,settings.deviceId);startScanning();
     window.addEventListener('deviceorientation',orient);
     track.onended=()=>{if(cameraRun===run){stop();message('camInfo','Kamera wurde beendet. Bitte erneut starten.')}};
   }catch(e){
     if(cameraRun!==run)return;
     if(stream)stop();
-    starting=false;$('switch').textContent='Handykamera';
+    starting=false;$('switch').textContent='Handykamera';draw();
     const reason={
       NotAllowedError:'Kamera gesperrt. In Chrome unter Einstellungen → Website-Einstellungen → Kamera und in Android unter Apps → Chrome → Berechtigungen prüfen.',
       NotReadableError:'Kamera belegt oder nicht erreichbar. Andere Kamera-Apps schließen und erneut versuchen.',
@@ -4571,7 +4784,7 @@ new ResizeObserver(()=>{
   draw()
 }).observe($('display'));
 makeRoom();reset();
-if(!renderer)message('error','WebGL ist nicht verfügbar. Die 3D-Vorschau braucht WebGL.');
+if(!renderer)message('camInfo','WebGL ist nicht verfügbar. Die 3D-Vorschau braucht WebGL.');
 load(raw64(preset.glb||demoBytes),preset.name||'Prüftisch.glb').then(update);
 delete preset.glb;
 
