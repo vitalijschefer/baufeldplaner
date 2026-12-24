@@ -71,7 +71,7 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 <div id="unten" hidden><p id="hinweis">Tippe an, wo du stehst. Etwa 5 m genau genügt.</p>
 <div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div>
 <div class="reihe"><button id="losAR" class="haupt w" disabled>Kamera starten</button><button id="losSim" disabled>Probelauf</button></div><p class="leise" id="arHinweis"></p></div>
-<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 16:54</small>
+<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 17:42</small>
 <p id="laedt" hidden>Modell wird geladen …</p>
 <canvas id="sim" hidden></canvas>
 <div id="einr" hidden>
@@ -99,7 +99,7 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 <div id="fKarte" class="karte nurfrei"><svg id="fBild" viewBox="0 0 96 84" aria-hidden="true"><path class="boden" d="M48 40 10 60l38 20 38-20z"/><path class="wa" d="M48 6v34L10 60V26z"/><path class="wb" d="M48 6v34l38 20V26z"/><path class="la" d="M48 40 10 60"/><path class="lb" d="M48 40l38 20"/><g class="kiste"><path d="M48 50l14 7-14 7-14-7z"/><path d="M34 57v-9l14-7 14 7v9l-14 7z"/></g><circle class="p1" cx="48" cy="40" r="5"/><circle class="p2" cx="18" cy="56" r="5"/><circle class="p2" cx="78" cy="56" r="5"/></svg>
 <div class="w"><div id="fSchritte"><span id="fs1">1 Ecke</span><span id="fs2">2 Wand</span><span id="fs3">3 Modell</span></div><b id="fTitel"></b><p id="fText"></p></div><button id="fEnde" class="rund" aria-label="Kamera beenden">✕</button></div>
 <canvas id="fLupe" class="nurfrei" width="300" height="300" hidden></canvas>
-<div id="fFuss" class="nurfrei"><div id="fAnsicht" class="karte" hidden><button id="fBew" class="bewKnopf" hidden><i>▶</i><span></span></button><button id="fDurch">Durchsichtig</button><button id="fGlas">Scheiben</button><button id="fMasse">Maße</button><button id="fLinien">Wandlinien</button><button id="fVerd">Verdeckung</button><button id="fHoch">Modell anheben</button><button id="fHandy">Boden einstellen</button></div>
+<div id="fFuss" class="nurfrei"><div id="fAnsicht" class="karte" hidden><button id="fBew" class="bewKnopf" hidden><i>▶</i><span></span></button><button id="fDurch">Durchsichtig</button><button id="fGlas">Scheiben</button><button id="fMasse">Maße</button><button id="fLinien">Wandlinien</button><button id="fVerd">Verdeckung</button><button id="fHoch">Modell anheben</button><button id="fHandy">Boden einstellen</button><small id="fStat" style="grid-column:span 3;color:#41525f;font-size:12px;line-height:1.35;text-align:center"></small></div>
 <div id="fSimLeiste" class="reihe" hidden><small class="w">Probelauf: ziehen = umsehen</small><button data-s="v">Näher</button><button data-s="z">Weiter weg</button></div>
 <div class="reihe" id="fHilfe"><button id="fBoden"></button><button id="fAuto">Automatik</button></div>
 <div class="reihe" id="fFein"><button data-fein="l" class="w" aria-label="nach links">◀</button><button data-fein="h" class="w nurecke" aria-label="weiter weg">▲</button><button data-fein="t" class="w nurecke" aria-label="näher heran">▼</button><button data-fein="r" class="w" aria-label="nach rechts">▶</button></div>
@@ -4238,7 +4238,7 @@ async function arStart(mach){
     s=lauf=mach({sitzung});$('ar').classList.add('handy');renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(sitzung);
     s.raum=renderer.xr.getReferenceSpace();sitzung.addEventListener('end',()=>ende(s,s.fehler),{once:true});
     if(s.frei&&sitzung.requestHitTestSource)try{s.treffer=await sitzung.requestHitTestSource({space:await sitzung.requestReferenceSpace('viewer')})}catch{}
-    s.raum.addEventListener('reset',()=>{if(s.frei){s.anker=null;s.korr.identity();s.hoehen=[];s.bodenLive=null;s.boden0=null;s.bodenTipp=s.bodenHand=false;return freiNeu(s)}s.P=[];s.fit=null;s.basis=null;s.anker=null;s.korr.identity();s.modus='peilen';s.nach=false;s.begonnen=false;s.kante=-1;s.meldung='Raumbezug verloren. Bitte neu beginnen.'});
+    s.raum.addEventListener('reset',()=>{if(s.frei)return freiReset(s);s.P=[];s.fit=null;s.basis=null;s.anker=null;s.korr.identity();s.modus='peilen';s.nach=false;s.begonnen=false;s.kante=-1;s.meldung='Raumbezug verloren. Bitte neu beginnen.'});
     anzeigen(s);
     renderer.setAnimationLoop((zeit,frame)=>{try{xrBild(s,zeit,frame)}catch(e){console.error(e);s.fehler='Anzeige unterbrochen: '+e.message;sitzung.end().catch(()=>ende(s,s.fehler))}});
   }catch(e){if(sitzung)await sitzung.end().catch(()=>{});if(s)ende(s);$('ar').hidden=true;const m='Kamera konnte nicht starten. Freigabe in Chrome und „Google Play-Dienste für AR“ prüfen. ('+e.name+')';if(!frei){hin.className='warn';hin.textContent=m}else if(EIN)eMeldung(m);else einrichten(m)}
@@ -4247,16 +4247,18 @@ async function arStart(mach){
 function pause(s,t,u){if(s.frei){if(s.pausiert!==t)freiPause(s,t);return}s.pausiert=true;$('lTitel').textContent=t;$('lText').textContent=u;$('bSetzen').disabled=true}
 function xrBild(s,zeit,frame){
   if(!frame||lauf!==s)return;const pose=frame.getViewerPose(s.raum);renderer.setClearColor(0,0);renderer.clear();
-  if(!pose||pose.emulatedPosition||!pose.views.length||s.sitzung.visibilityState!=='visible'){s.seit=0;pause(s,'Position wird gesucht','Handy langsam über Boden und Gebäude schwenken.');return}
-  if(!s.seit)s.seit=zeit;if(zeit-s.seit<500)return;
+  if(s.frei){statZeigen(s,zeit);const wk=!!pose&&pose.emulatedPosition&&s.schritt==='modell'&&zeit-(s.wackelt||zeit)<1200;if(wk){if(!s.wackelt){s.wackelt=zeit;s.stat.aus++;anzeigen(s)}}else if(s.wackelt&&!(pose&&pose.emulatedPosition)){s.wackelt=0;anzeigen(s)}s.halb=wk}
+  if(!pose||pose.emulatedPosition&&!s.halb||!pose.views.length||s.sitzung.visibilityState!=='visible'){if(s.frei&&!s.pausiert&&!s.wackelt)s.stat.aus++;s.seit=0;pause(s,'Position wird gesucht','Handy langsam über Boden und Gebäude schwenken.');return}
+  if(!s.seit)s.seit=zeit;if(zeit-s.seit<500&&!(s.frei&&s.schritt==='modell'))return;
   const view=pose.views[0];
   // Anker: ARCore korrigiert seine Raumkarte laufend; Plan und Peilungen folgen der Korrektur
-  if(!s.anker&&!s.ankerLauf&&!s.ankerAus&&frame.createAnchor){s.ankerLauf=true;const m=view.transform.matrix,start=new THREE.Matrix4().setPosition(m[12],m[13]-1.2,m[14]);
-    frame.createAnchor(new XRRigidTransform({x:m[12],y:m[13]-1.2,z:m[14]}),s.raum).then(a=>{if(lauf!==s)return a.delete?.();s.anker=a;s.ankerStart=start.multiply(new THREE.Matrix4());s.ankerInv=s.korr.clone().invert().multiply(start).invert()}).catch(()=>s.ankerAus=true).finally(()=>s.ankerLauf=false)}
-  if(s.anker){const ap=frame.trackedAnchors&&frame.trackedAnchors.has(s.anker)&&frame.getPose(s.anker.anchorSpace,s.raum);
-    if(!ap){if(!s.ankerWeg)s.ankerWeg=zeit;if(zeit-s.ankerWeg>(s.frei?1500:4000)){s.ankerWeg=0;s.anker.delete?.();s.anker=null}} // Anker verloren: mit der letzten Lage weiterarbeiten und neu verankern, nie dauerhaft sperren
+  if((!s.anker||s.ankerNeu)&&!s.resetSeit&&!s.wackelt&&!s.ankerLauf&&!s.ankerAus&&frame.createAnchor){s.ankerLauf=true;s.ankerNeu=false;const m=view.transform.matrix,korr=s.korr.clone(),nr=s.stat?.neustart,q=s.frei&&s.schritt==='modell'&&s.ecke?new THREE.Vector3(s.ecke[0],bodenY(s),s.ecke[1]).applyMatrix4(korr):new THREE.Vector3(m[12],m[13]-1.2,m[14]),start=new THREE.Matrix4().setPosition(q.x,q.y,q.z); // frei: Anker an der Raumecke, dort hat die Raumkarte Halt und Drehfehler wirken nicht am Hebel
+    frame.createAnchor(new XRRigidTransform({x:q.x,y:q.y,z:q.z}),s.raum).then(a=>{if(lauf!==s||nr!==s.stat?.neustart)return a.delete?.();s.anker?.delete?.();s.anker=a;s.ankerInv=korr.invert().multiply(start).invert()}).catch(()=>{if(!s.anker)s.ankerAus=true}).finally(()=>s.ankerLauf=false)}
+  if(s.anker){const da=frame.trackedAnchors&&frame.trackedAnchors.has(s.anker),ap=frame.trackedAnchors&&frame.trackedAnchors.has(s.anker)&&frame.getPose(s.anker.anchorSpace,s.raum);
+    if(!ap){if(!s.ankerWeg)s.ankerWeg=zeit;if(s.resetSeit&&(!da&&zeit-s.ankerWeg>400||zeit-s.ankerWeg>4000)){s.ankerWeg=0;wiederfinden(s)}else if(!s.resetSeit&&(!s.frei||!da)&&zeit-s.ankerWeg>(s.frei?1500:4000)){s.ankerWeg=0;s.anker.delete?.();s.anker=null}} // Anker verloren: mit der letzten Lage weiterarbeiten und neu verankern, nie dauerhaft sperren
+    if(!ap&&s.resetSeit){pause(s,'Bezug wird gesucht');return}
     if(!ap&&!s.frei){pause(s,'Bezug wird gesucht','Handy auf den Boden am Startpunkt richten.');return}
-    if(ap){s.ankerWeg=0;s.korr.multiplyMatrices(new THREE.Matrix4().fromArray(ap.transform.matrix),s.ankerInv)}}
+    if(ap){s.ankerWeg=0;s.resetSeit=0;const A=new THREE.Matrix4().fromArray(ap.transform.matrix);if(s.frei)s.korr.copy(ankerKorr(A,s.ankerInv));else s.korr.multiplyMatrices(A,s.ankerInv)}}
   if(s.pausiert){s.pausiert=false;anzeigen(s)}
   if(s.treffer){const h=frame.getHitTestResults(s.treffer)[0],p=h&&h.getPose(s.raum);if(p&&p.transform.matrix[5]>.95)hoeheMelden(s,new THREE.Vector3(p.transform.position.x,p.transform.position.y,p.transform.position.z).applyMatrix4(s.korr.clone().invert()).y)}
   tiefe(s,frame,view);if(s.frei&&s.auge)bodenAusTiefe(s,frame,view,zeit);s.view=view;
@@ -4470,6 +4472,29 @@ function bewZeigen(){if($('bewBlatt').hidden)return;const X=GLB.bew;for(const c 
   document.querySelectorAll('.bewArten button').forEach((b,k)=>b.classList.toggle('gew',k===X.art));$('bewGrund').disabled=!X.clips.some(c=>c.an)&&X.art===(X.art0||0)}
 const bewTakt=zeit=>{if(GLB&&GLB.bew&&GLB.bew.takt(zeit))bewZeigen()};
 </script>
+<script>// Stationierung beim Gehen halten (freier Test): Anker an der Raumecke, Nachführen an der gesehenen Ecke, Wiederfinden nach einem Neustart der Verfolgung.
+// Ankerkorrektur nur als Drehung um die Lotrechte und Verschiebung: das Handy kennt das Lot, eine Kippung des Ankers wäre ein Messfehler
+function ankerKorr(A1,ankerInv){const D=new THREE.Matrix4().multiplyMatrices(A1,ankerInv).elements,p0=new THREE.Vector3().setFromMatrixPosition(ankerInv.clone().invert()),p1=new THREE.Vector3().setFromMatrixPosition(A1);
+  return new THREE.Matrix4().makeRotationY(Math.atan2(D[8]-D[2],D[0]+D[10])).setPosition(0,0,0).premultiply(new THREE.Matrix4().makeTranslation(p1.x,p1.y,p1.z)).multiply(new THREE.Matrix4().makeTranslation(-p0.x,-p0.y,-p0.z))}
+// Neuer Raumbezug: der Anker gilt meist weiter und bringt die alte Lage mit. Nur ohne ihn muss die Ecke noch einmal gesehen werden
+function freiReset(s){s.stat.neustart++;if(s.anker){s.resetSeit=s.zeit||1;return}if(s.schritt==='modell')wiederfinden(s);else{s.korr.identity();s.hoehen=[];s.bodenLive=null;s.boden0=null;s.bodenTipp=s.bodenHand=false;freiNeu(s)}}
+function wiederfinden(s){HANDY.hoehe=Math.max(.3,Math.min(2.4,s.auge.y-bodenY(s)));s.anker?.delete?.();s.anker=null;s.resetSeit=0;s.korr.identity();s.hoehen=[];s.bodenLive=null;s.boden0=null;s.bodenTipp=s.bodenHand=false;freiNeu(s);s.bodenOk=true;s.wieder=true;anzeigen(s)}
+function wiederDa(s){if(!s.wieder||!s.eckeFest||s.fund.n<4)return false;const r={...s.fund};s.boden0=bodenY(s);Object.assign(s,{wieder:false,eckeR:r,ecke:fuss(s,r),phi:r.phi,phiArt:'fang',eckeAuto:true,schritt:'modell',ankerNeu:true});lageRechnen(s);navigator.vibrate?.([40,50,40]);anzeigen(s);return true}
+// Liegt die gesetzte Ecke im Bild, wird sie dort neu gesucht. Erst mehrere gleiche Funde verschieben das Modell, und zwar weich. Große Abweichungen gelten als andere Ecke
+function nachfuehren(s,zeit){
+  const z=s.nachZiel;if(z){const k=.12,e=[s.ecke[0]+k*(z.e[0]-s.ecke[0]),s.ecke[1]+k*(z.e[1]-s.ecke[1])],w=wrap(z.phi-s.phi);s.phi+=k*w;s.eckeR=strahlZu(s,e);if(!fuss(s,s.eckeR)){s.eckeR={o:[e[0],bodenY(s)+1,e[1]+1],a:0,h:-1}}lageRechnen(s);if(Math.hypot(z.e[0]-e[0],z.e[1]-e[1])<.002&&Math.abs(w)<.001)s.nachZiel=null;return}
+  if(!s.leser||!s.eckeAuto||s.wackelt||SUCHER&&SUCHER.f||zeit-(s.nfZeit||0)<300)return;s.nfZeit=zeit;
+  const d=Math.hypot(s.ecke[0]-s.auge.x,s.ecke[1]-s.auge.z);if(d<.8||d>4.2)return;const b=inBild({vp:s.vp,welt:s.plan.matrix,W:1,H:1},s.ecke[0],bodenY(s),s.ecke[1]);if(!b||b[0]<.12||b[0]>.88||b[1]<.12||b[1]>.88)return;
+  const r=strahlZu(s,s.ecke),bild=s.leser.lies(r.a,r.h+.06,230,240,240),o=r.o;if(!bild)return;
+  suchen(['finden',bild.slice(0,240*240*4),240,240,230,r.a,r.h+.06],f=>{if(lauf!==s||s.schritt!=='modell'||s.nachZiel)return;const p=f&&fuss(s,{o,a:f.a,h:f.h}),L=s.nfL=(s.nfL||[]).filter(q=>s.zeit-q.zeit<3500);if(!p)return;
+    const dw=wrap(f.phi-s.phi);if(Math.hypot(p[0]-s.ecke[0],p[1]-s.ecke[1])>.45||Math.abs(dw)>12*R)return;L.push({p,dw,zeit:s.zeit});if(L.length>6)L.shift();if(L.length<4)return;
+    const m=g=>{const w=L.map(g).sort((x,y)=>x-y);return (w[(w.length-1)>>1]+w[w.length>>1])/2},e=[m(q=>q.p[0]),m(q=>q.p[1])],w=s.phiArt==='hand'?0:m(q=>q.dw),nah=L.filter(q=>Math.hypot(q.p[0]-e[0],q.p[1]-e[1])<.05&&Math.abs(q.dw-m(q=>q.dw))<2.5*R).length;if(nah<4)return;
+    const weg=Math.hypot(e[0]-s.ecke[0],e[1]-s.ecke[1]);s.nfL=[];if(weg<.015&&Math.abs(w)<.5*R)return;s.nachZiel={e,phi:s.phi+w};s.stat.nach++;s.stat.max=Math.max(s.stat.max,weg)});
+}
+// Kurzbericht unter „Ansicht“: damit eine Rückmeldung vom Gerät die Ursache zeigt
+function statZeigen(s,zeit){const t=s.stat;if(t.zeit){const d=zeit-t.zeit;if(d>0&&d<1000)t.bild=t.bild?t.bild*.95+d*.05:d}t.zeit=zeit;if($('fAnsicht').hidden||zeit-(t.an||0)<500)return;t.an=zeit;
+  $('fStat').textContent=`${t.bild?Math.round(1000/t.bild):'–'} Bilder/s · Aussetzer ${t.aus} · Neustarts ${t.neustart} · Bezugspunkt ${s.anker?(s.ankerWeg?'gesucht':'hält'):s.sitzung?'fehlt':'Probelauf'} · nachgeführt ${t.nach}×${t.nach?', höchstens '+Math.round(t.max*100)+' cm':''}`}
+</script>
 <script>// Freier Test ohne Projektpaket: GLB laden, in 3D zu einer Raumecke einrichten, dann in der Kamera Ecke und Wand anvisieren.
 let GLB=null,EIN=null; // GLB: {name, wurzel, mass:[x,y,z], min, max, drei, glas}; EIN: laufende 3D-Einrichtung
 // Hülle aus den echten Punkten. Box3.setFromObject dreht nur die Hüllquader der Teile und wird bei gedrehten Teilen zu groß: das Modell schwebt
@@ -4538,9 +4563,9 @@ function freierLauf(extra){
   renderer.outputEncoding=THREE.sRGBEncoding;const scene=new THREE.Scene(),plan=new THREE.Group(),b=BUE=buehneBauen(false);scene.environment=umwelt();scene.add(plan);plan.matrixAutoUpdate=false;plan.add(b.wurzel);b.wurzel.visible=false;licht(plan);b.breite=.016;
   const ring=new THREE.Mesh(new THREE.RingGeometry(.05,.066,48).rotateX(-Math.PI/2),flach(0xffcf33,1,false)),punkt=new THREE.Mesh(new THREE.CircleGeometry(.009,20).rotateX(-Math.PI/2),flach(0xffcf33,1,false));ring.renderOrder=punkt.renderOrder=9;const ziel=new THREE.Group();const senk=new THREE.Mesh(new THREE.BoxGeometry(.012,2.4,.012).translate(0,1.2,0),flach(0xffcf33,.9,false));senk.renderOrder=9;ziel.add(ring,punkt,senk);plan.add(ziel);
   glasSetzen(b,false);durchSetzen(b,false);$('ar').classList.add('frei');$('ar').append($('griffe'),$('blatt'),$('bewBlatt'));bewKnoepfe();
-  return Object.assign({frei:true,modus:'frei',schritt:'ecke',scene,plan,b,zielMarke:ziel,cam:new THREE.PerspectiveCamera(60,1,.05,500),korr:new THREE.Matrix4(),P:[],kante:-1,begonnen:true,weg:0,verd:true,proben:[],hoehen:[],hand:null,fund:null,phi:null,boden0:null},extra);
+  return Object.assign({frei:true,stat:{aus:0,neustart:0,nach:0,max:0},modus:'frei',schritt:'ecke',scene,plan,b,zielMarke:ziel,cam:new THREE.PerspectiveCamera(60,1,.05,500),korr:new THREE.Matrix4(),P:[],kante:-1,begonnen:true,weg:0,verd:true,proben:[],hoehen:[],hand:null,fund:null,phi:null,boden0:null},extra);
 }
-function freiNeu(s){Object.assign(s,{schritt:'ecke',proben:[],hand:null,griff:null,fund:null,ziel:null,eckeR:null,phi:null,phiArt:null,boden0:s.bodenTipp?s.boden0:null,tippen:null,nurSehen:false});s.b.wurzel.visible=false;$('fAnsicht').hidden=true;blattZu();anzeigen(s)}
+function freiNeu(s){Object.assign(s,{schritt:'ecke',proben:[],hand:null,griff:null,fund:null,ziel:null,eckeR:null,phi:null,phiArt:null,boden0:s.bodenTipp?s.boden0:null,tippen:null,nurSehen:false,wieder:false,eckeAuto:false,nachZiel:null,nfL:[]});s.b.wurzel.visible=false;$('fAnsicht').hidden=true;blattZu();anzeigen(s)}
 
 // ── BODEN ── gemessen (Tiefenbild oder Bodenfläche von ARCore), sonst Handyhöhe wie eingestellt. Ohne Messung geht es trotzdem weiter
 const HANDY={hoehe:1.5,linse:.135};try{const v=+localStorage.getItem('linse');if(v>.02&&v<.3)HANDY.linse=v}catch{} // linse: Abstand Unterkante Handy bis Hauptkamera, Richtwert für das Pixel 9a, am Gerät nachmessen
@@ -4605,13 +4630,15 @@ function freiLupe(s,lp,p){
 const zielPunkt=s=>s.hand?fuss(s,s.hand):s.eckeFest?fuss(s,s.fund):fuss(s,strahlJetzt(s));
 const aAnsicht=()=>{const s=lauf;if(!s||!s.frei||!s.vp||s.pausiert)return null;return {vp:s.vp,welt:s.b.wurzel.matrixWorld,W:innerWidth,H:innerHeight,oben:s.nurSehen?0:$('fKarte').getBoundingClientRect().bottom+4,unten:s.nurSehen?innerHeight:($('blatt').hidden?$('fFuss'):$('blatt')).getBoundingClientRect().top-4,schieben:s.schritt==='modell'&&!s.nurSehen,namen:s.schritt!=='modell'}};
 function freiBild(s,zeit,foto,M,Pj){
-  s.plan.matrix.copy(s.korr);s.plan.matrixWorldNeedsUpdate=true;const st=s.schritt,zielt=st!=='modell';let p=null,blau=false;
+  s.plan.matrix.copy(s.korr);s.plan.matrixWorldNeedsUpdate=true;const st=s.schritt,zielt=st!=='modell';if(s.sim)statZeigen(s,zeit);let p=null,blau=false;
   if(s.griff)griffZiehen(s);if(s.tippen)tippPruefen(s,zeit,M.elements[5]);
   if(st==='ecke'){
     s.eckeFest=!s.hand&&!!s.fund&&s.fund.n>=2&&zeit-s.fund.zeit<900;p=zielPunkt(s);blau=s.eckeFest;
     if(!s.hand&&!blau){s.proben.push({...strahlJetzt(s),zeit});while(zeit-s.proben[0].zeit>450)s.proben.shift()}
     s.eckeR=blau?s.fund:null;s.phi=blau?s.fund.phi:null;if(blau)lageRechnen(s);else s.b.wurzel.visible=false;
-  }else if(st==='wand'){
+    if(wiederDa(s)){p=null;s.zielMarke.visible=false}
+  }else if(st==='modell')nachfuehren(s,zeit);
+  else if(st==='wand'){
     s.ecke=fuss(s,s.eckeR);
     if(s.phiArt==='ziel'||s.phi==null){const q=fuss(s,strahlJetzt(s)),d=q&&s.ecke&&drehungAus(s,s.ecke,q);if(d){s.phiArt='ziel';s.wandName=d.wand;const w=s.wandFund,nah=w&&zeit-w.zeit<500&&Math.abs(wrap(w.phi-d.phi))<8*R;s.phi=nah?w.phi:d.phi;blau=!!nah;p=q}else s.phi=null}else p=s.wandP||null;
     s.wandFest=blau;lageRechnen(s);
@@ -4630,7 +4657,7 @@ function freiBild(s,zeit,foto,M,Pj){
 // ── VON HAND ── Finger auflegen und ziehen: die Marke sitzt 80 px über dem Finger, die Lupe zeigt die Stelle. Antippen setzt sie genau dorthin
 function handSetzen(s,r){
   if(s.schritt==='ecke'){if(fuss(s,r))s.hand=r;return}
-  const q=fuss(s,r);if(!q)return;if(s.griff&&s.griff.ecke){s.eckeR=r;s.ecke=q;lageRechnen(s);return}
+  const q=fuss(s,r);if(!q)return;if(s.griff&&s.griff.ecke){s.eckeAuto=false;s.eckeR=r;s.ecke=q;lageRechnen(s);return}
   const d=drehungAus(s,s.ecke,q,.12);if(d){s.phi=d.phi;s.wandName=d.wand;s.phiArt='hand';s.wandP=q;lageRechnen(s)}}
 function griffZiehen(s){const g=s.griff;if(!g.zieht)return;const r=strahl(s,g.x,g.y-80);if(r)handSetzen(s,strahlJetzt(s,r.a,r.h))}
 $('ar').addEventListener('pointerdown',e=>{const s=lauf;if(!s||!s.frei||s.pausiert||s.schritt==='modell'||s.griff||e.target.closest('button,.karte,.blatt,#fFuss'))return;
@@ -4653,6 +4680,8 @@ function freiAnzeigen(s){
   $('fText').textContent=s.pausiert?'Handy langsam bewegen, bis das Bild wieder sitzt.':m?'Schieben, am Griff drehen oder ein Maß antippen.':st==='wand'?(s.phi==null?'Unten, wo die Wand den Boden trifft. Oder dort antippen.':hand?'Mit den Pfeilen fein drehen, dann bestätigen.':s.phiArt==='fang'?'Blau und Orange sollen am Boden an den Wänden liegen. Sonst Wandkante antippen.':'Entlang der Wandkante zielen, möglichst weit weg von der Ecke.'):hand?'Ziehen oder mit den Pfeilen fein stellen.':s.zuWeit?'Aus 2 bis 3 m Entfernung wird es genauer.':s.eckeFest?'Passen die Linien? Dann setzen.':'Unten am Boden zielen. Oder Finger auflegen und die Marke auf die Ecke ziehen.';
   const tp=s.tippen;if(!s.pausiert&&tp){$('fTitel').textContent=tp.lage==='schief'?'Handy senkrecht halten':tp.lage==='unten'?'Ruhig halten …':'Handy hochkant auf den Boden stellen';$('fText').textContent='Kamera frei in den Raum. Es vibriert, wenn der Boden sitzt.'}
   else if(!s.pausiert&&s.zeit<(s.fertigBis||0)){$('fTitel').textContent='Boden sitzt';$('fText').textContent='Jetzt auf die Raumecke zielen.'}
+  if(!s.pausiert&&s.wieder&&!tp){$('fTitel').textContent='Raumecke noch einmal zeigen';$('fText').textContent='Kurz auf dieselbe Ecke zielen. Das Modell stellt sich selbst wieder hin.'}
+  if(!s.pausiert&&s.wackelt){$('fTitel').textContent='Verfolgung unsicher';$('fText').textContent='Handy ruhig in den Raum halten, nicht auf eine leere Wand.'}
   ar.classList.toggle('tippt',!!tp);$('fTippAb').hidden=!tp;
   $('fFein').hidden=$('fHilfe').hidden=!!tp||m||!!s.pausiert;$('fAuto').hidden=!hand&&!(st==='wand'&&s.phiArt==='fang');$('fAuto').textContent=st==='wand'?'Neu zielen':'Automatik';document.querySelectorAll('.nurecke').forEach(b=>b.hidden=st!=='ecke');
   $('fBoden').textContent=(art==='tipp'?'Boden angetastet':art==='gemessen'?'Boden gemessen':art==='hand'?'Boden eingestellt':'Boden geschätzt')+` · ${de(hh,2)} m`;$('fBoden').classList.toggle('offen',art==='angenommen');
@@ -4664,8 +4693,8 @@ $('fSetzen').onclick=()=>{const s=lauf;if(!s||!s.frei||s.pausiert||!s.auge)retur
   if(s.schritt==='ecke'&&bodenArt(s)==='angenommen'&&!s.bodenOk){bodenBlatt(true);return} // Handyhöhe nie still annehmen
   if(s.schritt==='ecke'){let r=s.hand||(s.eckeFest?{...s.fund}:null),phi=s.hand?null:r&&r.phi;
     if(!r){const T=s.zeit,L=s.proben.filter(q=>T-q.zeit>90),N=L.length>2?L:s.proben;if(!N.length)return;const m=f=>{const w=N.map(f).sort((x,y)=>x-y);return w[w.length>>1]};r=strahlJetzt(s,s.gier+m(q=>wrap(q.a-s.gier)),m(q=>q.h))} // der Druck auf die Taste verwackelt: Bilder kurz davor zählen
-    if(!fuss(s,r))return;if(s.boden0==null)s.boden0=s.auge.y-HANDY.hoehe;s.eckeR=r;s.ecke=fuss(s,r);s.phi=phi??null;s.phiArt=phi!=null?'fang':null;s.wandFund=s.wandP=null;s.hand=null;s.schritt='wand';lageRechnen(s)}
-  else if(s.schritt==='wand'){if(s.phi==null)return;s.schritt='modell';lageRechnen(s);if(s.sim){s.b.wurzel.updateMatrixWorld(true);const q=s.b.wurzel.localToWorld(new THREE.Vector3(LAGE.a,0,LAGE.b));s.sim.pos=[0,0];s.sim.gier=Math.atan2(q.x,-q.z);s.sim.neig=-1.1/Math.hypot(q.x,q.z)}}
+    if(!fuss(s,r))return;if(s.boden0==null)s.boden0=s.auge.y-HANDY.hoehe;s.wieder=false;s.eckeAuto=phi!=null;s.eckeR=r;s.ecke=fuss(s,r);s.phi=phi??null;s.phiArt=phi!=null?'fang':null;s.wandFund=s.wandP=null;s.hand=null;s.schritt='wand';lageRechnen(s)}
+  else if(s.schritt==='wand'){if(s.phi==null)return;s.schritt='modell';s.ankerNeu=true;s.nfL=[];lageRechnen(s);if(s.sim){s.b.wurzel.updateMatrixWorld(true);const q=s.b.wurzel.localToWorld(new THREE.Vector3(LAGE.a,0,LAGE.b));s.sim.pos=[0,0];s.sim.gier=Math.atan2(q.x,-q.z);s.sim.neig=-1.1/Math.hypot(q.x,q.z)}}
   navigator.vibrate?.(25);anzeigen(s)};
 $('fHandy').onclick=()=>{$('fAnsicht').hidden=true;bodenBlatt(true)};$('fZurueck').onclick=$('fNeu').onclick=()=>lauf&&freiNeu(lauf);
 $('f90').onclick=()=>{lageSetzen({dreh:LAGE.dreh+90});blattZeigen()};$('fMehr').onclick=()=>{$('fAnsicht').hidden=!$('fAnsicht').hidden};$('fHoch').onclick=()=>{$('fAnsicht').hidden=true;blattAuf('dz')};
