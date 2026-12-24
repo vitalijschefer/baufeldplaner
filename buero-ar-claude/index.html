@@ -13,8 +13,35 @@ header{background:#12365a;color:#fff;padding:10px 14px;display:flex;align-items:
 .reihe{display:flex;gap:8px;align-items:center}.reihe>.w{flex:1}label{font-size:14px;color:#465a6b}input[type=text]{font:inherit;width:78px;min-height:44px;border:1px solid #c5d0da;border-radius:8px;padding:8px}
 .warn{color:#a3001f;font-weight:600}.leise{color:#5b6d7c;font-size:13px}
 #start{flex:1;display:grid;align-content:center;justify-items:center;gap:16px;padding:28px;text-align:center}#start p{max-width:420px;margin:0}
-#frei{flex:1;overflow:auto;padding:18px 16px;display:grid;gap:12px;align-content:start;background:#fff}#frei p{margin:0}select{font:inherit;min-height:44px;border:1px solid #c5d0da;border-radius:8px;padding:8px;background:#fff}
-#fMasse{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center;font-size:14px}#fMasse button{min-width:58px;font-size:20px}#fMasse b{font-size:15px}
+#laedt{font-weight:600}
+svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:22px;line-height:1;display:grid;place-items:center;flex:none}.rund svg{width:22px}
+.rund svg,.werk svg,.gross svg,#knauf svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#einr{position:fixed;inset:0;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
+.kopf{position:absolute;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center;z-index:3}.kopf .w{flex:1;min-width:0;line-height:1.25}.kopf b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kopf small{color:#4a5c6b}.kopf button{border:0;box-shadow:0 1px 5px #0002;min-height:44px}
+#eMeld{position:absolute;left:10px;right:10px;top:64px;margin:0;background:#fff4d6;color:#5d4300;z-index:3;padding:10px 12px;border-radius:10px;font-size:14px}
+.knopfleiste button svg{width:26px;height:26px;margin:0 auto 4px}.knopfleiste .gross svg{margin:0}
+#eFuss{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 20px #12365a22;padding:12px 12px max(14px,env(safe-area-inset-bottom));display:grid;gap:10px}#eFuss small{color:#5b6d7c;text-align:center}
+.werk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.werk button{border:0;background:#eef3f7;font-size:12.5px;padding:9px 2px 8px;border-radius:12px}
+.gross{min-height:54px;font-size:16px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px}.gross svg{width:24px}.gross:not(.haupt){flex:0 0 auto}.haupt.gross{background:#e4003a;border-color:#e4003a;flex:1}
+#griffe{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}#griffe>*{position:absolute;left:0;top:0;will-change:transform}
+.chip{pointer-events:auto;touch-action:none;min-height:40px;padding:4px 13px 4px 5px;border-radius:22px;border:0;background:#fff;color:#142b40;box-shadow:0 2px 9px #0005;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.chip i{font-style:normal;color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px}#cA i{background:#1f6fb5}#cB i{background:#d9780f}
+#knauf{pointer-events:auto;width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;background:#12365a;color:#fff;border:3px solid #fff;box-shadow:0 2px 9px #0006;touch-action:none}#knauf svg{width:26px}#knauf.an{background:#e4003a}
+.name{background:#12365ad9;color:#fff;font-weight:600;font-size:13px;border-radius:7px;padding:4px 8px}#nA{background:#1f6fb5}#nB{background:#d9780f}
+.blatt{--f:#12365a;position:absolute;left:0;right:0;bottom:0;background:#fff;color:#142b40;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;padding:12px 14px max(16px,env(safe-area-inset-bottom));display:grid;gap:10px;z-index:4}.bkopf{display:flex;align-items:center;justify-content:space-between}.bkopf b{color:var(--f);font-size:17px}.fertig{background:#12365a;color:#fff;border:0;border-radius:22px;padding:8px 18px}
+#blWert{border:0;background:#eef3f7;font-size:34px;font-weight:700;min-height:62px;border-radius:14px;font-variant-numeric:tabular-nums}#blWert.tippt{box-shadow:inset 0 0 0 2px var(--f)}
+.wahl{display:flex;background:#eef3f7;border-radius:12px;padding:3px;gap:3px}.wahl button{flex:1;border:0;background:none;min-height:42px;padding:6px 4px;font-size:14px;border-radius:10px}.wahl .gew{background:#fff;box-shadow:0 1px 4px #0003;color:var(--f)}
+#blBand{width:100%;height:58px;border-radius:10px;touch-action:none;cursor:ew-resize;display:block}#blFein button{min-height:50px;font-size:17px}
+#blTasten{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#blTasten button{min-height:50px;font-size:21px;border:0;background:#eef3f7}
+.blattAn #eFuss,.blattAn #fFuss{visibility:hidden}
+.nurfrei,.frei>#oben,.frei>#leiste{display:none!important}.frei>.nurfrei:not([hidden]){display:grid!important}#ar.frei{padding:0;color:#142b40}.frei>div:not(.nurfrei):not(#griffe):not(.blatt):not(#gross):not(#kGross){display:none}
+.frei>#fKarte{position:absolute;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));grid-template-columns:78px 1fr 44px;gap:11px;align-items:center;background:#fffffff2;border-radius:16px;padding:9px 10px;box-shadow:0 2px 14px #0004;z-index:2}.frei.handy>#fKarte{top:max(46px,env(safe-area-inset-top))}
+#fKarte b{font-size:17px;line-height:1.2;display:block}#fKarte p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#41525f}#fSchritte{display:flex;gap:5px;margin-bottom:5px}#fSchritte span{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:9px;background:#e7edf2;color:#5b6d7c}#fSchritte .jetzt{background:#12365a;color:#fff}#fSchritte .ok{background:#d5f0e0;color:#0c6b3c}#fEnde{font-size:17px;align-self:start}
+#fBild{width:78px}#fBild .boden{fill:#e3e8ec}#fBild .wa{fill:#d3e3f1}#fBild .wb{fill:#f5e4cd}#fBild .la,#fBild .lb{fill:none;stroke-width:3.5;stroke-linecap:round;stroke:none}#fBild circle{fill:#e4003a;opacity:0;transform-box:fill-box;transform-origin:center}#fBild .kiste{opacity:0;fill:#12365a;stroke:#fff}
+[data-schritt=ecke] .p1,[data-schritt=wand] .p2{opacity:1!important;animation:puls 1.3s infinite}[data-schritt=wand] .la,[data-schritt=modell] .la{stroke:#1f6fb5!important}[data-schritt=wand] .lb,[data-schritt=modell] .lb{stroke:#d9780f!important}[data-schritt=modell] .kiste{opacity:1!important}@keyframes puls{50%{transform:scale(1.55)}}
+.frei>#fLupe{position:absolute;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 134px);width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px #0006;background:#000;pointer-events:none}.frei.handy>#fLupe{top:170px}
+.frei>#fFuss{position:absolute;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));gap:8px;z-index:2}#fWerk{background:#fffffff2;border-radius:18px;padding:7px;box-shadow:0 2px 14px #0004}#fWerk .haupt{background:#12365a;color:#fff}#fAnsicht{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fffffff2;border-radius:16px;padding:8px;box-shadow:0 2px 14px #0004}#fAnsicht button{font-size:13px;padding:8px 4px;border:0;background:#eef3f7}#fAnsicht .gew{background:#12365a;color:#fff}
+#fHaupt button{box-shadow:0 2px 12px #0005}#fSimLeiste{background:#fffd;border-radius:12px;padding:4px 4px 4px 12px}#fSimLeiste button{min-height:38px;padding:6px 14px}
+.frei>#fBearb{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);opacity:.85;border-radius:24px;padding:10px 22px;visibility:hidden}.sehen>#fBearb{visibility:visible}.sehen>#fKarte,.sehen>#fFuss,.sehen>#griffe{visibility:hidden!important}.sehen>#griffe *{visibility:hidden}
 #ar{position:fixed;inset:0;z-index:10;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}
 #sim{position:fixed;inset:0;width:100%;height:100%;z-index:5}#ziel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #oben{position:relative;display:flex;gap:8px;align-items:flex-start}#stand{flex:1;background:#12365ae8;border-radius:10px;padding:9px 12px;font-size:14px}#stand b{display:block;font-size:16px}
@@ -40,17 +67,20 @@ header{background:#12365a;color:#fff;padding:10px 14px;display:flex;align-items:
 <div id="unten" hidden><p id="hinweis">Tippe an, wo du stehst. Etwa 5 m genau genügt.</p>
 <div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div>
 <div class="reihe"><button id="losAR" class="haupt w" disabled>Kamera starten</button><button id="losSim" disabled>Probelauf</button></div><p class="leise" id="arHinweis"></p></div>
-<div id="frei" hidden><p id="fInfo"></p>
-<div class="reihe"><label class="w" for="fEinheit">Einheit der Datei</label><select id="fEinheit"><option value="1">Meter</option><option value="0.01">Zentimeter</option><option value="0.001">Millimeter</option></select></div>
-<div class="reihe"><label class="w" for="fBezug">Bezugspunkt</label><select id="fBezug"><option value="mitte">Modellmitte</option><option value="null">Nullpunkt der Datei</option></select></div>
-<b>Lage zur Raumecke</b>
-<div class="reihe"><label class="w" for="fU">Entlang der Wand (m)</label><input type="text" id="fU" inputmode="decimal" value="1,50"></div>
-<div class="reihe"><label class="w" for="fV">Von der Wand weg (m)</label><input type="text" id="fV" inputmode="decimal" value="1,50"></div>
-<div class="reihe"><label class="w" for="fDreh">Drehung (°)</label><input type="text" id="fDreh" inputmode="decimal" value="0"></div>
-<div class="reihe"><label class="w" for="fHoehe">Handy über Boden (m), falls der Boden nicht erkannt wird</label><input type="text" id="fHoehe" inputmode="decimal" value="1,55"></div>
-<p id="fHinweis"></p><p class="leise" id="fKein">Kamera-AR geht nur auf Android in Chrome über eine https-Adresse.</p>
-<div class="reihe"><button id="fZurueck">Zurück</button><button id="fSim">Probelauf</button><button id="fAR" class="haupt w">Kamera starten</button></div></div>
+<p id="laedt" hidden>Modell wird geladen …</p>
 <canvas id="sim" hidden></canvas>
+<div id="einr" hidden>
+<div class="kopf"><button id="eZurueck" class="rund" aria-label="Zurück">‹</button><div class="w"><b id="eName"></b><small id="eMass"></small></div><button id="ePlan">Grundriss</button><button id="eModell" class="rund" aria-label="Einheit und Modelldaten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+<p id="eMeld" class="karte" hidden></p>
+<div id="eFuss" class="knopfleiste"><div class="werk"><button id="eEcke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><rect x="7" y="9" width="8" height="8" rx="1"/></svg>In die Ecke</button><button id="eAnA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18"/><rect x="7" y="7" width="11" height="10" rx="1"/></svg>An Wand A</button><button id="eAnB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18"/><rect x="7" y="7" width="10" height="11" rx="1"/></svg>An Wand B</button><button id="e90"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg>90° drehen</button></div>
+<div class="reihe"><button id="eSim" class="gross">Probelauf</button><button id="eAR" class="gross haupt w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>In der Kamera zeigen</button></div><small id="eKein" hidden>Die Kamera-Ansicht gibt es nur auf Android in Chrome.</small></div>
+<div id="modellBlatt" class="blatt" hidden><div class="bkopf"><b>Modell</b><button id="mZu" class="fertig">Fertig</button></div><p id="mInfo" style="white-space:pre-line;margin:0"></p><p style="margin:0">Einheit der Datei</p><div class="wahl"><button data-e="1">Meter</button><button data-e="0.01">Zentimeter</button><button data-e="0.001">Millimeter</button></div></div>
+<div id="griffe"><button id="cA" class="chip" hidden aria-label="Abstand zu Wand A ändern"><i>A</i><span id="cAw"></span></button><button id="cB" class="chip" hidden aria-label="Abstand zu Wand B ändern"><i>B</i><span id="cBw"></span></button><button id="knauf" hidden aria-label="Modell drehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button><span id="nA" class="name" hidden>Wand A</span><span id="nB" class="name" hidden>Wand B</span></div>
+<div id="blatt" class="blatt" hidden><div class="bkopf"><b id="blTitel"></b><button id="blZu" class="fertig">Fertig</button></div><button id="blWert" aria-label="Wert eintippen"></button>
+<div id="blAb" class="wahl"><button id="blMitte">ab Modellmitte</button><button id="blKante">ab Außenkante</button></div><div id="blViertel" class="wahl"><button data-w="0">0°</button><button data-w="90">90°</button><button data-w="180">180°</button><button data-w="-90">−90°</button></div>
+<canvas id="blBand" aria-label="Maßband, seitlich ziehen"></canvas><div id="blFein" class="reihe"><button id="blWeniger" class="w"></button><button id="blMehr" class="w"></button></div>
+<div id="blTasten" hidden><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="weg">⌫</button><button data-t="4">4</button><button data-t="5">5</button><button data-t="6">6</button><button data-t="pm">±</button><button data-t="7">7</button><button data-t="8">8</button><button data-t="9">9</button><button data-t=",">,</button><button data-t="0" style="grid-column:span 4">0</button></div></div>
+</div>
 <div id="ar" hidden><canvas id="ziel"></canvas>
 <div id="oben"><div id="stand"><b id="sTitel"></b><span id="sText"></span></div><canvas id="mini" width="264" height="264"></canvas></div>
 <div style="flex:1;min-height:0"><canvas id="lupe" width="300" height="300" hidden></canvas></div>
@@ -58,14 +88,16 @@ header{background:#12365a;color:#fff;padding:10px 14px;display:flex;align-items:
 <div class="reihe" id="rPeil"><button id="bAndere" class="w">Andere Kante</button><button id="bSetzen" class="haupt w">Setzen</button></div>
 <div class="reihe" id="rSicht" hidden><button id="bModell" class="w">Modell</button><button id="bUmriss" class="w">Umrisse</button><button id="bVerd" class="w">Verdeckung</button></div>
 <div class="reihe" id="rHoehe" hidden><button id="bTief" class="w">Höhe −5 cm</button><button id="bHoch" class="w">Höhe +5 cm</button></div>
-<div id="rFrei" hidden style="display:grid;gap:8px"><div id="fMasse" hidden>
-<span>Entlang der Wand <b id="fuW"></b></span><button data-f="u,-0.05">−</button><button data-f="u,0.05">+</button>
-<span>Von der Wand weg <b id="fvW"></b></span><button data-f="v,-0.05">−</button><button data-f="v,0.05">+</button>
-<span>Drehung <b id="fdW"></b></span><button data-f="dreh,-5">−</button><button data-f="dreh,5">+</button></div>
-<div id="fAnsicht" hidden><div class="reihe"><button id="fDarst" class="w"></button><button id="fLinien" class="w"></button><button id="fVerd" class="w"></button><button id="fGlas" class="w" hidden></button></div><div class="reihe" style="margin-top:8px"><span class="w" style="font-size:14px">Höhe <b id="fzW"></b></span><button data-f="dz,-0.01">−1 cm</button><button data-f="dz,0.01">+1 cm</button></div></div>
-<div class="reihe"><button id="fSetzen" class="haupt w"></button><button id="fNeu">Ecke neu</button><button id="fAus">Maße</button><button id="fMehr">Ansicht</button></div></div>
-<div class="reihe" id="rSim" hidden><button data-s="l" class="w">↶</button><button data-s="v" class="w">Vor</button><button data-s="z" class="w">Zurück</button><button data-s="r" class="w">↷</button><button data-s="h" class="w">↑</button><button data-s="t" class="w">↓</button></div>
+<div class="reihe" id="rSim" hidden><button data-s="l" class="w">↶</button><button data-s="v" class="w">Vor</button><button data-s="z" class="w">Zurück</button><button data-s="r" class="w">↷</button></div>
 <div class="reihe" id="rWeiter"><button id="bZurueck" class="w">Letzte löschen</button><button id="bZeigen" class="w">Planung zeigen</button><button id="bMehr" class="w">Ansicht</button><button id="bNach" class="w">Nachpeilen</button><button id="bEnde">Beenden</button></div></div>
+<div id="fKarte" class="karte nurfrei"><svg id="fBild" viewBox="0 0 96 84" aria-hidden="true"><path class="boden" d="M48 40 10 60l38 20 38-20z"/><path class="wa" d="M48 6v34L10 60V26z"/><path class="wb" d="M48 6v34l38 20V26z"/><path class="la" d="M48 40 10 60"/><path class="lb" d="M48 40l38 20"/><g class="kiste"><path d="M48 50l14 7-14 7-14-7z"/><path d="M34 57v-9l14-7 14 7v9l-14 7z"/></g><circle class="p1" cx="48" cy="40" r="5"/><circle class="p2" cx="18" cy="56" r="5"/><circle class="p2" cx="78" cy="56" r="5"/></svg>
+<div class="w"><div id="fSchritte"><span id="fs1">1 Ecke</span><span id="fs2">2 Wand</span><span id="fs3">3 Modell</span></div><b id="fTitel"></b><p id="fText"></p></div><button id="fEnde" class="rund" aria-label="Kamera beenden">✕</button></div>
+<canvas id="fLupe" class="nurfrei" width="300" height="300" hidden></canvas>
+<div id="fFuss" class="nurfrei"><div id="fAnsicht" class="karte" hidden><button id="fDurch">Durchsichtig</button><button id="fGlas">Scheiben</button><button id="fMasse">Maße</button><button id="fLinien">Wandlinien</button><button id="fVerd">Verdeckung</button><button id="fHoch">Höhe ändern</button></div>
+<div id="fSimLeiste" class="reihe" hidden><small class="w">Probelauf: ziehen = umsehen</small><button data-s="v">Näher</button><button data-s="z">Weiter weg</button></div>
+<div class="reihe" id="fHaupt"><button id="fZurueck" class="gross">Zurück</button><button id="fSetzen" class="gross haupt w"></button></div>
+<div id="fWerk" class="werk knopfleiste" hidden><button id="fNeu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Ecke neu</button><button id="f90"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg>90° drehen</button><button id="fMehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ansicht</button><button id="fSehen" class="haupt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ansehen</button></div></div>
+<button id="fBearb" class="nurfrei">Bearbeiten</button>
 <div id="gross" hidden><div><b id="gTitel"></b><p id="gText"></p></div><canvas id="gLupe" width="640" height="640"></canvas>
 <div class="bed"><div class="reihe"><button id="bL" class="pf w" aria-label="Linie nach links">◀</button><button id="bR" class="pf w" aria-label="Linie nach rechts">▶</button></div>
 <div class="reihe"><button id="bZoom" class="w">Zoom</button><button id="bFang" class="w">Kantenfang</button></div><div class="reihe"><button id="bZu" class="w">Schließen</button><button id="bSetzen2" class="haupt w">Setzen</button></div></div></div>
@@ -3961,7 +3993,7 @@ let arDa=false;
 
 // ── ABLAUF ──
 // s.P: Peilungen, s.fit: Ausgleich, s.kante: gesuchte Kante, s.linie: {a,h} Peillinie (Winkel, Steigung), s.modus: peilen | zeigen
-function neuerLauf(extra){renderer.outputEncoding=THREE.LinearEncoding;const S=S0.slice();return Object.assign({...szeneBauen(),P:[],fit:null,S,kante:-1,linie:null,modus:'peilen',nach:false,gesperrt:new Set(),weg:0,letztesAuge:null,dz:0,darst:0,fang:true,mehr:false,feld:1,umriss:true,verd:true,sicht:kantenSicht(S,gelaende(...S)+handhoehe()),ziel:zielpunkt(),korr:new THREE.Matrix4(),cam:new THREE.PerspectiveCamera(60,1,.1,1500),sprung:0},extra)}
+function neuerLauf(extra){VERD.uAn.value=0;renderer.outputEncoding=THREE.LinearEncoding;const S=S0.slice();return Object.assign({...szeneBauen(),P:[],fit:null,S,kante:-1,linie:null,modus:'peilen',nach:false,gesperrt:new Set(),weg:0,letztesAuge:null,dz:0,darst:0,fang:true,mehr:false,feld:1,umriss:true,verd:true,sicht:kantenSicht(S,gelaende(...S)+handhoehe()),ziel:zielpunkt(),korr:new THREE.Matrix4(),cam:new THREE.PerspectiveCamera(60,1,.1,1500),sprung:0},extra)}
 const augeXY=s=>[s.auge.x,-s.auge.z];
 function naechste(s){
   const S=s.fit?(s.nach?ST.raumZuPlan(s.fit,augeXY(s)):s.fit.S):S0;s.S=S;
@@ -3972,7 +4004,7 @@ function naechste(s){
   s.linie=null;s.kandidat=null;anzeigen(s);
 }
 function anzeigen(s){
-  if(s.frei)return freiAnzeigen(s);$('rFrei').hidden=true;$('mini').hidden=false;$('bEnde').hidden=false;
+  if(s.frei)return freiAnzeigen(s);
   const n=s.P.length,peil=s.modus==='peilen',f=s.fit,st=$('stand');
   $('rPeil').hidden=$('bZurueck').hidden=!peil;$('rSicht').hidden=$('rHoehe').hidden=peil||!s.mehr;$('bMehr').hidden=$('bNach').hidden=peil;$('bMehr').textContent=s.mehr?'Weniger':'Ansicht';$('rSim').hidden=!s.sim;
   $('bZurueck').textContent=s.nach?'Abbrechen':f&&!f.passt&&f.verdacht>=0?`Kante ${f.verdacht+1} löschen`:'Letzte löschen';$('bZurueck').disabled=!n;$('bZeigen').disabled=!f||n<3||s.nach;$('bZeigen').hidden=s.nach||!peil;
@@ -4128,12 +4160,12 @@ function rendererNeu(){if(!renderer){renderer=new THREE.WebGLRenderer({canvas:$(
 function beenden(){const s=lauf;if(!s)return;if(s.sitzung)s.sitzung.end().catch(()=>ende(s));else ende(s)}
 function ende(s,meldung){if(lauf!==s)return;lauf=null;zug=null;renderer.setAnimationLoop(null);renderer.xr.enabled=false;cancelAnimationFrame(s.raf);s.leser?.weg();s.treffer?.cancel?.();if(s.simTex)renderer.getContext().deleteTexture(s.simTex);grossZu();$('kGross').hidden=true;$('ar').classList.remove('handy');s.anker?.delete?.();$('ar').hidden=$('sim').hidden=true;
   s.scene.traverse(o=>{o.geometry?.dispose();[].concat(o.material||[]).forEach(m=>{m.map?.dispose();m.alphaMap?.dispose();m.dispose()})});s.foto?.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()});
-  if(meldung){const h=s.frei?$('fHinweis'):$('hinweis');h.className='warn';h.textContent=meldung}planZeichnen()}
+  if(s.frei){$('ar').classList.remove('frei','sehen');einrichten(meldung);return}if(meldung){const h=$('hinweis');h.className='warn';h.textContent=meldung}planZeichnen()}
 
 // ── HANDY (WebXR) ──
 $('losAR').onclick=()=>S0&&arStart(neuerLauf);
 async function arStart(mach){
-  if(lauf)return;const kn=[$('losAR'),$('fAR')];kn.forEach(k=>k.disabled=true);let s,sitzung;const hin=mach===neuerLauf?$('hinweis'):$('fHinweis');
+  if(lauf)return;const kn=[$('losAR'),$('eAR')],frei=mach!==neuerLauf;kn.forEach(k=>k.disabled=true);let s,sitzung;const hin=$('hinweis');
   try{
     rendererNeu();$('ar').hidden=false;
     sitzung=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['local','dom-overlay'],optionalFeatures:['camera-access','anchors','depth-sensing','hit-test'],domOverlay:{root:$('ar')},depthSensing:{usagePreference:['cpu-optimized'],dataFormatPreference:['luminance-alpha','float32']}});
@@ -4143,10 +4175,10 @@ async function arStart(mach){
     s.raum.addEventListener('reset',()=>{if(s.frei){s.anker=null;s.korr.identity();s.hoehen=[];s.bodenLive=null;return freiNeu(s)}s.P=[];s.fit=null;s.basis=null;s.anker=null;s.korr.identity();s.modus='peilen';s.nach=false;s.begonnen=false;s.kante=-1;s.meldung='Raumbezug verloren. Bitte neu beginnen.'});
     anzeigen(s);
     renderer.setAnimationLoop((zeit,frame)=>{try{xrBild(s,zeit,frame)}catch(e){console.error(e);s.fehler='Anzeige unterbrochen: '+e.message;sitzung.end().catch(()=>ende(s,s.fehler))}});
-  }catch(e){if(sitzung)await sitzung.end().catch(()=>{});if(s)ende(s);$('ar').hidden=true;hin.className='warn';hin.textContent='Kamera konnte nicht starten. Freigabe in Chrome und „Google Play-Dienste für AR“ prüfen. ('+e.name+')'}
+  }catch(e){if(sitzung)await sitzung.end().catch(()=>{});if(s)ende(s);$('ar').hidden=true;const m='Kamera konnte nicht starten. Freigabe in Chrome und „Google Play-Dienste für AR“ prüfen. ('+e.name+')';if(!frei){hin.className='warn';hin.textContent=m}else if(EIN)eMeldung(m);else einrichten(m)}
   kn.forEach(k=>k.disabled=!arDa);
 }
-function pause(s,t,u){s.pausiert=true;$('lTitel').textContent=t;$('lText').textContent=u;$('bSetzen').disabled=$('fSetzen').disabled=true}
+function pause(s,t,u){if(s.frei){if(s.pausiert!==t)freiPause(s,t);return}s.pausiert=true;$('lTitel').textContent=t;$('lText').textContent=u;$('bSetzen').disabled=true}
 function xrBild(s,zeit,frame){
   if(!frame||lauf!==s)return;const pose=frame.getViewerPose(s.raum);renderer.setClearColor(0,0);renderer.clear();
   if(!pose||pose.emulatedPosition||!pose.views.length||s.sitzung.visibilityState!=='visible'){s.seit=0;pause(s,'Position wird gesucht','Handy langsam über Boden und Gebäude schwenken.');return}
@@ -4166,7 +4198,7 @@ function xrBild(s,zeit,frame){
   if(s.meldung){$('lText').textContent=s.meldung;s.meldung=null}
 }
 function tiefe(s,frame,view){
-  VERD.uAn.value=0;if(!s.verd||(s.modus!=='zeigen'&&s.schritt!=='mitte')||!frame.getDepthInformation)return;let d;try{d=frame.getDepthInformation(view)}catch{}if(!d||!d.data)return;
+  VERD.uAn.value=0;if(!s.verd||(s.modus!=='zeigen'&&s.schritt!=='modell')||!frame.getDepthInformation)return;let d;try{d=frame.getDepthInformation(view)}catch{}if(!d||!d.data)return;
   const flt=s.sitzung.depthDataFormat==='float32',w=d.width,h=d.height;
   if(!s.tiefe||s.tiefe.image.width!==w||s.tiefe.image.height!==h){s.tiefe?.dispose();s.tiefe=flt?new THREE.DataTexture(new Float32Array(w*h),w,h,THREE.RedFormat,THREE.FloatType):new THREE.DataTexture(new Uint8Array(w*h*2),w,h,THREE.LuminanceAlphaFormat,THREE.UnsignedByteType);s.tiefe.magFilter=s.tiefe.minFilter=THREE.NearestFilter}
   s.tiefe.image.data.set(flt?new Float32Array(d.data):new Uint8Array(d.data));s.tiefe.needsUpdate=true;VERD.uTiefe.value=s.tiefe;VERD.uUv.value.fromArray(d.normDepthBufferFromNormView.matrix);VERD.uMeter.value=d.rawValueToMeters;VERD.uFloat.value=flt?1:0;
@@ -4219,10 +4251,116 @@ function simLauf(s,f,hoehe){
 document.querySelectorAll('[data-s]').forEach(b=>{let t;const tu=()=>{const q=lauf&&lauf.sim;if(!q)return;const a=b.dataset.s;if(a==='l')q.gier-=.02;if(a==='r')q.gier+=.02;if(a==='h')q.neig+=.02;if(a==='t')q.neig-=.02;if(a==='v'||a==='z'){const d=a==='v'?.08:-.08;q.pos=[q.pos[0]+Math.sin(q.gier)*d,q.pos[1]+Math.cos(q.gier)*d]}};
   b.onpointerdown=()=>{clearInterval(t);tu();t=setInterval(tu,30)};for(const e of ['pointerup','pointerleave','pointercancel'])b.addEventListener(e,()=>clearInterval(t))});
 </script>
-<script>// Freier Test ohne Projektpaket: GLB laden, Raumecke am Boden festlegen (Eckpunkt, dann Punkt an der Wand), Modellmitte
-// über Abstände zur Ecke setzen. Achsen: u entlang der gewählten Wand, v rechtwinklig davon zur Seite des Bedieners.
-let GLB=null; // {name, wurzel, mass:[x,y,z], min, max, drei}
-const zahl=(id,d)=>{const v=parseFloat($(id).value.replace(',','.'));return Number.isFinite(v)?v:d};
+<script>// Bühne für den freien Test: Raumecke mit Wand A (links) und Wand B (rechts), Modell, Maße und Griffe.
+// Dieselbe Bühne steht in der 3D-Einrichtung und im Kamerabild. Achsen im Raum: x = Abstand zu Wand A, z = Abstand zu Wand B, y oben.
+const FA='#1f6fb5',FB='#d9780f',LAGE={a:2,b:2,dreh:0,dz:0,ab:'mitte',einheit:1};
+const gradAuf=w=>((w+180)%360+360)%360-180;
+function halb(d=LAGE.dreh){const f=LAGE.einheit,c=Math.abs(Math.cos(d*R)),s=Math.abs(Math.sin(d*R)),l=GLB.mass[0]*f/2,b=GLB.mass[2]*f/2;return [c*l+s*b,s*l+c*b]}
+// Einzige Stelle, die die Lage ändert: hält das Modell vor den Wänden
+function lageSetzen(neu){Object.assign(LAGE,neu);LAGE.dreh=gradAuf(LAGE.dreh);const [x,z]=halb();LAGE.a=Math.min(60,Math.max(x,LAGE.a));LAGE.b=Math.min(60,Math.max(z,LAGE.b));LAGE.dz=Math.max(-3,Math.min(5,LAGE.dz));if(BUE)BUE.stellen()}
+const massVon=k=>k==='dreh'||k==='dz'?LAGE[k]:LAGE[k]-(LAGE.ab==='kante'?halb()[k==='a'?0:1]:0);
+const massSetzen=(k,v)=>lageSetzen({[k]:k==='dreh'||k==='dz'?v:v+(LAGE.ab==='kante'?halb()[k==='a'?0:1]:0)});
+let BUE=null;
+const flach=(c,o=1,tiefe=true)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).convertSRGBToLinear(),transparent:o<1||!tiefe,opacity:o,depthTest:tiefe,depthWrite:false,side:THREE.DoubleSide});
+function schrift(text,farbe){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=farbe;g.beginPath();g.arc(128,128,104,0,7);g.fill();g.fillStyle='#fff';g.font='bold 150px "Segoe UI",system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,138);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+let UMWELT=null;
+function umwelt(){ // helle Halle mit Lichtbändern als Spiegelung für Lack, Glas und Metall
+  if(UMWELT)return UMWELT;const s=new THREE.Scene(),m=(c,x,y,z,px,py,pz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(x,y,z),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));o.position.set(px,py,pz);s.add(o)};
+  m(0x8d949a,20,10,20,0,3,0);m(0x5d5a55,20,.1,20,0,-1.9,0);for(const x of [-5,0,5])m(0xffffff,1.6,.1,16,x,7.8,0);m(0xe8eef4,.1,4,14,-9.8,4,0);m(0xf6efe4,14,4,.1,0,4,9.8);
+  const p=new THREE.PMREMGenerator(renderer);UMWELT=p.fromScene(s,.03).texture;p.dispose();return UMWELT}
+function buehneBauen(mitRaum){
+  const w=new THREE.Group(),halter=new THREE.Group(),huelle=new THREE.Group(),einheit=new THREE.BoxGeometry(1,1,1),f=()=>LAGE.einheit;
+  huelle.add(GLB.wurzel);halter.add(huelle);w.add(halter);
+  const teil=(c,o,t,r=5)=>{const m=new THREE.Mesh(einheit,flach(c,o,t));m.renderOrder=r;w.add(m);return m};
+  const strich=(m,x0,z0,x1,z1,b,y=.006)=>{const l=Math.hypot(x1-x0,z1-z0);m.visible=l>.004;m.position.set((x0+x1)/2,y,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);m.scale.set(Math.max(l,.001),.002,b)};
+  // Schatten unter dem Modell: bindet es sichtbar an den Boden
+  const sc=document.createElement('canvas');sc.width=sc.height=128;const sg=sc.getContext('2d');sg.filter='blur(9px)';sg.fillStyle='#000';sg.fillRect(22,22,84,84);const schatten=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,opacity:.42,depthWrite:false}));schatten.renderOrder=1;w.add(schatten);
+  const M={};for(const [k,c] of [['a',FA],['b',FB]])M[k]={aussen:teil(c,1,false,6),innen:teil(c,.4,false,6),t0:teil(c,1,false,6),t1:teil(c,1,false,6)};
+  const kreuz=[teil(0xe4003a,1,false,7),teil(0xe4003a,1,false,7)],ring=new THREE.Mesh(new THREE.RingGeometry(.985,1,96).rotateX(-Math.PI/2),flach(0x12365a,.75));ring.renderOrder=4;w.add(ring);
+  const fuss=[teil(FA,1,true,3),teil(FB,1,true,3)],lot=new THREE.Mesh(einheit,flach(0x12365a,.8));lot.renderOrder=5;w.add(lot);
+  let waende=[];
+  if(mitRaum){const wand=(c,A)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));if(A)m.rotation.y=Math.PI/2;w.add(m);const s=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:schrift(A?'A':'B',A?FA:FB),transparent:true}));if(A)s.rotation.y=Math.PI/2;w.add(s);return [m,s]};
+    waende=[wand(0xd9e6f1,true),wand(0xf3e7d8,false)];const bo=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf7f8f9}));bo.position.y=-.012;w.add(bo);const git=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xcfd7de}));git.position.y=-.006;w.add(git);waende.push(bo,git)}
+  const B={wurzel:w,halter,huelle,ring,lot,masse:true,griffe:true,breite:.03,radius:1,
+    stellen(){const e=f(),{a,b,dreh,dz}=LAGE,[hx,hz]=halb(),[L,,T]=GLB.mass.map(v=>v*e),t=this.breite;
+      huelle.scale.setScalar(e);huelle.position.set(-(GLB.min[0]+GLB.max[0])/2*e,-GLB.min[1]*e,-(GLB.min[2]+GLB.max[2])/2*e);halter.position.set(a,dz,b);halter.rotation.y=-dreh*R;
+      schatten.position.set(a,.003,b);schatten.rotation.y=-dreh*R;schatten.scale.set(L*1.42+.12,1,T*1.42+.12);schatten.material.opacity=Math.max(0,.42-Math.abs(dz)*.5);
+      this.radius=Math.hypot(L,T)/2+Math.max(.12,t*3);ring.position.set(a,.005,b);ring.scale.setScalar(this.radius);ring.visible=this.griffe;
+      const an=this.masse&&halter.visible,ta=t*4;schatten.visible=halter.visible;strich(M.a.aussen,0,b,a-hx,b,t);strich(M.a.innen,Math.max(0,a-hx),b,a,b,t);strich(M.a.t0,0,b-ta,0,b+ta,t);strich(M.b.aussen,a,0,a,b-hz,t);strich(M.b.innen,a,Math.max(0,b-hz),a,b,t);strich(M.b.t0,a-ta,0,a+ta,0,t);
+      const m=LAGE.ab==='mitte',xa=m?a:a-hx,zb=m?b:b-hz;strich(M.a.t1,xa,b-ta,xa,b+ta,t);strich(M.b.t1,a-ta,zb,a+ta,zb,t);
+      for(const k of ['a','b']){for(const q of Object.values(M[k]))q.visible=q.visible&&an;M[k].innen.visible=an&&m}
+      strich(kreuz[0],a-ta,b,a+ta,b,t);strich(kreuz[1],a,b-ta,a,b+ta,t);kreuz.forEach(q=>q.visible=an&&m);
+      const LA=mitRaum?this.raum[1]:Math.max(2.5,b+hz),LB=mitRaum?this.raum[0]:Math.max(2.5,a+hx);strich(fuss[0],0,0,0,LA,t*1.3,.004);strich(fuss[1],0,0,LB,0,t*1.3,.004);lot.position.set(0,1.2,0);lot.scale.set(t,2.4,t);fuss.concat(lot).forEach(q=>q.visible=mitRaum||this.linien!==false);if(this.plan)lot.visible=false;
+      if(mitRaum){const [X,Z]=this.raum,H=2.5,[[wa,sa],[wb,sb],bo,git]=waende;wa.scale.set(Z,H,1);wa.position.set(-.01,H/2,Z/2);wb.scale.set(X,H,1);wb.position.set(X/2,H/2,-.01);wa.visible=sa.visible=wb.visible=sb.visible=!this.plan;const g=Math.max(1,Math.min(2.4,(X+Z)/9));sa.scale.setScalar(g);sb.scale.setScalar(g);sa.position.set(.01,H*.66,Z*.72);sb.position.set(X*.72,H*.66,.01);bo.scale.set(X,1,Z);bo.position.x=X/2;bo.position.z=Z/2;
+        if(git.userData.k!==X+'_'+Z){git.userData.k=X+'_'+Z;const p=[];for(let i=1;i<=X;i++)p.push(i,0,0,i,0,Z);for(let i=1;i<=Z;i++)p.push(0,0,i,X,0,i);git.geometry.dispose();git.geometry=geo(new Float32Array(p))}}
+    },
+    raumMessen(){const [x,z]=halb();this.raum=[Math.max(4,Math.ceil(LAGE.a+x+1)),Math.max(4,Math.ceil(LAGE.b+z+1))]}};
+  if(mitRaum)B.raumMessen();B.stellen();return B;
+}
+
+// ── MASSE UND GRIFFE IM BILD ── ans: {vp: Welt→Bild, welt: Raum→Welt, W, H, oben, unten: freier Bereich}
+const inBild=(q,x,y,z)=>{const p=new THREE.Vector4(x,y,z,1).applyMatrix4(q.welt).applyMatrix4(q.vp);return p.w<=.02?null:[q.W*(1+p.x/p.w)/2,q.H*(1-p.y/p.w)/2]};
+function raumStrahl(q,x,y){const inv=q.vp.clone().multiply(q.welt).invert(),p=z=>{const v=new THREE.Vector4(2*x/q.W-1,1-2*y/q.H,z,1).applyMatrix4(inv);return new THREE.Vector3(v.x/v.w,v.y/v.w,v.z/v.w)},o=p(-1),d=p(.9).sub(o).normalize();return {o,d}}
+const aufHoehe=(s,h)=>{const t=(h-s.o.y)/s.d.y;return t>0&&t<400?[s.o.x+t*s.d.x,s.o.z+t*s.d.z]:null};
+function modellTreffer(s){const e=LAGE.einheit,c=Math.cos(LAGE.dreh*R),n=Math.sin(LAGE.dreh*R),lo=v=>new THREE.Vector3(v.x*c+v.z*n,v.y,-v.x*n+v.z*c),h=GLB.mass.map(v=>Math.max(.12,v*e/2)),o=lo(s.o.clone().sub(new THREE.Vector3(LAGE.a,LAGE.dz,LAGE.b))),d=lo(s.d);
+  const b=new THREE.Box3(new THREE.Vector3(-h[0],0,-h[2]),new THREE.Vector3(h[0],h[1]*2,h[2])),p=new THREE.Ray(o,d).intersectBox(b,new THREE.Vector3());return p?s.o.y+s.d.y*p.distanceTo(o):null}
+const knopfPlatz=(v=BUE.versatz||0)=>{const r=BUE.radius,w=(LAGE.dreh+v)*R;return [LAGE.a+r*Math.cos(w),LAGE.b+r*Math.sin(w)]};
+// Platz für den Drehgriff im Bild: vorn am Modell; sonst die dem Bediener nächste sichtbare Stelle des Rings, notfalls am unteren Rand
+function griffPlatz(q){const m=inBild(q,LAGE.a,0,LAGE.b);if(!m)return null;const da=v=>{const [x,z]=knopfPlatz(v),p=inBild(q,x,0,z);return p&&p[0]>26&&p[0]<q.W-26&&p[1]>q.oben+26&&p[1]<q.unten-26&&Math.hypot(p[0]-m[0],p[1]-m[1])>75?p:null};
+  let p=da(0);if(p){BUE.versatz=0;return p}p=BUE.versatz?da(BUE.versatz):null;if(p&&p[1]>m[1])return p;let gut=null;for(let v=-165;v<=180;v+=15){const c=da(v);if(c&&c[1]>m[1]+20&&(!gut||c[1]>gut[1])){gut=c;BUE.versatz=v}}
+  if(gut)return gut;return m[0]>-q.W&&m[0]<2*q.W&&m[1]<q.unten&&m[1]>q.oben-200?[Math.max(60,Math.min(q.W-60,m[0]+70)),q.unten-34]:null}
+function griffeZeichnen(q){
+  const an=BUE&&BUE.wurzel.visible!==false,[hx,hz]=GLB?halb():[0,0],set=(el,p)=>{el.hidden=!p;if(p)el.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`};
+  const drin=(p,r=60)=>p&&p[0]>-r&&p[0]<q.W+r&&p[1]>q.oben-r&&p[1]<q.unten+r?p:null,klemm=(p,b)=>p&&[Math.max(b,Math.min(q.W-b,p[0])),Math.max(q.oben+22,Math.min(q.unten-22,p[1]))];
+  const m=an&&BUE.masse&&BUE.halter.visible,ma=m&&klemm(drin(inBild(q,Math.max(0,LAGE.a-hx)/2,0,LAGE.b),130),56),mb=m&&klemm(drin(inBild(q,LAGE.a,0,Math.max(0,LAGE.b-hz)/2),130),56);
+  if(ma&&mb&&Math.abs(ma[0]-mb[0])<112&&Math.abs(ma[1]-mb[1])<44){const v=Math.max(ma[0],mb[0])>q.W/2;const l=(ma[0]+mb[0])/2;ma[0]=Math.max(56,l-58);mb[0]=Math.min(q.W-56,l+58);if(mb[0]-ma[0]<112)(v?ma:mb)[1]+=46}
+  set($('cA'),ma);set($('cB'),mb);const tA=de(massVon('a'),2)+' m',tB=de(massVon('b'),2)+' m';if($('cAw').textContent!==tA)$('cAw').textContent=tA;if($('cBw').textContent!==tB)$('cBw').textContent=tB;
+  const k=an&&BUE.griffe&&griffPlatz(q);let kk=k&&klemm(k,28);if(kk)for(const o of [ma,mb])if(o&&Math.abs(o[0]-kk[0])<80&&Math.abs(o[1]-kk[1])<46)kk[1]=o[1]+48;set($('knauf'),kk);
+  const w=an&&q.namen;set($('nA'),w&&drin(inBild(q,0,.0,Math.min(1.3,LAGE.b/2+.6)),0));set($('nB'),w&&drin(inBild(q,Math.min(1.3,LAGE.a/2+.6),.0,0),0));
+}
+// Anfassen: Modell schieben, Knauf drehen, zwei Finger drehen das Modell (Kamera) oder zoomen (Einrichtung). leer: Ziehen neben dem Modell
+function anfassen(el,ansicht,leer){
+  const F=new Map();let z=null,rast='';const ruck=k=>{if(k&&k!==rast)navigator.vibrate?.(12);rast=k};
+  const frei=e=>!e.target.closest('button,.karte,.blatt,.knopfleiste,.kopf')||e.target.closest('#knauf,.chip');
+  el.addEventListener('pointerdown',e=>{const q=ansicht();if(!q||!frei(e))return;e.preventDefault();F.set(e.pointerId,[e.clientX,e.clientY]);
+    if(F.size===2){const [a,b]=[...F.values()];z={art:'zwei',w:Math.atan2(b[1]-a[1],b[0]-a[0]),l:Math.hypot(b[0]-a[0],b[1]-a[1]),dreh:LAGE.dreh};return}
+    if(e.target.closest('#knauf')){const p=aufHoehe(raumStrahl(q,e.clientX,e.clientY),0);z={art:'dreh',weit:0,x:e.clientX,y:e.clientY,d0:LAGE.dreh,w0:p?Math.atan2(p[1]-LAGE.b,p[0]-LAGE.a):null};$('knauf').classList.add('an');return}
+    const s=raumStrahl(q,e.clientX,e.clientY),chip=e.target.closest('.chip');let h=q.schieben!==false?modellTreffer(s):null;const nur=chip&&h==null&&q.schieben!==false?(h=0,chip.id==='cA'?'a':'b'):null,p=h!=null&&aufHoehe(s,h);
+    if(p){z={art:'schieb',h,p,nur,chip,x:e.clientX,y:e.clientY,a:LAGE.a,b:LAGE.b};document.body.classList.add('schiebt')}else z={art:'leer',x:e.clientX,y:e.clientY}});
+  el.addEventListener('pointermove',e=>{const q=ansicht();if(!q||!F.has(e.pointerId)||!z)return;F.set(e.pointerId,[e.clientX,e.clientY]);
+    if(z.art==='zwei'){if(F.size<2)return;const [a,b]=[...F.values()],w=Math.atan2(b[1]-a[1],b[0]-a[0]),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(leer&&leer.zoom){leer.zoom(z.l/l);z.l=l}else if(q.schieben!==false){lageSetzen({dreh:Math.round(z.dreh+wrap(w-z.w)/R)})}return}
+    if(z.art==='leer'){if(leer)leer.ziehen(e.clientX-z.x,e.clientY-z.y);z.x=e.clientX;z.y=e.clientY;return}
+    const s=raumStrahl(q,e.clientX,e.clientY);
+    if(z.art==='dreh'){z.weit+=Math.hypot(e.clientX-z.x,e.clientY-z.y);z.x=e.clientX;z.y=e.clientY;if(z.weit<6)return;const p=aufHoehe(s,0);if(!p)return;const wf=Math.atan2(p[1]-LAGE.b,p[0]-LAGE.a);z.w0??=wf;let w=gradAuf(z.d0+wrap(wf-z.w0)/R);const r=Math.round(w/45)*45,g=Math.abs(w-r)<5;w=g?r:Math.round(w);ruck(g?'d'+r:'');lageSetzen({dreh:w});blattZeigen()}
+    if(z.art==='schieb'){if(z.chip&&!z.los&&Math.hypot(e.clientX-z.x,e.clientY-z.y)<8)return;z.los=true;const p=aufHoehe(s,z.h);if(!p)return;const [hx,hz]=halb();let a=z.a+(z.nur==='b'?0:p[0]-z.p[0]),b=z.b+(z.nur==='a'?0:p[1]-z.p[1]),k='';if(a-hx<.09){a=hx;k+='A'}else a=Math.round(a*100)/100;if(b-hz<.09){b=hz;k+='B'}else b=Math.round(b*100)/100;ruck(k);lageSetzen({a,b});blattZeigen()}});
+  const auf=e=>{if(!F.delete(e.pointerId))return;if(z&&z.art==='dreh'&&z.weit<6&&e.type==='pointerup')blattAuf('dreh');if(z&&z.art==='schieb'&&z.chip&&z.los)chipZog=performance.now();if(z&&z.art==='schieb'&&(!z.chip||z.los)&&leer&&leer.fertig)leer.fertig();$('knauf').classList.remove('an');document.body.classList.remove('schiebt');z=null;rast=''};
+  el.addEventListener('pointerup',auf);el.addEventListener('pointercancel',auf);
+}
+
+let chipZog=-1e9; // nach dem Ziehen an einem Maßschild kein Maßblatt öffnen
+// ── MASSBLATT ── großer Wert, Maßband zum Ziehen, Feintasten, Ziffernfeld (die Handytastatur steht im Kamerabild nicht sicher bereit)
+let blatt=null;
+const BLATT={a:{t:'Abstand zu Wand A',f:FA,s:.01,px:220,n:2,e:' m'},b:{t:'Abstand zu Wand B',f:FB,s:.01,px:220,n:2,e:' m'},dreh:{t:'Drehung',f:'#12365a',s:1,px:2.4,n:0,e:'°'},dz:{t:'Höhe über Boden',f:'#12365a',s:.01,px:400,n:2,e:' m'}};
+function blattAuf(k){blatt={k,tipp:null};$('blatt').hidden=false;document.body.classList.add('blattAn');blattZeigen()}
+function blattZu(){blatt=null;$('blatt').hidden=true;document.body.classList.remove('blattAn')}
+function blattZeigen(){
+  if(!blatt)return;const D=BLATT[blatt.k],v=massVon(blatt.k),laenge=blatt.k==='a'||blatt.k==='b',tip=blatt.tipp!=null;$('blTitel').textContent=D.t;$('blatt').style.setProperty('--f',D.f);$('blWert').textContent=tip?(blatt.tipp||'0')+D.e:de(v,D.n)+D.e;$('blWert').classList.toggle('tippt',tip);
+  $('blAb').hidden=!laenge||tip;$('blViertel').hidden=blatt.k!=='dreh'||tip;$('blBand').hidden=$('blFein').hidden=tip;$('blTasten').hidden=!tip;$('blMitte').classList.toggle('gew',LAGE.ab==='mitte');$('blKante').classList.toggle('gew',LAGE.ab==='kante');$('blWeniger').textContent=$('blMehr').textContent='';$('blWeniger').textContent=blatt.k==='dreh'?'−1°':'−1 cm';$('blMehr').textContent=blatt.k==='dreh'?'+1°':'+1 cm';
+  if(tip)return;const c=$('blBand'),p=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(!W)return;if(c.width!==Math.round(W*p)){c.width=W*p;c.height=H*p}const g=c.getContext('2d');g.setTransform(p,0,0,p,0,0);g.fillStyle='#ffd447';g.fillRect(0,0,W,H);
+  const st=blatt.k==='dreh'?5:.05,gr=blatt.k==='dreh'?45:.5,mi=blatt.k==='dreh'?15:.1,L=(W/2)/D.px;g.strokeStyle=g.fillStyle='#2b2410';g.textAlign='center';g.font='600 13px "Segoe UI",system-ui';
+  for(let i=Math.ceil((v-L)/st);i<=(v+L)/st;i++){const w=i*st,x=W/2+(w-v)*D.px,teil=m=>Math.abs(w/m-Math.round(w/m))<1e-6,h=teil(gr)?26:teil(mi)?17:9;g.lineWidth=teil(gr)?2:1;g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();if(teil(gr))g.fillText(blatt.k==='dreh'?gradAuf(w)+'°':de(w,1),x,43)}
+  g.fillStyle='#e4003a';g.fillRect(W/2-1.5,0,3,H);g.beginPath();g.moveTo(W/2-9,H);g.lineTo(W/2+9,H);g.lineTo(W/2,H-11);g.fill();
+}
+{const c=$('blBand');let z=null;c.onpointerdown=e=>{z={x:e.clientX,v:massVon(blatt.k)};c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!z||!blatt)return;const D=BLATT[blatt.k];massSetzen(blatt.k,Math.round((z.v-(e.clientX-z.x)/D.px)/D.s)*D.s);blattZeigen()};c.onpointerup=c.onpointercancel=()=>z=null;
+ for(const [id,d] of [['blWeniger',-1],['blMehr',1]]){let t,w;const tu=()=>{if(!blatt)return;const D=BLATT[blatt.k];massSetzen(blatt.k,(Math.round(massVon(blatt.k)/D.s)+d)*D.s);blattZeigen()},aus=()=>{clearTimeout(w);clearInterval(t)};$(id).onpointerdown=()=>{aus();tu();w=setTimeout(()=>t=setInterval(tu,60),350)};for(const e of ['pointerup','pointerleave','pointercancel'])$(id).addEventListener(e,aus)}
+ $('blZu').onclick=()=>{if(blatt&&blatt.tipp!=null){const v=parseFloat(blatt.tipp.replace(',','.'));if(Number.isFinite(v))massSetzen(blatt.k,v);blatt.tipp=null;blattZeigen();return}blattZu();if(EIN)EIN.fertig()};
+ $('blWert').onclick=()=>{blatt.tipp=blatt.tipp==null?'':null;blattZeigen()};$('blMitte').onclick=()=>{LAGE.ab='mitte';BUE.stellen();blattZeigen()};$('blKante').onclick=()=>{LAGE.ab='kante';BUE.stellen();blattZeigen()};
+ $('blViertel').onclick=e=>{const w=e.target.dataset.w;if(w!=null){lageSetzen({dreh:+w});blattZeigen()}};
+ $('blTasten').onclick=e=>{const t=e.target.dataset.t;if(!t||!blatt)return;let v=blatt.tipp;if(t==='weg')v=v.slice(0,-1);else if(t==='pm')v=v[0]==='-'?v.slice(1):'-'+v;else if(t===','?!v.includes(','):v.replace(/[-,]/g,'').length<5)v+=t;blatt.tipp=v;blattZeigen()};
+ for(const k of ['a','b'])$('c'+k.toUpperCase()).onclick=()=>{if(performance.now()-chipZog>300)blattAuf(k)}}
+</script>
+<script>// Freier Test ohne Projektpaket: GLB laden, in 3D zu einer Raumecke einrichten, dann in der Kamera Ecke und Wand anvisieren.
+let GLB=null,EIN=null; // GLB: {name, wurzel, mass:[x,y,z], min, max, drei, glas}; EIN: laufende 3D-Einrichtung
 async function glbLesen(buf,name){
   let j;const u=new DataView(buf);
   try{if(buf.byteLength>20&&u.getUint32(0,true)===0x46546C67)j=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,u.getUint32(12,true))));else j=JSON.parse(new TextDecoder().decode(buf))}catch{throw Error('Das ist keine GLB-Datei.')}
@@ -4232,38 +4370,63 @@ async function glbLesen(buf,name){
   const g=await new Promise((ok,nein)=>new THREE.GLTFLoader().parse(buf,'',ok,e=>nein(Error('GLB nicht lesbar: '+(e.message||e)))));
   const w=g.scene||g.scenes[0];if(!w)throw Error('Die GLB enthält keine Szene.');w.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(w);if(b.isEmpty())throw Error('Die GLB enthält keine Körper.');
   let drei=0,glas=false;const weg=[];w.traverse(o=>{if(o.isLight||o.isCamera)weg.push(o);if(!o.isMesh)return;drei+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;o.frustumCulled=!o.isSkinnedMesh;
-    for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.userData.glas=glas=true;m.visible=false;m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;if(m.metalness>.35)m.metalness=.35;verdeckbar(m)}}); // ohne Spiegelumgebung wären Metalle schwarz; echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
+    for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.userData.glas=glas=true;m.visible=false;m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;verdeckbar(m)}}); // echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
   weg.forEach(o=>o.parent&&o.parent.remove(o));
   GLB={name,wurzel:w,min:b.min.toArray(),max:b.max.toArray(),mass:b.getSize(new THREE.Vector3()).toArray(),drei,glas};
 }
-const massstab=()=>+$('fEinheit').value;
-function freiInfo(){const f=massstab(),[x,y,z]=GLB.mass.map(v=>v*f),gross=Math.max(x,y,z);$('titel').textContent='Freier Test · '+GLB.name;
-  $('fInfo').textContent=`Länge ${de(x,2)} m · Breite ${de(z,2)} m · Höhe ${de(y,2)} m · ${de(GLB.drei)} Dreiecke`;
-  const h=$('fHinweis');h.className=gross>100||gross<.05||GLB.drei>1.5e6?'warn':'';h.textContent=gross>100?'Sehr groß. Einheit der Datei prüfen (cm oder mm?).':gross<.05?'Sehr klein. Einheit der Datei prüfen.':GLB.drei>1.5e6?'Viele Dreiecke. Auf dem Handy kann es ruckeln.':''}
-$('glbDatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('fehler').hidden=true;
-  try{await glbLesen(await f.arrayBuffer(),f.name.replace(/\.(glb|gltf)$/i,''));$('start').hidden=$('karte').hidden=$('unten').hidden=$('neuDatei').hidden=true;$('frei').hidden=false;$('fAR').hidden=!arDa;$('fKein').hidden=arDa;freiInfo()}
-  catch(x){$('fehler').hidden=false;$('fehler').textContent=x.message}};
-$('fEinheit').onchange=freiInfo;
-$('fZurueck').onclick=()=>{$('frei').hidden=true;GLB=null;if(PK){$('karte').hidden=$('unten').hidden=$('neuDatei').hidden=false;$('titel').textContent='Vor Ort · '+PK.name;planZeichnen()}else{$('start').hidden=false;$('titel').textContent='Baufeldplaner · Vor Ort'}};
+const licht=g=>{const li=new THREE.DirectionalLight(0xffffff,.75);li.position.set(5,9,6);g.add(li,li.target,new THREE.HemisphereLight(0xffffff,0xb8b0a4,.25))};
+$('glbDatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('fehler').hidden=true;$('laedt').hidden=false;await new Promise(r=>setTimeout(r,30));
+  try{await glbLesen(await f.arrayBuffer(),f.name.replace(/\.(glb|gltf)$/i,''));const g=Math.max(...GLB.mass);LAGE.einheit=g>300?.001:1; // größer als 300 m: mit hoher Wahrscheinlichkeit Millimeter, wird angezeigt
+    ersteLage();einrichten()}
+  catch(x){GLB=null;$('fehler').hidden=false;$('fehler').textContent=x.message}finally{$('laedt').hidden=true}};
+function ersteLage(){LAGE.dreh=0;LAGE.dz=0;const [x,z]=halb(),r=v=>Math.ceil((v+.8)*10)/10;LAGE.a=r(x);LAGE.b=r(z)}
 
-// ── LAUF ──
-const strichG=(p,c,o=1)=>new THREE.LineSegments(geo(new Float32Array(p)),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o,depthTest:false}));
-function freierLauf(extra){
-  renderer.outputEncoding=THREE.sRGBEncoding; // GLB-Farben und Texturen richtig hell; das Projektpaket rechnet ohne
-  const scene=new THREE.Scene(),plan=new THREE.Group(),raum=new THREE.Group(),halter=new THREE.Group(),mark=new THREE.Group();scene.add(plan);plan.matrixAutoUpdate=false;plan.add(raum,mark);raum.visible=false;
-  const li=new THREE.DirectionalLight(0xffffff,.65);li.position.set(3,8,5);plan.add(new THREE.HemisphereLight(0xffffff,0xb0a89c,.6),li,li.target);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.05,.065,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffcf33,depthTest:false,transparent:true,side:THREE.DoubleSide}));ring.renderOrder=9;
-  const faden=strichG([0,0,0,1,0,0],0xffcf33);faden.frustumCulled=false;mark.add(ring,faden);
-  // Kontrolle: Wandfüße und Ecke müssen auf den echten Kanten liegen; Kreuz = Modellmitte
-  const wandA=strichG([0,0,0,4,0,0],0x25e07f),wandB=strichG([0,0,0,0,0,3],0x25e07f,.55),lot=strichG([0,0,0,0,2.4,0],0x25e07f);const kreuz=strichG([-.25,0,0,.25,0,0,0,0,-.25,0,0,.25],0xe4003a);
-  const f=massstab(),nul=$('fBezug').value==='null',m=[(GLB.min[0]+GLB.max[0])/2,GLB.min[1],(GLB.min[2]+GLB.max[2])/2];if(nul)m.fill(0);
-  const umr=(()=>{const [a,,c]=GLB.min.map((v,i)=>(v-m[i])*f),[b,,d]=GLB.max.map((v,i)=>(v-m[i])*f);return strichG([a,0,c,b,0,c,b,0,c,b,0,d,b,0,d,a,0,d,a,0,d,a,0,c],0xe4003a)})();
-  const w=new THREE.Group();w.add(GLB.wurzel);w.scale.setScalar(f);w.position.set(-m[0]*f,-m[1]*f,-m[2]*f);halter.add(w,umr,kreuz);raum.add(wandA,wandB,lot,halter);
-  return Object.assign({frei:true,modus:'frei',schritt:'ecke',scene,plan,ecksystem:raum,halter,ring,faden,hilfen:[wandA,wandB,lot,umr,kreuz],huelle:w,cam:new THREE.PerspectiveCamera(60,1,.05,500),korr:new THREE.Matrix4(),P:[],kante:-1,begonnen:true,weg:0,verd:true,darst:0,linien:true,masse:false,glas:false,
-    u:zahl('fU',1.5),v:zahl('fV',1.5),dreh:zahl('fDreh',0),dz:0,proben:[],hoehen:[],boden:null,seitenZ:1},extra);
+// ── 3D-EINRICHTUNG ──
+function einrichten(meldung){
+  $('start').hidden=$('karte').hidden=$('unten').hidden=true;document.querySelector('header').hidden=true;$('einr').hidden=false;$('sim').hidden=false;rendererNeu();VERD.uAn.value=0;renderer.outputEncoding=THREE.sRGBEncoding;
+  $('eName').textContent=GLB.name;$('einr').append($('griffe'),$('blatt'));$('eAR').hidden=!arDa;$('eSim').classList.toggle('haupt',!arDa);$('eKein').hidden=arDa;eMeldung(meldung);eInfo();
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,300);scene.background=new THREE.Color(0xe6ebef);scene.environment=umwelt();licht(scene);BUE=buehneBauen(true);scene.add(BUE.wurzel);glasSetzen(BUE,false);durchSetzen(BUE,false);
+  EIN={scene,cam,az:45,el:27,d:8,ziel:new THREE.Vector3(),soll:null,plan:false,raf:0,
+    fertig(){BUE.raumMessen();BUE.stellen();passend(this)}};const v=EIN;passend(v);Object.assign(v,v.soll,{ziel:v.soll.ziel.clone()});
+  const los=()=>{if(EIN!==v)return;v.raf=requestAnimationFrame(los);const W=innerWidth,H=innerHeight,p=Math.min(2,devicePixelRatio||1);if(v.w!==W||v.h!==H){renderer.setPixelRatio(p);renderer.setSize(W,H,false);v.w=W;v.h=H;passend(v)}
+    if(v.soll){const k=.16;for(const n of ['az','el','d'])v[n]+=(v.soll[n]-v[n])*k;v.ziel.lerp(v.soll.ziel,k);if(Math.abs(v.soll.d-v.d)<.004&&Math.abs(v.soll.el-v.el)<.05&&Math.abs(v.soll.az-v.az)<.05)v.soll=null}
+    kameraStellen(v,cam);BUE.breite=v.d*(v.el>88?.0007:.0042);BUE.stellen();renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,cam);BUE.wurzel.updateMatrixWorld();griffeZeichnen(eAnsicht())};
+  v.raf=requestAnimationFrame(los);
 }
-function freiNeu(s){s.schritt='ecke';s.ecksystem.visible=false;s.proben=[];s.boden=null;s.fest=null;anzeigen(s)}
-const bodenY=s=>s.boden??s.bodenLive??s.auge.y-zahl('fHoehe',1.55);
+const eUnten=()=>{const e=$('blatt').hidden?$('eFuss'):$('blatt');return e.getBoundingClientRect().top};
+function kameraStellen(v,cam,el=v.el,az=v.az,d=v.d,z=v.ziel){const W=innerWidth,H=innerHeight,o=64,u=eUnten();cam.aspect=W/H;cam.fov=el>88?8:W<H?46:34;cam.setViewOffset(W,H,0,H/2-(o+u)/2,W,H);const c=Math.cos(el*R);cam.up.set(0,1,0);if(el>88)cam.up.set(-Math.sin(az*R),0,-Math.cos(az*R));cam.position.set(z.x+d*c*Math.sin(az*R),z.y+d*Math.sin(el*R),z.z+d*c*Math.cos(az*R));cam.lookAt(z);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+const eAnsicht=()=>EIN&&{vp:EIN.cam.projectionMatrix.clone().multiply(EIN.cam.matrixWorldInverse),welt:BUE.wurzel.matrixWorld,W:innerWidth,H:innerHeight,oben:64,unten:eUnten()};
+function passend(v){ // Ausschnitt so wählen, dass Ecke, beide Maße und Modell zwischen Kopfzeile und Leiste passen
+  const [x,z]=halb(),X=LAGE.a+x+.35,Z=LAGE.b+z+.35,Y=GLB.mass[1]*LAGE.einheit+LAGE.dz,el=v.plan?89.9:27,az=v.plan?0:45,ziel=new THREE.Vector3(X/2,v.plan?0:Y*.32,Z/2),cam=new THREE.PerspectiveCamera(),o=64,u=eUnten();let d=1.5;
+  for(;d<290;d*=1.04){kameraStellen(v,cam,el,az,d,ziel);const m=cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse),q={vp:m,welt:new THREE.Matrix4(),W:innerWidth,H:innerHeight};
+    if([[0,0,0],[X,0,0],[0,0,Z],[X,0,Z],[X,Y,Z],[X,Y,0],[0,Y,Z],[0,v.plan?0:Math.max(1,Y),0]].every(p=>{const b=inBild(q,...p);return b&&b[0]>16&&b[0]<innerWidth-16&&b[1]>o+12&&b[1]<u-14}))break}
+  v.soll={az,el,d,ziel}}
+const eMeldung=t=>{$('eMeld').hidden=!t;$('eMeld').textContent=t||''};
+function eInfo(){const f=LAGE.einheit,[x,y,z]=GLB.mass.map(v=>v*f),g=Math.max(x,y,z);$('eMass').textContent=`${de(x,2)} × ${de(z,2)} × ${de(y,2)} m`;$('mInfo').textContent=`Länge ${de(x,2)} m · Breite ${de(z,2)} m · Höhe ${de(y,2)} m\n${de(GLB.drei)} Dreiecke`;
+  document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('gew',+b.dataset.e===f));if(g>100||g<.05)eMeldung(g>100?'Das Modell ist über 100 m groß. Stimmt die Einheit? Oben rechts ändern.':'Das Modell ist kleiner als 5 cm. Stimmt die Einheit? Oben rechts ändern.');else if(f===.001)eMeldung('Die Datei ist vermutlich in Millimetern gezeichnet und wurde so übernommen.')}
+function einrichtenZu(){if(!EIN)return;cancelAnimationFrame(EIN.raf);EIN=null;blattZu();$('modellBlatt').hidden=true;$('einr').hidden=true;$('sim').hidden=true}
+$('eZurueck').onclick=()=>{einrichtenZu();BUE=null;GLB=null;document.querySelector('header').hidden=false;if(PK){$('karte').hidden=$('unten').hidden=$('neuDatei').hidden=false;planZeichnen()}else $('start').hidden=false};
+$('ePlan').onclick=()=>{const v=EIN;v.plan=BUE.plan=!v.plan;$('ePlan').textContent=v.plan?'3D':'Grundriss';passend(v)};
+$('eModell').onclick=()=>{blattZu();$('modellBlatt').hidden=false};$('mZu').onclick=()=>{$('modellBlatt').hidden=true};
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{LAGE.einheit=+b.dataset.e;ersteLage();eMeldung('');eInfo();BUE.raumMessen();EIN.w=0});
+const schnell={eEcke:()=>{const [x,z]=halb();return {a:x,b:z}},eAnA:()=>({a:halb()[0]}),eAnB:()=>({b:halb()[1]}),e90:()=>({dreh:LAGE.dreh+90})};
+for(const k in schnell)$(k).onclick=()=>{lageSetzen(schnell[k]());EIN.fertig()};
+anfassen($('einr'),eAnsicht,{ziehen(dx,dy){const v=EIN;if(v.plan)return;v.soll=null;v.az=Math.max(6,Math.min(84,v.az-dx*.3));v.el=Math.max(8,Math.min(80,v.el+dy*.25))},zoom(f){const v=EIN;v.soll=null;v.d=Math.max(1,Math.min(290,v.d*f))},fertig(){const [x,z]=halb();if(LAGE.a+x>BUE.raum[0]-.2||LAGE.b+z>BUE.raum[1]-.2)EIN.fertig()}});
+$('einr').addEventListener('wheel',e=>{if(EIN){EIN.soll=null;EIN.d=Math.max(1,Math.min(290,EIN.d*(e.deltaY>0?1.1:1/1.1)))}},{passive:true});
+$('eAR').onclick=()=>{einrichtenZu();arStart(freierLauf)};
+$('eSim').onclick=()=>{einrichtenZu();freierProbelauf()};
+function glasSetzen(b,an){b.glas=an;b.huelle.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.userData.glas)m.visible=an})}
+function durchSetzen(b,d){b.durch=d;b.huelle.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material)){m.opacity=m.userData.deck*(d?.45:1);m.transparent=d||m.userData.trans;m.needsUpdate=true}})}
+
+// ── KAMERA ──
+function freierLauf(extra){
+  renderer.outputEncoding=THREE.sRGBEncoding;const scene=new THREE.Scene(),plan=new THREE.Group(),b=BUE=buehneBauen(false);scene.environment=umwelt();scene.add(plan);plan.matrixAutoUpdate=false;plan.add(b.wurzel);b.wurzel.visible=false;licht(plan);b.breite=.016;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.05,.066,48).rotateX(-Math.PI/2),flach(0xffcf33,1,false)),punkt=new THREE.Mesh(new THREE.CircleGeometry(.009,20).rotateX(-Math.PI/2),flach(0xffcf33,1,false));ring.renderOrder=punkt.renderOrder=9;const ziel=new THREE.Group();ziel.add(ring,punkt);plan.add(ziel);
+  glasSetzen(b,false);durchSetzen(b,false);$('ar').classList.add('frei');$('ar').append($('griffe'),$('blatt'));
+  return Object.assign({frei:true,modus:'frei',schritt:'ecke',scene,plan,b,zielMarke:ziel,cam:new THREE.PerspectiveCamera(60,1,.05,500),korr:new THREE.Matrix4(),P:[],kante:-1,begonnen:true,weg:0,verd:true,proben:[],hoehen:[],boden:null},extra);
+}
+function freiNeu(s){s.schritt='ecke';s.b.wurzel.visible=false;s.proben=[];s.boden=null;s.fest=null;s.nurSehen=false;$('fAnsicht').hidden=true;blattZu();anzeigen(s)}
+const bodenY=s=>s.boden??s.bodenLive??s.auge.y-1.5;
 // Bodenhöhe: niedrigste mehrfach getroffene waagerechte Fläche. Tische und Stufen liegen darüber und zählen nicht
 function hoeheMelden(s,y){if(s.boden!=null||!s.auge||s.auge.y-y<.5||s.auge.y-y>2.6)return;s.hoehen.push(y);if(s.hoehen.length>90)s.hoehen.shift();const L=s.hoehen.slice().sort((a,b)=>a-b);
   for(let i=0;i+8<=L.length;i++)if(L[i+7]-L[i]<.03){const v=s.bodenLive;s.bodenLive=(L[i+3]+L[i+4])/2;if(v==null)anzeigen(s);return}}
@@ -4274,60 +4437,53 @@ function eckeFangen(s,zeit,t){ // senkrechte Raumecke über dem Zielpunkt
   const a=s.gier+c.w,q=[s.auge.x+t*Math.sin(a),s.auge.z-t*Math.cos(a)],k=s.fest;
   if(!k||zeit-k.zeit>350||Math.hypot(k.q[0]-q[0],k.q[1]-q[1])>.12)s.fest={q,n:1,zeit};else{k.q=[k.q[0]+.25*(q[0]-k.q[0]),k.q[1]+.25*(q[1]-k.q[1])];k.n++;k.zeit=zeit}
 }
-function freiLage(s){ // Raumachsen: x = u entlang der Wand, z = v in den Raum
-  const [x,z]=s.ecke,c=Math.cos(s.wand),n=Math.sin(s.wand);s.ecksystem.position.set(x,s.boden,z);
-  s.ecksystem.rotation.set(0,-Math.atan2(n,c),0);s.halter.position.set(s.u,s.dz,s.v*s.seitenZ);s.halter.rotation.set(0,-s.dreh*R*s.seitenZ,0);s.hilfen[1].scale.z=s.seitenZ;s.ecksystem.visible=true}
-const inRaum=(s,p)=>{const dx=p[0]-s.ecke[0],dz=p[1]-s.ecke[1],c=Math.cos(s.wand),n=Math.sin(s.wand);return [dx*c+dz*n,(-dx*n+dz*c)*s.seitenZ]};
+// Raumachsen aus Ecke und einem Punkt am Fuß einer der beiden Wände. Ob es Wand A (links) oder B (rechts) ist, ergibt sich aus dem Standort
+function raumLegen(s,p){const dx=p[0]-s.ecke[0],dz=p[1]-s.ecke[1],l=Math.hypot(dx,dz);if(l<.5)return false;const d=[dx/l,dz/l],e=[s.auge.x-s.ecke[0],s.auge.z-s.ecke[1]],istB=e[0]*-d[1]+e[1]*d[0]>0,x=istB?d:[d[1],-d[0]];
+  s.wandName=istB?'B':'A';s.b.wurzel.position.set(s.ecke[0],s.boden,s.ecke[1]);s.b.wurzel.rotation.y=-Math.atan2(x[1],x[0]);s.b.wurzel.visible=true;return true}
+const mittel=(s,vor)=>{const T=s.zeit,L=s.proben.filter(q=>T-q.zeit>vor),N=L.length>2?L:s.proben;return N.length?[0,1].map(i=>{const w=N.map(q=>q.p[i]).sort((a,b)=>a-b);return w[w.length>>1]}):null};
+const aAnsicht=()=>{const s=lauf;if(!s||!s.frei||!s.vp||s.pausiert)return null;return {vp:s.vp,welt:s.b.wurzel.matrixWorld,W:innerWidth,H:innerHeight,oben:s.nurSehen?0:$('fKarte').getBoundingClientRect().bottom+4,unten:s.nurSehen?innerHeight:($('blatt').hidden?$('fFuss'):$('blatt')).getBoundingClientRect().top-4,schieben:s.schritt==='modell'&&!s.nurSehen,namen:s.schritt==='wand'}};
 function freiBild(s,zeit,foto,M,Pj){
-  s.plan.matrix.copy(s.korr);s.plan.matrixWorldNeedsUpdate=true;
-  let p=bodenPunkt(s,s.gier,s.neigung),fest=false;const zielt=s.schritt!=='mitte';
+  s.plan.matrix.copy(s.korr);s.plan.matrixWorldNeedsUpdate=true;const zielt=s.schritt!=='modell';
+  let p=zielt?bodenPunkt(s,s.gier,s.neigung):null,fest=false;
   if(p&&s.schritt==='ecke'){const t=Math.hypot(p[0]-s.auge.x,p[1]-s.auge.z);if(s.fest&&zeit-s.fest.zeit<350&&s.fest.n>=4){const q=s.fest.q,l=Math.atan2(q[0]-s.auge.x,-(q[1]-s.auge.z));p=[s.auge.x+t*Math.sin(l),s.auge.z-t*Math.cos(l)];fest=true}s.t=t}
+  const weit=s.schritt==='ecke'&&!!p&&s.t>(s.zuWeit?3.8:4.2);
   if(p){s.proben.push({p,zeit});while(s.proben.length&&zeit-s.proben[0].zeit>450)s.proben.shift()}else s.proben=[];
-  s.ziel=p;if(fest!==!!s.eckeFest||!!p!==!!s.hatZiel){s.eckeFest=fest;s.hatZiel=!!p;anzeigen(s)}
-  s.ring.visible=zielt&&!!p;s.faden.visible=s.schritt==='wand'&&!!p;
-  if(p){const y=bodenY(s);s.ring.position.set(p[0],y,p[1]);const g=Math.max(.6,Math.hypot(p[0]-s.auge.x,p[1]-s.auge.z)/2.5);s.ring.scale.setScalar(g);s.ring.material.color.set(fest?0x38a1ff:0xffcf33);
-    if(s.faden.visible){const a=s.faden.geometry.attributes.position;a.setXYZ(0,s.ecke[0],y,s.ecke[1]);a.setXYZ(1,p[0],y,p[1]);a.needsUpdate=true;const L=Math.hypot(p[0]-s.ecke[0],p[1]-s.ecke[1]),t=de(L,2)+' m von der Ecke';if($('sText').textContent!==t)$('sText').textContent=t;$('fSetzen').disabled=L<.6||!!s.pausiert}}
-  if(foto)foto(M,Pj);renderer.render(s.scene,s.cam);
-  const lp=$('lupe');lp.hidden=!(zielt&&s.leser&&p);
+  let bereit=!!p;if(s.schritt==='wand'){bereit=!!p&&raumLegen(s,mittel(s,-1));if(!bereit)s.b.wurzel.visible=false}
+  if(fest!==!!s.eckeFest||bereit!==!!s.bereit||s.wandAlt!==s.wandName||weit!==!!s.zuWeit){s.zuWeit=weit;s.eckeFest=fest;s.bereit=bereit;s.wandAlt=s.wandName;anzeigen(s)}
+  s.zielMarke.visible=!!p;if(p){s.zielMarke.position.set(p[0],bodenY(s),p[1]);s.zielMarke.scale.setScalar(Math.max(.6,Math.hypot(p[0]-s.auge.x,p[1]-s.auge.z)/2.2));for(const o of s.zielMarke.children)o.material.color.set(fest||s.schritt==='wand'&&bereit?0x38a1ff:0xffcf33)}
+  if(s.b.wurzel.visible){const m=s.b.wurzel,r=Math.max(1,Math.hypot(m.position.x-s.auge.x,m.position.z-s.auge.z));s.b.breite=Math.min(.05,Math.max(.01,r*.0045));s.b.stellen()}
+  if(foto)foto(M,Pj);renderer.render(s.scene,s.cam);const q=aAnsicht();if(q)griffeZeichnen(q);
+  const lp=$('fLupe');lp.hidden=!(zielt&&s.leser&&p);
   try{if(s.leser&&s.schritt==='ecke'&&p)eckeFangen(s,zeit,s.t);
-    if(!lp.hidden&&zeit-(s.lupeZeit||0)>60){s.lupeZeit=zeit;const a=Math.atan2(p[0]-s.auge.x,-(p[1]-s.auge.z));s.linie={a,h:s.neigung,gefangen:fest};lupeMalen(s,lp,a,.16,150);s.linie=null;const g=lp.getContext('2d');g.strokeStyle=fest?'#38a1ff':'#ffcf33';g.lineWidth=1.5;g.beginPath();g.moveTo(110,150);g.lineTo(190,150);g.stroke();lp.classList.toggle('fest',fest)}
+    if(!lp.hidden&&zeit-(s.lupeZeit||0)>60){s.lupeZeit=zeit;const a=Math.atan2(p[0]-s.auge.x,-(p[1]-s.auge.z));s.linie={a,h:s.neigung,gefangen:fest};lupeMalen(s,lp,a,.16,150);s.linie=null;const g=lp.getContext('2d');g.strokeStyle=fest?'#38a1ff':'#ffcf33';g.lineWidth=2;g.beginPath();g.moveTo(110,150);g.lineTo(190,150);g.stroke();lp.classList.toggle('fest',fest)}
   }catch(e){console.warn('Lupe',e);s.linie=null;s.leser.weg();s.leser=null;s.ohneBild=true}
-  const c=$('ziel');if(c.width!==1){c.width=c.height=1}
 }
 function freiAnzeigen(s){
-  const st=s.schritt,m=st==='mitte';for(const id of ['rPeil','bZurueck','bZeigen','bMehr','bNach','rSicht','rHoehe'])$(id).hidden=true;$('mini').hidden=true;
-  $('rFrei').hidden=false;$('fMasse').hidden=!m||!s.masse;$('fAnsicht').hidden=!m||!s.mehr;$('fNeu').hidden=st==='ecke';$('fMehr').hidden=$('fAus').hidden=!m;$('rSim').hidden=!s.sim;
-  $('stand').className=m||s.bodenLive!=null||s.boden!=null?'gut':'mittel';$('sTitel').textContent=GLB?GLB.name:'Freier Test';
-  $('sText').textContent=m?'Grüne Linien müssen auf Ecke und Wandfuß liegen.':s.bodenLive!=null||s.boden!=null||s.sim?'Boden erkannt':'Boden noch nicht erkannt. Handy langsam über den Boden schwenken.';
-  $('fSetzen').textContent=st==='ecke'?'Ecke setzen':st==='wand'?'Wand setzen':'Mitte hierher';$('fSetzen').disabled=!s.hatZiel||!!s.pausiert;
-  $('lTitel').textContent=st==='ecke'?'1. Raumecke am Boden':st==='wand'?'2. Punkt am Fuß einer Wand':'3. Modellmitte';
-  $('lText').textContent=st==='ecke'?(s.eckeFest?'Senkrechte Ecke gefangen. Kreis genau auf den Fußpunkt halten, dann setzen.':'Kreis auf den Punkt halten, an dem beide Wände den Boden treffen.'):st==='wand'?'Kreis möglichst weit von der Ecke auf den Wandfuß halten. Mindestens 60 cm, besser 2 m.':s.masse?'Mit dem Finger verschieben oder Maße einstellen.':'Mit dem Finger verschieben. „Maße an“ stellt die Abstände genau ein.';
-  if(m){$('fuW').textContent=de(s.u,2)+' m';$('fvW').textContent=de(s.v,2)+' m';$('fdW').textContent=de(s.dreh)+'°';$('fzW').textContent=de(s.dz*100)+' cm';$('fMehr').textContent=s.mehr?'Weniger':'Ansicht';$('fAus').textContent=s.masse?'Maße aus':'Maße an';
-    $('fDarst').textContent=['Modell: Körper','Modell: durchsichtig','Modell: aus'][s.darst];$('fLinien').textContent='Linien '+(s.linien?'an':'aus');$('fVerd').textContent='Verdeckung '+(s.verd?'an':'aus');
-    $('fGlas').hidden=!GLB||!GLB.glas;$('fGlas').textContent='Scheiben '+(s.glas?'an':'aus');s.huelle.traverse(o=>{if(o.isMesh)for(const q of [].concat(o.material))if(q.userData.glas)q.visible=s.glas});
-    s.hilfen.forEach(o=>o.visible=s.linien);s.huelle.visible=s.darst<2;const d=s.darst===1;if(s.durch!==d){s.durch=d;s.huelle.traverse(o=>{if(o.isMesh)for(const q of [].concat(o.material)){q.opacity=q.userData.deck*(d?.45:1);q.transparent=d||q.userData.trans;q.needsUpdate=true}})}}
+  const st=s.schritt,m=st==='modell',ar=$('ar');ar.dataset.schritt=st;ar.classList.toggle('sehen',!!s.nurSehen);
+  ['ecke','wand','modell'].forEach((n,i)=>{const e=$('fs'+(i+1)),j=['ecke','wand','modell'].indexOf(st);e.className=i<j?'ok':i===j?'jetzt':''});
+  s.b.griffe=m&&!s.nurSehen;s.b.halter.visible=m;const boden=s.bodenLive!=null||s.boden!=null;
+  $('fTitel').textContent=s.pausiert||(m?'Modell platzieren':st==='wand'?(s.bereit?'Linien an den Wänden?':'Wandfuß anvisieren'):!boden?'Boden suchen':s.zuWeit?'Bitte näher zur Ecke':s.eckeFest?'Ecke gefangen':'Raumecke anvisieren');
+  $('fText').textContent=s.pausiert?'Handy langsam über den Boden schwenken.':m?'Schieben, am Griff drehen oder ein Maß antippen.':st==='wand'?(s.bereit?`Wand ${s.wandName} erkannt. Je weiter weg von der Ecke, desto genauer.`:'Linke oder rechte Wand, unten am Boden, weit weg von der Ecke.'):!boden?'Handy langsam über den Boden schwenken.':s.zuWeit?'Aus 2 bis 3 m Entfernung wird es deutlich genauer.':s.eckeFest?'Kreis unten auf die Ecke halten und setzen.':'Kreis dorthin halten, wo beide Wände den Boden treffen.';
+  $('fSetzen').hidden=m;$('fSetzen').textContent=st==='wand'?'Passt so':'Ecke setzen';$('fSetzen').disabled=!s.bereit||!!s.pausiert;$('fZurueck').hidden=st!=='wand';$('fWerk').hidden=!m;$('fSimLeiste').hidden=!s.sim;
+  $('fDurch').classList.toggle('gew',s.b.durch);$('fLinien').classList.toggle('gew',s.b.linien!==false);$('fMasse').classList.toggle('gew',s.b.masse);$('fVerd').classList.toggle('gew',s.verd);$('fGlas').classList.toggle('gew',s.b.glas);$('fGlas').hidden=!GLB||!GLB.glas;
 }
-$('fSetzen').onclick=()=>{const s=lauf;if(!s||!s.frei||s.pausiert)return;
-  // Der Druck auf die Taste verwackelt: Mittel der Bilder kurz davor
-  const T=s.zeit,L=s.proben.filter(q=>T-q.zeit>90),N=L.length>2?L:s.proben;if(!N.length)return;const p=[0,1].map(i=>{const w=N.map(q=>q.p[i]).sort((a,b)=>a-b);return w[w.length>>1]});
-  if(s.schritt==='ecke'){s.boden=bodenY(s);s.ecke=p;s.schritt='wand';s.proben=[]}
-  else if(s.schritt==='wand'){if(Math.hypot(p[0]-s.ecke[0],p[1]-s.ecke[1])<.6)return;s.wand=Math.atan2(p[1]-s.ecke[1],p[0]-s.ecke[0]);s.seitenZ=1;s.seitenZ=inRaum(s,[s.auge.x,s.auge.z])[1]<0?-1:1;s.schritt='mitte';freiLage(s)}
-  else{[s.u,s.v]=inRaum(s,p);freiLage(s)}
-  anzeigen(s)};
-$('fNeu').onclick=()=>lauf&&freiNeu(lauf);$('fMehr').onclick=()=>{lauf.mehr=!lauf.mehr;anzeigen(lauf)};$('fAus').onclick=()=>{lauf.masse=!lauf.masse;anzeigen(lauf)};
-$('fDarst').onclick=()=>{lauf.darst=(lauf.darst+1)%3;anzeigen(lauf)};$('fGlas').onclick=()=>{lauf.glas=!lauf.glas;anzeigen(lauf)};$('fLinien').onclick=()=>{lauf.linien=!lauf.linien;anzeigen(lauf)};$('fVerd').onclick=()=>{lauf.verd=!lauf.verd;anzeigen(lauf)};
-document.querySelectorAll('[data-f]').forEach(b=>{let t,w,n;const [k,d]=b.dataset.f.split(','),tu=()=>{const s=lauf;if(!s||!s.frei||s.schritt!=='mitte')return aus();const g=n++>25?4:1;s[k]=Math.round((s[k]+d*g)*1000)/1000;if(k==='dreh')s.dreh=((s.dreh+180)%360+360)%360-180;freiLage(s);anzeigen(s)},aus=()=>{clearTimeout(w);clearInterval(t)};
-  b.onpointerdown=()=>{aus();n=0;tu();w=setTimeout(()=>t=setInterval(tu,70),350)};for(const e of ['pointerup','pointerleave','pointercancel'])b.addEventListener(e,aus)});
-// Modell mit dem Finger auf dem Boden verschieben
-{let z=null;const ar=$('ar'),pkt=(s,e)=>{const r=strahl(s,e.clientX,e.clientY);return r&&bodenPunkt(s,r.a,r.h)};
-  ar.addEventListener('pointerdown',e=>{const s=lauf;if(!s||!s.frei||s.schritt!=='mitte'||!s.vp||e.target.closest('button,#leiste,#oben'))return;e.preventDefault();const p=pkt(s,e);if(p)z={id:e.pointerId,p:inRaum(s,p),u:s.u,v:s.v}});
-  ar.addEventListener('pointermove',e=>{const s=lauf;if(!z||z.id!==e.pointerId||!s||!s.frei||s.schritt!=='mitte')return;const p=pkt(s,e);if(!p)return;const q=inRaum(s,p);s.u=z.u+q[0]-z.p[0];s.v=z.v+q[1]-z.p[1];freiLage(s);anzeigen(s)});
-  for(const t of ['pointerup','pointercancel'])ar.addEventListener(t,()=>z=null)}
-$('fAR').onclick=()=>arStart(extra=>freierLauf(extra));
-// Probelauf: künstlicher Raum 6 × 5 m, Ecke vorn links
-$('fSim').onclick=()=>{if(lauf||!GLB)return;rendererNeu();const s=lauf=freierLauf({sim:{gier:-.55,neig:-.42,pos:[0,0]}}),f=s.foto=new THREE.Scene();f.background=new THREE.Color(0xdfe3e6);s.simEcke=[-1.8,-2.6];s.bodenLive=-1.5;s.simDreh=.12;
-  const g=new THREE.Group();g.position.set(-1.8,-1.5,-2.6);g.rotation.y=-s.simDreh;f.add(g);const fl=(w,h,c,lage)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));lage(m);g.add(m)};
-  fl(6,5,0xa88c6c,m=>{m.rotation.x=-Math.PI/2;m.position.set(3,0,2.5)});fl(6,2.6,0xf2efe8,m=>m.position.set(3,1.3,0));fl(5,2.6,0xcfcac0,m=>{m.rotation.y=Math.PI/2;m.position.set(0,1.3,2.5)});fl(6,.08,0xffffff,m=>m.position.set(3,.04,.005));
-  simLauf(s,f,()=>0)};
+function freiPause(s,t){s.pausiert=t;for(const id of ['cA','cB','knauf','nA','nB'])$(id).hidden=true;freiAnzeigen(s)}
+$('fSetzen').onclick=()=>{const s=lauf;if(!s||!s.frei||s.pausiert)return;const p=mittel(s,90);if(!p)return; // der Druck auf die Taste verwackelt: Bilder kurz davor zählen
+  if(s.schritt==='ecke'){s.boden=bodenY(s);s.ecke=p;s.schritt='wand';s.proben=[];s.wandName=null}else if(s.schritt==='wand'){if(!raumLegen(s,p))return;s.schritt='modell';if(s.sim){const q=s.b.wurzel.localToWorld(new THREE.Vector3(LAGE.a,0,LAGE.b));s.sim.pos=[0,0];s.sim.gier=Math.atan2(q.x,-q.z);s.sim.neig=-1.1/Math.hypot(q.x,q.z)}}navigator.vibrate?.(25);anzeigen(s)};
+$('fZurueck').onclick=$('fNeu').onclick=()=>lauf&&freiNeu(lauf);
+$('f90').onclick=()=>{lageSetzen({dreh:LAGE.dreh+90});blattZeigen()};$('fMehr').onclick=()=>{$('fAnsicht').hidden=!$('fAnsicht').hidden};$('fHoch').onclick=()=>{$('fAnsicht').hidden=true;blattAuf('dz')};
+const sehen=an=>{const s=lauf;s.nurSehen=an;s.b.vorher=an?[s.b.masse,s.b.linien]:s.b.vorher;[s.b.masse,s.b.linien]=an?[false,false]:s.b.vorher;s.b.griffe=!an;$('fAnsicht').hidden=true;blattZu();s.b.stellen();anzeigen(s)};
+$('fSehen').onclick=()=>sehen(true);$('fBearb').onclick=()=>sehen(false);
+$('fDurch').onclick=()=>{durchSetzen(lauf.b,!lauf.b.durch);anzeigen(lauf)};$('fGlas').onclick=()=>{glasSetzen(lauf.b,!lauf.b.glas);anzeigen(lauf)};$('fLinien').onclick=()=>{lauf.b.linien=lauf.b.linien===false;anzeigen(lauf)};$('fMasse').onclick=()=>{lauf.b.masse=!lauf.b.masse;anzeigen(lauf)};$('fVerd').onclick=()=>{lauf.verd=!lauf.verd;anzeigen(lauf)};
+$('fEnde').onclick=()=>beenden();
+anfassen($('ar'),()=>lauf&&lauf.frei?aAnsicht():null,{ziehen(dx,dy){const q=lauf&&lauf.sim;if(q){q.gier-=dx*.0022;q.neig=Math.max(-1.6,Math.min(.8,q.neig+dy*.0022))}}});
+// Probelauf: künstlicher Raum, groß genug für das Modell. Blick und Standort wie mit dem Handy in der Hand
+function freierProbelauf(){
+  if(lauf||!GLB)return;rendererNeu();const [hx,hz]=halb(),X=Math.max(5,LAGE.a+hx+2.5),Z=Math.max(5,LAGE.b+hz+5),w=.12,ex=Math.max(1.9,LAGE.a+hx*.3),ez=Math.max(2.8,LAGE.b+hz+3.6),c=Math.cos(w),n=Math.sin(w),E=[-(ex*c-ez*n),-(ex*n+ez*c)];
+  const s=lauf=freierLauf({sim:{gier:0,neig:0,pos:[0,0]}}),f=s.foto=new THREE.Scene();s.bodenLive=-1.5;s.simEcke=E;s.simDreh=w;f.background=new THREE.Color(0xdfe3e6);{const l=Math.hypot(...E),k=Math.max(0,l-2.8)/l;s.sim.pos=[E[0]*k,-E[1]*k];s.sim.gier=Math.atan2(E[0],-E[1])+.05;s.sim.neig=-1.5/(l*(1-k))+.05}
+  const g=new THREE.Group();g.position.set(E[0],-1.5,E[1]);g.rotation.y=-w;f.add(g);const fl=(b,h,k,lage)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(b,h),new THREE.MeshBasicMaterial({color:k,side:THREE.DoubleSide}));lage(m);g.add(m)},H=Math.max(2.6,GLB.mass[1]*LAGE.einheit+.6);
+  fl(X,Z,0x8a745c,m=>{m.rotation.x=-Math.PI/2;m.position.set(X/2,0,Z/2)});for(let i=1;i<X/.6;i++)fl(.012,Z,0x7a6650,m=>{m.rotation.x=-Math.PI/2;m.position.set(i*.6,.001,Z/2)});fl(X,H,0xe4e0d6,m=>m.position.set(X/2,H/2,0));fl(Z,H,0xc3beb2,m=>{m.rotation.y=Math.PI/2;m.position.set(0,H/2,Z/2)});fl(X,.08,0xf6f6f4,m=>m.position.set(X/2,.04,.006));fl(Z,.08,0xe2e0da,m=>{m.rotation.y=Math.PI/2;m.position.set(.006,.04,Z/2)});
+  simLauf(s,f,()=>0);
+}
 </script>
 </body></html>
