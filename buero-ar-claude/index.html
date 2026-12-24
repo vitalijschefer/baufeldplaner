@@ -4232,7 +4232,7 @@ async function glbLesen(buf,name){
   const g=await new Promise((ok,nein)=>new THREE.GLTFLoader().parse(buf,'',ok,e=>nein(Error('GLB nicht lesbar: '+(e.message||e)))));
   const w=g.scene||g.scenes[0];if(!w)throw Error('Die GLB enthält keine Szene.');w.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(w);if(b.isEmpty())throw Error('Die GLB enthält keine Körper.');
   let drei=0;const weg=[];w.traverse(o=>{if(o.isLight||o.isCamera)weg.push(o);if(!o.isMesh)return;drei+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;o.frustumCulled=!o.isSkinnedMesh;
-    for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;m.userData.deck=m.opacity;m.userData.trans=m.transparent;if(m.metalness>.35)m.metalness=.35;verdeckbar(m)}}); // ohne Spiegelumgebung wären Metalle schwarz
+    for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;if(m.metalness>.35)m.metalness=.35;verdeckbar(m)}}); // ohne Spiegelumgebung wären Metalle schwarz; echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
   weg.forEach(o=>o.parent&&o.parent.remove(o));
   GLB={name,wurzel:w,min:b.min.toArray(),max:b.max.toArray(),mass:b.getSize(new THREE.Vector3()).toArray(),drei};
 }
