@@ -18,7 +18,14 @@ header{background:#12365a;color:#fff;padding:10px 14px;display:flex;align-items:
 #oben{position:relative;display:flex;gap:8px;align-items:flex-start}#stand{flex:1;background:#12365ae8;border-radius:10px;padding:9px 12px;font-size:14px}#stand b{display:block;font-size:16px}
 #stand.gut{border-left:6px solid #2fbf71}#stand.mittel{border-left:6px solid #f2b705}#stand.schlecht{border-left:6px solid #ff5a5f}
 #mini{width:132px;height:132px;border-radius:10px;border:2px solid #fff;background:#dfe6ec;flex:none}
-#lupe{position:absolute;left:10px;top:96px;width:150px;height:150px;border-radius:12px;border:2px solid #fff;background:#000;pointer-events:none}
+#ar.handy{padding-top:max(46px,env(safe-area-inset-top))}
+#lupe{position:relative;margin-top:8px;width:150px;height:150px;border-radius:12px;border:2px solid #fff;background:#000;cursor:zoom-in;display:block}
+.fest{border-color:#38a1ff!important}
+#gross{position:absolute;inset:0;background:#0c2338f2;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:max(46px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));z-index:3}
+#gross p{margin:0;font-size:14px;color:#dbe6ef}#gLupe{width:min(100%,52dvh);aspect-ratio:1;justify-self:center;align-self:center;border-radius:12px;border:3px solid #fff;background:#000;touch-action:none}
+#gross .pf{min-height:64px;font-size:26px}#gross .bed{display:grid;gap:8px}
+#kGross{position:absolute;inset:0;z-index:3;background:#dfe6ec}#kGross canvas{width:100%;height:100%;touch-action:none;display:block}
+#kGross p{position:absolute;left:10px;right:10px;top:max(46px,env(safe-area-inset-top));margin:0;background:#12365ae8;border-radius:10px;padding:9px 12px;font-size:14px;pointer-events:none}#kGross button{position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom))}
 #leiste{position:relative;background:#12365aee;border-radius:12px;padding:10px;display:grid;gap:8px}#leiste b{font-size:16px}#leiste p{margin:0;font-size:14px;color:#dbe6ef}
 #ar .haupt{background:#e4003a;border-color:#e4003a}
 #leiste button{padding:8px 10px;font-size:14px}
@@ -32,15 +39,19 @@ header{background:#12365a;color:#fff;padding:10px 14px;display:flex;align-items:
 <div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div>
 <div class="reihe"><button id="losAR" class="haupt w" disabled>Kamera starten</button><button id="losSim" disabled>Probelauf</button></div><p class="leise" id="arHinweis"></p></div>
 <canvas id="sim" hidden></canvas>
-<div id="ar" hidden><canvas id="ziel"></canvas><canvas id="lupe" width="300" height="300" hidden></canvas>
+<div id="ar" hidden><canvas id="ziel"></canvas>
 <div id="oben"><div id="stand"><b id="sTitel"></b><span id="sText"></span></div><canvas id="mini" width="264" height="264"></canvas></div>
+<div style="flex:1;min-height:0"><canvas id="lupe" width="300" height="300" hidden></canvas></div>
 <div id="leiste"><b id="lTitel"></b><p id="lText"></p>
-<div class="reihe" id="rPeil"><button id="bL" aria-label="Linie nach links">◀</button><button id="bR" aria-label="Linie nach rechts">▶</button><button id="bAndere" class="w">Andere Kante</button><button id="bSetzen" class="haupt w">Setzen</button></div>
-<div class="reihe" id="rWeiter"><button id="bZurueck" class="w">Letzte löschen</button><button id="bZeigen" class="w">Planung zeigen</button></div>
+<div class="reihe" id="rPeil"><button id="bAndere" class="w">Andere Kante</button><button id="bSetzen" class="haupt w">Setzen</button></div>
 <div class="reihe" id="rSicht" hidden><button id="bModell" class="w">Modell</button><button id="bUmriss" class="w">Umrisse</button><button id="bVerd" class="w">Verdeckung</button></div>
-<div class="reihe" id="rHoehe" hidden><button id="bTief">Höhe −5</button><button id="bHoch">Höhe +5</button><button id="bNach" class="haupt w">Nachpeilen</button></div>
+<div class="reihe" id="rHoehe" hidden><button id="bTief" class="w">Höhe −5 cm</button><button id="bHoch" class="w">Höhe +5 cm</button></div>
 <div class="reihe" id="rSim" hidden><button data-s="l" class="w">↶</button><button data-s="v" class="w">Vor</button><button data-s="z" class="w">Zurück</button><button data-s="r" class="w">↷</button></div>
-<button id="bEnde">Beenden</button></div></div>
+<div class="reihe" id="rWeiter"><button id="bZurueck" class="w">Letzte löschen</button><button id="bZeigen" class="w">Planung zeigen</button><button id="bMehr" class="w">Ansicht</button><button id="bNach" class="w">Nachpeilen</button><button id="bEnde">Beenden</button></div></div>
+<div id="gross" hidden><div><b id="gTitel"></b><p id="gText"></p></div><canvas id="gLupe" width="640" height="640"></canvas>
+<div class="bed"><div class="reihe"><button id="bL" class="pf w" aria-label="Linie nach links">◀</button><button id="bR" class="pf w" aria-label="Linie nach rechts">▶</button></div>
+<div class="reihe"><button id="bZoom" class="w">Zoom</button><button id="bFang" class="w">Kantenfang</button></div><div class="reihe"><button id="bZu" class="w">Schließen</button><button id="bSetzen2" class="haupt w">Setzen</button></div></div></div>
+<div id="kGross" hidden><canvas id="gKarte"></canvas><p id="kText"></p><button id="bKarteZu">Karte schließen</button></div></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -54,7 +65,7 @@ header{background:#12365a;color:#fff;padding:10px 14px;display:flex;align-items:
 // Jede Peilung: {k:Kante, e:[x,y] Augpunkt in der Raumverfolgung, a:Winkel, weg:Laufweg bei der Peilung}.
 const ST=(()=>{
 const R=Math.PI/180,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const GENAU={peilung:.25*R,kataster:.10,drift:.01,vorgabe:8}; // Annahmen: Peilung 0,25°, Katasterecke 10 cm, Drift 1 % des Wegs, Standort auf der Karte 8 m
+const GENAU={peilung:.25*R,kataster:.10,wandern:.50,vorgabe:8}; // Annahmen: Peilung 0,25°, Katasterecke 10 cm, Wandern höchstens 50 cm (Annahme nach dem ersten Feldtest 24.12.2026), Standort auf der Karte 8 m
 const dreh=(p,t)=>[Math.cos(t)*p[0]-Math.sin(t)*p[1],Math.sin(t)*p[0]+Math.cos(t)*p[1]];
 
 // ── Kanten aus Gebäudegrundrissen ──
@@ -96,8 +107,10 @@ const richtung=(S,p)=>Math.atan2(p[0]-S[0],p[1]-S[1]);
 // ── Ausgleich ──
 const planZuRaum=(fit,p)=>{const q=dreh([p[0]-fit.S[0],p[1]-fit.S[1]],fit.th);return [fit.ref[0]+q[0],fit.ref[1]+q[1]]};
 const raumZuPlan=(fit,w)=>{const q=dreh([w[0]-fit.ref[0],w[1]-fit.ref[1]],-fit.th);return [fit.S[0]+q[0],fit.S[1]+q[1]]};
+// Wandern der Raumverfolgung (1 Sigma, m): anfangs rund 2 % des Wegs, bleibt am selben Ort aber begrenzt, weil das Handy bekannte Stellen wiedererkennt
+const wandern=w=>GENAU.wandern*(1-Math.exp(-Math.abs(w)/25));
 function gewichte(P,K,S0,weg){return P.map(s=>{const p=K[s.k].p,d=Math.max(2,Math.hypot(p[0]-S0[0],p[1]-S0[1]));
-  return Math.hypot(GENAU.peilung,GENAU.kataster/d,GENAU.drift*Math.abs(weg-(s.weg||0))/d)})}
+  return Math.hypot(GENAU.peilung,GENAU.kataster/d,wandern(weg-(s.weg||0))/d)})}
 function rechne(P,K,S0,ref,weg,start){
   const sig=gewichte(P,K,start||S0,weg),sv=P.length>=4?60:GENAU.vorgabe;
   const res=x=>{const f={S:[x[0],x[1]],th:x[2],ref};const r=P.map((s,i)=>{const w=planZuRaum(f,K[s.k].p);return wrap(Math.atan2(w[0]-s.e[0],w[1]-s.e[1])-s.a)/sig[i]});
@@ -141,17 +154,44 @@ function vorschlag(K,sicht,P,S,ziel,gesperrt=new Set()){
   let best=null;
   for(const k of sicht){if(da.includes(k)||gesperrt.has(k))continue;const q=K[k],L=Math.hypot(q.p[0]-S[0],q.p[1]-S[1]);if(L<5||L>110)continue;
     if(da.some(d=>Math.abs(wrap(w(d)-w(k)))<8*R))continue;
-    const hoehe=(q.zo??q.zu+3)-q.zu;let m=1;if(q.reihe)m*=1.6;if(q.ersetzt)m*=1.25;if(q.quelle!=='lod2')m*=1.5;if(!q.aussen)m*=1.3;if(hoehe<2.2)m*=1.3;
+    const hoehe=(q.zo??q.zu+3)-q.zu;let m=1;if(q.reihe)m*=2.2;m*=1+Math.max(0,L-30)/30;if(q.ersetzt)m*=1.25;if(q.quelle!=='lod2')m*=1.5;if(!q.aussen)m*=1.3;if(hoehe<2.2)m*=1.3;
     if(sicht.some(j=>j!==k&&Math.abs(wrap(w(j)-w(k)))<2*R))m*=1.35; // andere Kante dicht daneben: Verwechslung möglich
+    if(hoehe/L<.07)m*=1.6;                                             // im Bild sehr klein
+    if(q.aussen){const n=sicht.filter(j=>K[j].g===q.g&&j!==k).map(j=>wrap(w(j)-w(k)));if(n.some(x=>x>0)&&n.some(x=>x<0))m*=1.6} // vordere Kante zwischen zwei gleichen Wänden: schlecht zu sehen und zu fangen
     let v;if(!da.length)v=m*(Math.abs(L-25)/25+1);else if(da.length===1){v=m/Math.max(.15,Math.abs(Math.sin(wrap(w(k)-w(da[0]))/2)))*(1+L/80)}else v=m*wert(plus(N,J(k)));
     if(!best||v<best.v)best={k,v}}
   return best?best.k:-1;
 }
 function lageText(k,K,sicht,S){const a=richtung(S,K[k].p),G=sicht.filter(j=>K[j].g===K[k].g).map(j=>wrap(richtung(S,K[j].p)-a));
   if(!K[k].aussen)return 'Innenecke';if(G.length<2)return 'Hauskante';if(Math.min(...G)>=-1e-9)return 'linke Hauskante';if(Math.max(...G)<=1e-9)return 'rechte Hauskante';return 'vordere Hauskante'}
-return {R,wrap,GENAU,dreh,kantenAus,sichtbar,inRing,richtung,planZuRaum,raumZuPlan,loese,fehlerBei,vorschlag,lageText};
+return {R,wrap,GENAU,wandern,dreh,kantenAus,sichtbar,inRing,richtung,planZuRaum,raumZuPlan,loese,fehlerBei,vorschlag,lageText};
 })();
 if(typeof module!=='undefined')module.exports=ST;
+</script>
+<script>// Senkrechte Kanten in einem Bildstreifen finden (aus dem Büro-Prototyp, erweitert).
+// d: RGBA, Zeilen von unten, W×H; f: Pixel je Bogenmaß; zeilen [von,bis]: Höhenbereich der gesuchten Kante im Streifen.
+// Ergebnis: [{w: Winkel zur Streifenmitte, staerke}]. Der Übergang muss über den Großteil der Höhe dieselbe Richtung haben.
+const FANG=(()=>{
+function finden(d,W,H,f,zeilen,fenster){
+  const y0=Math.max(0,Math.floor(zeilen[0])),y1=Math.min(H-1,Math.ceil(zeilen[1])),n=(y1-y0)/2;if(n<8)return [];
+  const ext=Math.min(W/2-5,Math.ceil(f*Math.tan(fenster))+2)|0,score=[],L=new Float32Array(W);
+  const up=new Float32Array(2*ext+1),dn=new Float32Array(2*ext+1),pu=new Float32Array(2*ext+1),pd=new Float32Array(2*ext+1),rows=new Float32Array(2*ext+1),summe=new Float32Array(W),zahl=new Float32Array(W);
+  for(let y=y0;y<=y1;y+=2){for(let x=0;x<W;x++){const i=(y*W+x)*4;L[x]=d[i+3]?(d[i]+2*d[i+1]+d[i+2])/4:-1;if(L[x]>=0){summe[x]+=L[x];zahl[x]++}}
+    for(let j=0;j<=2*ext;j++){const x=(W/2|0)-ext+j;if(L[x-3]<0||L[x+2]<0)continue;rows[j]++;const v=(L[x+1]+L[x+2]-L[x-2]-L[x-3])/2;if(v>7){up[j]++;pu[j]+=Math.min(v,55)}else if(v<-7){dn[j]++;pd[j]+=Math.min(-v,55)}}}
+  // Klinkerfugen und Fallrohre: links und rechts gleich hell. Eine Hauskante trennt zwei Flächen, auch über 14 Pixel Breite gemittelt
+  const flaeche=(a,b)=>{let s=0,n=0;for(let x=Math.max(0,a);x<=Math.min(W-1,b);x++){s+=summe[x];n+=zahl[x]}return n?s/n:NaN};
+  for(let j=0;j<=2*ext;j++){const x=(W/2|0)-ext+j,v=flaeche(x+1,x+14)-flaeche(x-15,x-2),auf=up[j]>=dn[j];if(!(auf?v>5:v<-5)){score.push(0);continue}
+    score.push(rows[j]>n*.55&&Math.max(up[j],dn[j])>=rows[j]*.51?Math.max(pu[j],pd[j])/rows[j]:0)}
+  const out=[];
+  for(let j=1;j<score.length-1;j++){if(score[j]<6||score[j]<score[j-1]||score[j]<=score[j+1])continue;
+    // Schwerpunkt der Übergangsstärke um das Maximum: Bruchteile eines Pixels, ohne einseitigen Versatz
+    let g=0,m=0;const auf=pu[j]>pd[j];for(let q=Math.max(0,j-4);q<=Math.min(2*ext,j+4);q++){const v=Math.max(0,((auf?pu[q]-pd[q]:pd[q]-pu[q])/Math.max(1,rows[q])))**2;g+=v;m+=v*(q-j)}
+    const w=Math.atan(((W/2|0)-ext+j+(g?m/g:0)-W/2)/f);if(Math.abs(w)<=fenster)out.push({w,staerke:score[j]})}
+  return out;
+}
+return {finden};
+})();
+if(typeof module!=='undefined')module.exports=FANG;
 </script>
 <script>'use strict';
 // Baufeldplaner vor Ort: Paket öffnen, Standort antippen, Gebäudekanten anpeilen, Planung im Kamerabild zeigen.
@@ -175,7 +215,7 @@ async function paketLesen(buf){
   p.dgm.h=roh(p.dgm.z,Int32Array);PK=p;K=ST.kantenAus(p.gebaeude);S0=null;planSicht=null;luftbild=null;
   if(p.bild){const i=new Image();i.onload=()=>{luftbild=i;planZeichnen()};i.src=p.bild}
   $('titel').textContent='Vor Ort · '+p.name;$('start').hidden=true;$('karte').hidden=$('unten').hidden=$('neuDatei').hidden=false;$('losAR').disabled=$('losSim').disabled=true;
-  $('hinweis').textContent='Tippe an, wo du stehst. Etwa 5 m genau genügt.';$('hinweis').className='';planZeichnen();
+  $('hinweis').textContent='Ungefähren Standort antippen. Den genauen berechnet die App aus den Gebäudekanten.';$('hinweis').className='';planZeichnen();$('gps').onclick();
 }
 async function dateiGewaehlt(e){const f=e.target.files[0];e.target.value='';if(!f)return;$('fehler').hidden=true;try{await paketLesen(await f.arrayBuffer())}catch(x){$('start').hidden=false;$('karte').hidden=$('unten').hidden=true;$('fehler').hidden=false;$('fehler').textContent=x.message}}
 $('datei').onchange=dateiGewaehlt;$('neuDatei').onclick=()=>$('datei').click();
@@ -191,6 +231,7 @@ function karteMalen(c,sicht,opt={}){ // sicht: {m:[x,y], k:px je m, dreh}
   for(const b of PK.gebaeude){pfad(b.ring);g.fillStyle='#ffffffb0';g.fill();g.strokeStyle='#33404d';lw(1.4);g.stroke()}
   for(const o of PK.objekte)if(o.ring.length){pfad(o.ring);g.fillStyle=o.art==='einrichtung'?'#e4003a90':'#2a76b850';g.fill();g.strokeStyle=o.art==='einrichtung'?'#e4003a':'#2a76b8';lw(1.6);g.stroke()}
   const kreis=(p,r,f,s)=>{g.beginPath();g.arc(p[0],p[1],r*px/sicht.k,0,7);g.fillStyle=f;g.fill();if(s){g.strokeStyle=s;lw(2);g.stroke()}};
+  (opt.waehlbar||[]).forEach(k=>kreis(K[k].p,7,'#ffffff','#12365a'));
   (opt.gesetzt||[]).forEach(k=>kreis(K[k].p,5,'#12a35a','#fff'));
   if(opt.kante>=0){if(opt.S){g.strokeStyle='#ffcf33';lw(3);g.beginPath();g.moveTo(...opt.S);g.lineTo(...K[opt.kante].p);g.stroke()}kreis(K[opt.kante].p,8,'#ffcf33','#12365a')}
   if(opt.S){kreis(opt.S,7,'#12365a','#fff');if(opt.blick!=null){g.strokeStyle='#12365a';lw(4);g.beginPath();g.moveTo(...opt.S);g.lineTo(opt.S[0]+Math.sin(opt.blick)*22*px/sicht.k,opt.S[1]+Math.cos(opt.blick)*22*px/sicht.k);g.stroke()}}
@@ -201,20 +242,24 @@ function planZeichnen(){
   karteMalen(c,planSicht,{S:S0,px:p});
 }
 new ResizeObserver(planZeichnen).observe($('karte'));
-{const Z=new Map();let weit=0;const c=$('plan');
+// Verschieben, Zoomen, Antippen; gemeinsam für Startkarte und große Karte in der Kameraansicht
+const vonBild=(s,dx,dy)=>{const c=Math.cos(s.dreh||0),n=Math.sin(s.dreh||0);return [(dx*c-dy*n)/s.k,-(dx*n+dy*c)/s.k]};
+function kartenGeste(c,sicht,malen,tipp){const Z=new Map();let weit=0;
   const wo=e=>{const r=c.getBoundingClientRect(),p=c.width/r.width;return [(e.clientX-r.left)*p,(e.clientY-r.top)*p]};
+  const zoom=(f,b)=>{const s=sicht(),dx=b[0]-c.width/2,dy=b[1]-c.height/2,v=vonBild(s,dx,dy);s.k=Math.max(1,Math.min(80,s.k*f));const n=vonBild(s,dx,dy);s.m=[s.m[0]+v[0]-n[0],s.m[1]+v[1]-n[1]]};
   c.onpointerdown=e=>{if(!Z.size)weit=0;Z.set(e.pointerId,wo(e));if(Z.size>1)weit=99;c.setPointerCapture(e.pointerId)};
-  c.onpointermove=e=>{const a=Z.get(e.pointerId);if(!a)return;const n=wo(e),s=planSicht;
-    if(Z.size===2){const b=[...Z].find(([i])=>i!==e.pointerId)[1],f=Math.hypot(n[0]-b[0],n[1]-b[1])/Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]));zoom(f,b)}
-    else{weit+=Math.hypot(n[0]-a[0],n[1]-a[1]);if(weit>12){s.m=[s.m[0]-(n[0]-a[0])/s.k,s.m[1]+(n[1]-a[1])/s.k]}}
-    Z.set(e.pointerId,n);planZeichnen()};
-  const zoom=(f,b)=>{const s=planSicht,dx=b[0]-c.width/2,dy=b[1]-c.height/2,k=Math.max(1,Math.min(80,s.k*f));s.m=[s.m[0]+dx/s.k-dx/k,s.m[1]-dy/s.k+dy/k];s.k=k};
-  c.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,wo(e));planZeichnen()};
+  c.onpointermove=e=>{const a=Z.get(e.pointerId);if(!a||!sicht())return;const n=wo(e),s=sicht();
+    if(Z.size===2){const b=[...Z].find(([i])=>i!==e.pointerId)[1];zoom(Math.hypot(n[0]-b[0],n[1]-b[1])/Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),b)}
+    else{weit+=Math.hypot(n[0]-a[0],n[1]-a[1]);if(weit>12){const v=vonBild(s,n[0]-a[0],n[1]-a[1]);s.m=[s.m[0]-v[0],s.m[1]-v[1]]}}
+    Z.set(e.pointerId,n);malen()};
+  c.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,wo(e));malen()};
   c.onpointercancel=e=>Z.delete(e.pointerId);
-  c.onpointerup=e=>{const n=wo(e);Z.delete(e.pointerId);if(weit<=12&&!Z.size){const s=planSicht;standortSetzen([s.m[0]+(n[0]-c.width/2)/s.k,s.m[1]-(n[1]-c.height/2)/s.k])}};
+  c.onpointerup=e=>{const n=wo(e);if(!Z.delete(e.pointerId))return;if(weit<=12&&!Z.size&&sicht()){const s=sicht(),v=vonBild(s,n[0]-c.width/2,n[1]-c.height/2);tipp([s.m[0]+v[0],s.m[1]+v[1]],s)}};
 }
+kartenGeste($('plan'),()=>planSicht,planZeichnen,p=>standortSetzen(p));
 const kantenSicht=(S,z)=>K.map((_,i)=>i).filter(i=>ST.sichtbar(K[i],S,z,PK.gebaeude,gelaende));
-function standortSetzen(p){
+let gpsLauf=0;
+function standortSetzen(p){gpsLauf++;
   const h=$('hinweis'),z=gelaende(...p);h.className='warn';$('losAR').disabled=$('losSim').disabled=true;
   if(z!==z){h.textContent='Der Punkt liegt außerhalb des Geländes im Paket.';return}
   if(PK.gebaeude.some(g=>!g.ersetzt&&ST.inRing(p,g.ring))){h.textContent='Der Punkt liegt in einem Gebäude. Bitte daneben tippen.';return}
@@ -223,9 +268,9 @@ function standortSetzen(p){
   $('losAR').disabled=!arDa||n<3;$('losSim').disabled=n<3;planZeichnen();
 }
 function moeglich(S){const s=kantenSicht(S,gelaende(...S)+handhoehe()),P=[];while(P.length<6){const k=ST.vorschlag(K,s,P,S,zielpunkt());if(k<0)break;P.push({k})}return P.length}
-$('gps').onclick=()=>{const h=$('hinweis');h.className='';h.textContent='Standort wird gesucht …';
+$('gps').onclick=()=>{const h=$('hinweis'),lauf0=++gpsLauf;h.className='';h.textContent='Ungefährer Standort wird per GPS gesucht. Du kannst ihn auch antippen.';
   if(!navigator.geolocation){h.textContent='Kein GPS verfügbar. Bitte in die Karte tippen.';return}
-  navigator.geolocation.getCurrentPosition(o=>{const p=ausGrad(o.coords.latitude,o.coords.longitude);standortSetzen(p);if(S0===p){planSicht.m=p.slice();planZeichnen();h.textContent+=` GPS auf etwa ${de(o.coords.accuracy)} m genau, bei Bedarf in der Karte verbessern.`}},()=>{h.textContent='Standort nicht freigegeben. Bitte in die Karte tippen.'},{enableHighAccuracy:true,timeout:15000})};
+  navigator.geolocation.getCurrentPosition(o=>{if(lauf0!==gpsLauf||lauf)return;const p=ausGrad(o.coords.latitude,o.coords.longitude);standortSetzen(p);if(S0===p){planSicht.m=p.slice();planZeichnen();h.textContent+=` GPS auf etwa ${de(o.coords.accuracy)} m genau. Stimmt der Punkt grob nicht, richtig antippen.`}else h.textContent='Laut GPS bist du nicht auf einem freien Platz im Projektgebiet. Bitte Standort antippen.'},()=>{if(lauf0===gpsLauf)h.textContent='Kein GPS-Standort. Bitte ungefähren Standort antippen.'},{enableHighAccuracy:true,timeout:15000})};
 function ausGrad(b,l){const {sw,so,nw,no}=PK.ecken,q=PK.dgm;let u=.5,v=.5; // Umkehrung der bilinearen Einpassung (Newton)
   for(let i=0;i<8;i++){const f=j=>sw[j]*(1-u)*(1-v)+so[j]*u*(1-v)+nw[j]*(1-u)*v+no[j]*u*v,du=j=>(so[j]-sw[j])*(1-v)+(no[j]-nw[j])*v,dv=j=>(nw[j]-sw[j])*(1-u)+(no[j]-so[j])*u;
     const a=b-f(0),c=l-f(1),d=du(0)*dv(1)-dv(0)*du(1);u+=(a*dv(1)-dv(0)*c)/d;v+=(du(0)*c-a*du(1))/d}
@@ -268,7 +313,7 @@ let arDa=false;
 
 // ── ABLAUF ──
 // s.P: Peilungen, s.fit: Ausgleich, s.kante: gesuchte Kante, s.linie: {a,h} Peillinie (Winkel, Steigung), s.modus: peilen | zeigen
-function neuerLauf(extra){const S=S0.slice();return Object.assign({...szeneBauen(),P:[],fit:null,S,kante:-1,linie:null,modus:'peilen',nach:false,gesperrt:new Set(),weg:0,letztesAuge:null,dz:0,darst:0,umriss:true,verd:true,sicht:kantenSicht(S,gelaende(...S)+handhoehe()),ziel:zielpunkt(),korr:new THREE.Matrix4(),cam:new THREE.PerspectiveCamera(60,1,.1,1500),sprung:0},extra)}
+function neuerLauf(extra){const S=S0.slice();return Object.assign({...szeneBauen(),P:[],fit:null,S,kante:-1,linie:null,modus:'peilen',nach:false,gesperrt:new Set(),weg:0,letztesAuge:null,dz:0,darst:0,fang:true,mehr:false,feld:1,umriss:true,verd:true,sicht:kantenSicht(S,gelaende(...S)+handhoehe()),ziel:zielpunkt(),korr:new THREE.Matrix4(),cam:new THREE.PerspectiveCamera(60,1,.1,1500),sprung:0},extra)}
 const augeXY=s=>[s.auge.x,-s.auge.z];
 function naechste(s){
   const S=s.fit?(s.nach?ST.raumZuPlan(s.fit,augeXY(s)):s.fit.S):S0;s.S=S;
@@ -276,25 +321,26 @@ function naechste(s){
   // Beim Nachpeilen zählen nur frische Peilungen (letzte 5 m Weg) als vorhanden: gesucht ist die Kante, die sie am besten ergänzt
   const da=s.nach?s.P.filter(q=>(s.wegGes||0)-q.weg<5):s.P;
   s.kante=ST.vorschlag(K,s.sicht,da,S,s.ziel,s.gesperrt);
-  s.linie=null;anzeigen(s);
+  s.linie=null;s.kandidat=null;anzeigen(s);
 }
 function anzeigen(s){
   const n=s.P.length,peil=s.modus==='peilen',f=s.fit,st=$('stand');
-  $('rPeil').hidden=!peil;$('rWeiter').hidden=!peil;$('rSicht').hidden=$('rHoehe').hidden=peil;$('rSim').hidden=!s.sim;
-  $('bZurueck').textContent=s.nach?'Abbrechen':f&&!f.passt&&f.verdacht>=0?`Kante ${f.verdacht+1} löschen`:'Letzte löschen';$('bZurueck').disabled=!n;$('bZeigen').disabled=!f||n<3||s.nach;$('bZeigen').hidden=s.nach;
-  if(f&&n>=3){const cm=s.abw=ST.fehlerBei(f,s.ziel)*100,schlecht=!f.passt||f.mehrdeutig;st.className=schlecht||cm>100?'schlecht':cm>50||n<4?'mittel':'gut';
+  $('rPeil').hidden=$('bZurueck').hidden=!peil;$('rSicht').hidden=$('rHoehe').hidden=peil||!s.mehr;$('bMehr').hidden=$('bNach').hidden=peil;$('bMehr').textContent=s.mehr?'Weniger':'Ansicht';$('rSim').hidden=!s.sim;
+  $('bZurueck').textContent=s.nach?'Abbrechen':f&&!f.passt&&f.verdacht>=0?`Kante ${f.verdacht+1} löschen`:'Letzte löschen';$('bZurueck').disabled=!n;$('bZeigen').disabled=!f||n<3||s.nach;$('bZeigen').hidden=s.nach||!peil;
+  if(f&&n>=3){const cm=s.abw=Math.hypot(ST.fehlerBei(f,s.ziel),peil?0:1.85*ST.wandern(s.weg))*100,schlecht=!f.passt||f.mehrdeutig;st.className=schlecht||cm>100?'schlecht':cm>50||n<4?'mittel':'gut';
     $('sTitel').textContent=schlecht?(f.mehrdeutig?'Standort nicht eindeutig':'Kanten passen nicht zusammen'):'Erwartet: ± '+de(Math.ceil(cm/5)*5)+' cm am Modell';
     $('sText').textContent=!f.passt?(f.verdacht>=0?`Kante ${f.verdacht+1} ist vermutlich falsch gesetzt.`:'Eine Kante ist vermutlich falsch. Letzte löschen und neu peilen.'):n<4?'Noch ohne Kontrolle. Eine vierte Kante prüft das Ergebnis.':`${n} Kanten, geprüft`+(s.weg>.5?` · ${de(s.weg)} m gegangen`:'');
     $('bZeigen').disabled=s.nach||schlecht}
   else{st.className='schlecht';$('sTitel').textContent=`${n} von mindestens 4 Kanten`;$('sText').textContent=n?'Am Ort bleiben, nur drehen.':'Am Ort bleiben. Kanten möglichst rundum anpeilen.'}
   if(peil){const k=s.kante;if(k<0){$('lTitel').textContent='Keine weitere geeignete Kante';$('lText').textContent=n>=3?'„Planung zeigen“ wählen.':'Beenden und einen anderen Standort wählen.'}
     else{const L=Math.hypot(K[k].p[0]-s.S[0],K[k].p[1]-s.S[1]);$('lTitel').textContent=`${s.nach?'Nachpeilen':'Kante '+(n+1)}: ${ST.lageText(k,K,s.sicht,s.S)}, ${de(L)} m entfernt`;
-      $('lText').textContent=s.linie?'Linie mit dem Finger fein verschieben, bis sie in der Lupe auf der Kante liegt.':'Gelb in der Karte. Handy darauf richten und die Kante antippen.'}
-    $('bSetzen').disabled=$('bL').disabled=$('bR').disabled=!s.linie||k<0;$('bAndere').disabled=k<0}
-  else{const u=s.weg>10;$('lTitel').textContent=u?'Bitte nachpeilen':'Planung am Standort';$('lText').textContent=u?'Nach mehr als 10 m Weg kann sich die Lage verschieben.':'Umrisse der Gebäude müssen auf den echten Kanten liegen.';
+      const l=s.linie;$('lText').textContent=l?l.gefangen?'Kante gefangen. Stimmt sie, „Setzen“ drücken. Sonst die richtige antippen.':l.art==='tipp'?'Hier ist keine klare Kante. Lupe antippen und Linie fein ausrichten.':'Von Hand ausgerichtet. Zum Verfeinern die Lupe antippen.'
+        :s.ohneBild?'Kein Kamerabild für den Kantenfang. Kante antippen und Linie ziehen.':'Handy auf die Kante richten. Sie wird gefangen, oder du tippst sie an.'}
+    $('bSetzen').disabled=$('bSetzen2').disabled=!s.linie||k<0;$('bAndere').disabled=k<0}
+  else{const u=s.weg>25;$('lTitel').textContent=u?'Bitte nachpeilen':'Planung am Standort';$('lText').textContent=u?`Nach ${de(s.weg)} m Weg kann sich die Lage verschieben.`:'Umrisse der Gebäude müssen auf den echten Kanten liegen.';
     $('bModell').textContent=['Modell: Körper','Modell: Kontur','Modell: aus'][s.darst];$('bUmriss').textContent='Umrisse '+(s.umriss?'an':'aus');$('bVerd').textContent='Verdeckung '+(s.verd?'an':'aus')}
   s.plan.visible=!!f&&!peil||!!f&&n>=3&&f.passt&&!f.mehrdeutig;s.modell.visible=!peil&&s.darst===0;s.kontur.visible=!peil&&s.darst===1;s.umrisse.visible=peil||s.umriss;s.blende.visible=s.verd&&!peil;
-  s.miniAlt='';
+  grossText(s);
 }
 function planLage(s){ // Plan in die Raumverfolgung setzen; Höhe: Gelände am Standort + Haltehöhe = Augenhöhe bei der ersten Peilung
   const f=s.fit;if(!f)return;const z=gelaende(...f.S),o=ST.planZuRaum(f,[0,0]);s.zBoden=z===z?z:(s.zBoden||0);
@@ -304,7 +350,7 @@ function planLage(s){ // Plan in die Raumverfolgung setzen; Höhe: Gelände am S
 }
 function neuRechnen(s){s.fit=s.P.length?ST.loese(s.P,K,S0,s.wegGes||0):null;planLage(s)}
 function setzen(s){
-  if(!s.linie||s.kante<0||!s.auge)return;
+  if(!s.linie||s.kante<0||!s.auge||s.pausiert)return;grossZu();
   if(!s.nach&&s.P.length&&Math.hypot(...augeXY(s).map((v,i)=>v-s.P[0].e[i]))>3){$('lText').textContent='Du hast dich mehr als 3 m bewegt. Für die erste Stationierung bitte zurückgehen.';return}
   s.P.push({k:s.kante,e:augeXY(s),h:s.auge.y,a:s.linie.a,weg:s.wegGes||0});neuRechnen(s);
   if(s.nach){s.nach=false;s.weg=0;s.modus='zeigen';if(!s.fit.passt){s.P.pop();neuRechnen(s);anzeigen(s);$('lTitel').textContent='Nachpeilung verworfen';$('lText').textContent='Sie passt nicht zu den bisherigen Kanten. Bitte wiederholen.';return}s.linie=null;anzeigen(s);return}
@@ -318,14 +364,77 @@ $('bZeigen').onclick=()=>{const s=lauf;if(!s)return;s.modus='zeigen';s.linie=nul
 $('bNach').onclick=()=>{const s=lauf;if(!s||!s.auge)return;s.nach=true;s.modus='peilen';s.gesperrt.clear();naechste(s)};
 $('bModell').onclick=()=>{lauf.darst=(lauf.darst+1)%3;anzeigen(lauf)};$('bUmriss').onclick=()=>{lauf.umriss=!lauf.umriss;anzeigen(lauf)};$('bVerd').onclick=()=>{lauf.verd=!lauf.verd;anzeigen(lauf)};
 $('bHoch').onclick=()=>{lauf.dz+=.05;planLage(lauf)};$('bTief').onclick=()=>{lauf.dz-=.05;planLage(lauf)};
-const fein=d=>{if(lauf&&lauf.linie)lauf.linie.a=wrap(lauf.linie.a+d*.05*R)};$('bL').onclick=()=>fein(-1);$('bR').onclick=()=>fein(1);
 $('bEnde').onclick=()=>beenden();
-// Finger: erste Berührung setzt die Linie, weiteres Ziehen verschiebt sie verlangsamt (1:4). Die Linie steht fest im Raum, Wackeln stört nicht.
+// ── PEILLINIE ──
+// Die Linie ist ein fester Punkt im Raum (Richtung + ungefähre Entfernung der Kante). Drehen, Wackeln und kleine Schritte
+// des Bedieners ändern ihre Lage an der Hauswand deshalb nicht. art: auto (selbst gefangen), tipp (angetippt), hand (ausgerichtet)
+const lage=s=>s.fit?ST.raumZuPlan(s.fit,augeXY(s)):S0;
+const abstandKante=s=>{const S=lage(s),p=K[s.kante].p;return Math.max(3,Math.hypot(p[0]-S[0],p[1]-S[1]))};
+const punktIn=(s,a)=>{const e=augeXY(s),D=abstandKante(s);return [e[0]+D*Math.sin(a),e[1]+D*Math.cos(a)]};
+const winkelZu=(s,q)=>{const e=augeXY(s);return Math.atan2(q[0]-e[0],q[1]-e[1])};
+function linieSetzen(s,a,h,art){s.linie={q:punktIn(s,a),a:wrap(a),h,art,gefangen:false,n:0,seit:s.zeit||0,zeit:s.zeit||0};s.kandidat=null;anzeigen(s)}
+function linieDrehen(s,da){const l=s.linie;if(!l)return;const neu=l.art!=='hand';l.a=wrap(l.a+da);l.q=punktIn(s,l.a);l.art='hand';l.gefangen=false;if(neu)anzeigen(s)}
+// vorhergesagte Richtung der gesuchten Kante mit Unsicherheit (1 Sigma)
+function vorhersage(s){if(!s.fit||s.P.length<2)return null;const S=lage(s),p=K[s.kante].p,dx=p[0]-S[0],dy=p[1]-S[1],l=dx*dx+dy*dy,j=[-dy/l,dx/l,-1],C=s.fit.cov;let v=0;for(let i=0;i<3;i++)for(let k=0;k<3;k++)v+=j[i]*C[i][k]*j[k];
+  return {a:wrap(ST.richtung(S,p)-s.fit.th),sig:Math.hypot(Math.sqrt(Math.max(0,v)),ST.wandern(s.weg||0)/Math.sqrt(l))}}
+// Höhenbereich der gesuchten Kante als Steigung; unten bleiben Autos und Hecken weg
+function hoehenbereich(s){const k=K[s.kante],S=lage(s),D=abstandKante(s),z=gelaende(...S)+handhoehe(),zo=k.zo??k.zu+3;let u=(k.zu+.25*(zo-k.zu)-z)/D,o=(k.zu+.92*(zo-k.zu)-z)/D;
+  u=Math.max(u,s.neigung-.45);o=Math.min(o,s.neigung+.45);return u===u&&o-u>.012?[u,o]:[s.neigung-.12,s.neigung+.12]}
+const FW=240,FH=176;
+function fangen(s,zeit){
+  if(!s.leser||!s.fang||s.kante<0||zug||zeit-(s.fangZeit||0)<45)return;s.fangZeit=zeit;
+  let l=s.linie;if(l&&l.art==='hand')return;
+  if(l&&l.art==='auto'&&Math.abs(wrap(l.a-s.gier))>.5){s.linie=l=null;anzeigen(s)}
+  let [u,o]=hoehenbereich(s);if(l&&l.art==='tipp'&&(l.h<u||l.h>o)){u=l.h-.1;o=l.h+.1}
+  const v=l?null:vorhersage(s),nutzen=v&&v.sig<3*R&&Math.abs(wrap(v.a-s.gier))<.4;
+  const mitte=l?l.a:nutzen?v.a:s.gier,fenster=l?(l.gefangen?.6:2)*R:nutzen?Math.max(1*R,Math.min(4*R,2.5*v.sig)):3*R;
+  const rand=s.fit&&s.P.length>2?.4/abstandKante(s):1.5/abstandKante(s); // Höhe der Kante im Bild ist unsicher, solange der Standort nur grob bekannt ist
+  const f=Math.max(l&&l.gefangen?800:350,Math.min(1100,150/(o-u+2*rand))),h=(u+o)/2,halb=Math.min(FH/2-1,f*(o-u)/2);
+  const bild=s.leser.lies(mitte,h,f,FW,FH),alle=[];if(!bild)return;
+  for(const v of [0,-.5,.5,-1,1]){const y=FH/2+v*rand*f;for(const c of FANG.finden(bild,FW,FH,f,[y-halb,y+halb],fenster)){const g=alle.find(q=>Math.abs(q.w-c.w)*f<2.5);if(!g)alle.push(c);else if(c.staerke>g.staerke)Object.assign(g,c)}}
+  const L=alle.map(c=>({a:wrap(mitte+c.w),r:c.staerke/(1+(c.w/(fenster*.5))**2),w:c.w}));
+  if(l&&l.gefangen){const c=L.sort((a,b)=>Math.abs(a.w)-Math.abs(b.w))[0];
+    if(c){const g=Math.max(1/(l.n+1),.08),q=punktIn(s,c.a);l.q=[l.q[0]+g*(q[0]-l.q[0]),l.q[1]+g*(q[1]-l.q[1])];l.n++;l.zeit=zeit}
+    else if(zeit-l.zeit>900){if(l.art==='auto')s.linie=null;else l.gefangen=false;anzeigen(s)}
+    return}
+  const c=L.sort((a,b)=>b.r-a.r)[0];if(!c){if(s.kandidat&&zeit-s.kandidat.zeit>250)s.kandidat=null;return}
+  const q=punktIn(s,c.a),k=s.kandidat;
+  if(!k||zeit-k.zeit>250||Math.abs(wrap(winkelZu(s,k.q)-c.a))>.5*R){s.kandidat={q,n:1,zeit};return}
+  k.q=[(k.q[0]*k.n+q[0])/(k.n+1),(k.q[1]*k.n+q[1])/(k.n+1)];k.n++;k.zeit=zeit;
+  if(k.n>=4){s.linie={q:k.q,a:winkelZu(s,k.q),h:l?l.h:h,art:l?'tipp':'auto',gefangen:true,n:k.n,zeit};s.kandidat=null;navigator.vibrate?.(25);anzeigen(s)}
+}
+// Finger im Bild: Antippen fängt die nächste Kante dort, Ziehen verschiebt die Linie verlangsamt (1:4)
 let zug=null;
-$('ar').addEventListener('pointerdown',e=>{const s=lauf;if(!s||s.modus!=='peilen'||s.kante<0||!s.vp||e.target.closest('button,#leiste,#oben'))return;e.preventDefault();
-  const m=s.linie&&bildpunkt(s,s.linie.a,s.linie.h);if(!m||Math.abs(m[0]-e.clientX)>70){s.linie=strahl(s,e.clientX,e.clientY);anzeigen(s)}zug={id:e.pointerId,x:e.clientX,y:e.clientY}});
-$('ar').addEventListener('pointermove',e=>{const s=lauf;if(!s||!zug||zug.id!==e.pointerId||!s.linie)return;const a=strahl(s,zug.x,zug.y),b=strahl(s,e.clientX,e.clientY);if(a&&b){s.linie.a=wrap(s.linie.a+wrap(b.a-a.a)*.25);s.linie.h=b.h}zug.x=e.clientX;zug.y=e.clientY});
-for(const t of ['pointerup','pointercancel'])$('ar').addEventListener(t,()=>zug=null);
+$('ar').addEventListener('pointerdown',e=>{const s=lauf;if(!s||s.modus!=='peilen'||s.kante<0||!s.vp||e.target.closest('button,#leiste,#oben,#lupe,#gross,#kGross'))return;e.preventDefault();zug={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,zieht:false}});
+$('ar').addEventListener('pointermove',e=>{const s=lauf;if(!s||!zug||zug.id!==e.pointerId)return;
+  if(!zug.zieht){if(Math.hypot(e.clientX-zug.x0,e.clientY-zug.y0)<9)return;zug.zieht=true;const m=s.linie&&bildpunkt(s,s.linie.a,s.linie.h);
+    if(!m||Math.abs(m[0]-zug.x0)>70){const r=strahl(s,e.clientX,e.clientY);if(r)linieSetzen(s,r.a,r.h,'hand')}zug.x=e.clientX;zug.y=e.clientY;return}
+  const a=strahl(s,zug.x,zug.y),b=strahl(s,e.clientX,e.clientY);if(a&&b&&s.linie)linieDrehen(s,wrap(b.a-a.a)*.25);zug.x=e.clientX;zug.y=e.clientY});
+$('ar').addEventListener('pointerup',e=>{const s=lauf,z=zug;if(!s||!z||z.id!==e.pointerId)return;zug=null;if(z.zieht)return;const r=strahl(s,e.clientX,e.clientY);if(r)linieSetzen(s,r.a,r.h,s.fang&&s.leser?'tipp':'hand')});
+// ── GROSSE LUPE ── Bildmitte steht fest im Raum, die Linie wandert darin. Ziehen verschiebt sie 1:1 im vergrößerten Bild.
+const FELD=[.16,.08,.04];
+const grossAuf=()=>{const s=lauf;if(!s||!s.linie)return;$('gross').hidden=false;s.mitte=s.linie.q.slice();grossText(s)};
+const grossZu=()=>{$('gross').hidden=true;gz=null};
+function grossText(s){if(!s.linie||s.modus!=='peilen')grossZu();if($('gross').hidden)return;$('gTitel').textContent=$('lTitel').textContent;$('gText').textContent=s.linie.gefangen?'Kante gefangen. Mit den Tasten oder durch Ziehen korrigieren.':'Linie mit den Tasten oder durch Ziehen auf die Kante legen.';
+  $('bZoom').textContent='Zoom '+(s.feld+1)+' von 3';$('bFang').textContent='Kantenfang '+(s.fang?'an':'aus');$('bFang').disabled=!s.leser}
+$('lupe').onclick=grossAuf;$('bZu').onclick=grossZu;$('bSetzen2').onclick=()=>lauf&&setzen(lauf);
+$('bZoom').onclick=()=>{const s=lauf;s.feld=(s.feld+1)%3;s.mitte=s.linie.q.slice();grossText(s)};
+$('bFang').onclick=()=>{const s=lauf;s.fang=!s.fang;if(s.linie){if(s.fang)linieSetzen(s,s.linie.a,s.linie.h,'tipp');else{s.linie.art='hand';s.linie.gefangen=false}}anzeigen(s)};
+for(const [id,d] of [['bL',-1],['bR',1]]){let t,w;const tu=()=>lauf&&lauf.linie&&linieDrehen(lauf,d*FELD[lauf.feld]/320),aus=()=>{clearTimeout(w);clearInterval(t)};
+  $(id).onpointerdown=()=>{aus();tu();w=setTimeout(()=>t=setInterval(tu,50),350)};for(const e of ['pointerup','pointerleave','pointercancel'])$(id).addEventListener(e,aus)}
+let gz=null;{const c=$('gLupe');
+  c.onpointerdown=e=>{gz={id:e.pointerId,x:e.clientX,x0:e.clientX,zieht:false};c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{const s=lauf;if(!gz||gz.id!==e.pointerId||!s||!s.linie)return;if(!gz.zieht&&Math.abs(e.clientX-gz.x0)<6)return;gz.zieht=true;linieDrehen(s,(e.clientX-gz.x)/c.clientWidth*FELD[s.feld]);gz.x=e.clientX};
+  c.onpointerup=e=>{const s=lauf;if(gz&&!gz.zieht&&s&&s.linie){const r=c.getBoundingClientRect();linieDrehen(s,wrap(winkelZu(s,s.mitte)+((e.clientX-r.left)/r.width-.5)*FELD[s.feld]-s.linie.a))}gz=null};c.onpointercancel=()=>gz=null}
+// ── GROSSE KARTE ── Kante in der Karte wählen
+$('mini').onclick=()=>{const s=lauf;if(!s||!s.auge)return;const p=devicePixelRatio||1;$('kGross').hidden=false;const c=$('gKarte');c.width=innerWidth*p;c.height=innerHeight*p;s.kSicht={m:lage(s).slice(),k:innerWidth*p/45,dreh:s.fit?s.gier+s.fit.th:0};
+  $('kText').textContent=s.modus==='peilen'?'Weiße Punkte sind Kanten, die du sehen müsstest. Punkt antippen, um diese Kante anzupeilen.':'Deine Lage im Plan. Mit zwei Fingern zoomen.';grosseKarte(s)};
+$('bKarteZu').onclick=()=>$('kGross').hidden=true;
+function grosseKarte(s){if($('kGross').hidden)return;const peil=s.modus==='peilen',da=s.P.map(q=>q.k);karteMalen($('gKarte'),s.kSicht,{S:lage(s),blick:s.fit?s.gier+s.fit.th:null,kante:peil?s.kante:-1,gesetzt:da,waehlbar:peil?s.sicht.filter(k=>!da.includes(k)):[],px:devicePixelRatio||1})}
+kartenGeste($('gKarte'),()=>lauf&&lauf.kSicht,()=>lauf&&grosseKarte(lauf),(p,v)=>{const s=lauf;if(!s||s.modus!=='peilen')return;let b=-1,w=28*(devicePixelRatio||1)/v.k;const da=s.P.map(q=>q.k);
+  for(const k of s.sicht){if(!s.nach&&da.includes(k))continue;const d=Math.hypot(K[k].p[0]-p[0],K[k].p[1]-p[1]);if(d<w){w=d;b=k}}if(b>=0){s.kante=b;s.linie=null;s.kandidat=null;$('kGross').hidden=true;anzeigen(s)}});
+$('bMehr').onclick=()=>{lauf.mehr=!lauf.mehr;anzeigen(lauf)};
+$('ar').addEventListener('pointercancel',()=>zug=null);
 $('ar').addEventListener('beforexrselect',e=>e.preventDefault());
 function strahl(s,x,y){const p=new THREE.Vector4(2*x/innerWidth-1,1-2*y/innerHeight,1,1).applyMatrix4(s.vp.clone().invert()),d=new THREE.Vector3(p.x/p.w,p.y/p.w,p.z/p.w).sub(s.augeRoh);
   d.applyMatrix4(new THREE.Matrix4().extractRotation(s.korrInv));const f=Math.hypot(d.x,d.z);return f<1e-6?null:{a:Math.atan2(d.x,-d.z),h:d.y/f}}
@@ -338,34 +447,37 @@ function linienMalen(s){
     const d=[o[0]-u[0],o[1]-u[1]],A=[u[0]-3*d[0],u[1]-3*d[1]],B=[o[0]+3*d[0],o[1]+3*d[1]];
     for(const [b,t] of [[w+3,'#0008'],[w,f]]){g.setLineDash(muster);g.lineWidth=b;g.strokeStyle=t;g.beginPath();g.moveTo(...A);g.lineTo(...B);g.stroke()}g.setLineDash([]);return true};
   s.P.forEach((q,i)=>{if(Math.hypot(...augeXY(s).map((v,j)=>v-q.e[j]))<1.5&&strich(q.a,i===s.fit?.verdacht?'#ff5a5f':'#25e07f',2)){const m=bildpunkt(s,q.a,s.neigung);if(m){g.fillStyle='#fff';g.font='bold 15px system-ui';g.fillText(i+1,m[0]+7,m[1])}}});
-  if(s.kante>=0&&s.fit&&!s.linie){const S=ST.raumZuPlan(s.fit,augeXY(s)),a=wrap(ST.richtung(S,K[s.kante].p)-s.fit.th),da=wrap(a-s.gier);
-    if(!strich(a,'#ffcf33',2,[10,8])||Math.abs(da)>.45){g.fillStyle='#ffcf33';g.strokeStyle='#0009';g.lineWidth=5;g.font='bold 46px system-ui';const x=da<0?14:innerWidth-54;g.strokeText(da<0?'◀':'▶',x,innerHeight/2);g.fillText(da<0?'◀':'▶',x,innerHeight/2)}}
-  if(s.linie)strich(s.linie.a,'#ffcf33',2);
+  if(s.kante>=0&&s.fit&&!s.linie){const vh=vorhersage(s),S=ST.raumZuPlan(s.fit,augeXY(s)),a=wrap(ST.richtung(S,K[s.kante].p)-s.fit.th),da=wrap(a-s.gier);
+    if((vh&&vh.sig<3*R?!strich(a,'#ffcf33',2,[10,8]):(strich(s.gier,'#ffffffb0',1.5,[4,10]),false))||Math.abs(da)>.45){g.fillStyle='#ffcf33';g.strokeStyle='#0009';g.lineWidth=5;g.font='bold 46px system-ui';const x=da<0?14:innerWidth-54;g.strokeText(da<0?'◀':'▶',x,innerHeight/2);g.fillText(da<0?'◀':'▶',x,innerHeight/2)}}
+  if(s.linie)strich(s.linie.a,s.linie.gefangen?'#38a1ff':'#ffcf33',s.linie.gefangen?3:2);else if(s.kante>=0&&!s.fit)strich(s.gier,'#ffffffb0',1.5,[4,10]);
 }
-function miniMalen(s,jetzt){if(jetzt-(s.miniZeit||0)<120)return;s.miniZeit=jetzt;const S=s.fit?ST.raumZuPlan(s.fit,augeXY(s)):S0,blick=s.fit?s.gier+s.fit.th:null,peil=s.modus==='peilen';
+function miniMalen(s,jetzt){if(jetzt-(s.miniZeit||0)<120)return;s.miniZeit=jetzt;grosseKarte(s);const S=s.fit?ST.raumZuPlan(s.fit,augeXY(s)):S0,blick=s.fit?s.gier+s.fit.th:null,peil=s.modus==='peilen';
   let L=26;if(peil&&s.kante>=0)L=Math.max(18,Math.hypot(K[s.kante].p[0]-S[0],K[s.kante].p[1]-S[1])*1.12);
   karteMalen($('mini'),{m:S,k:132/L,dreh:blick||0},{S,blick,kante:peil?s.kante:-1,gesetzt:s.P.map(q=>q.k),px:2})}
 
 // Bild einer Ansicht verarbeiten; gleich für Handy und Probelauf. pose: {matrix,projektion}
-function bild(s,zeit,ansicht,zeichneFoto,lupe){
+function bild(s,zeit,ansicht,zeichneFoto){
+  s.zeit=zeit;
   const M=new THREE.Matrix4().fromArray(ansicht.matrix),Pj=new THREE.Matrix4().fromArray(ansicht.projektion);
   s.augeRoh=new THREE.Vector3().setFromMatrixPosition(M);s.vp=Pj.clone().multiply(M.clone().invert());s.korrInv=s.korr.clone().invert();
   const auge=s.augeRoh.clone().applyMatrix4(s.korrInv),v=new THREE.Vector3(0,0,0).applyMatrix4(Pj.clone().invert()).transformDirection(new THREE.Matrix4().multiplyMatrices(s.korrInv,M));
   s.gier=Math.atan2(v.x,-v.z);s.neigung=v.y/Math.max(.05,Math.hypot(v.x,v.z));
   if(s.auge){const d=auge.distanceTo(s.auge);if(d>.3)s.sprung=zeit;if(!s.wegPunkt)s.wegPunkt=auge.clone();const w=auge.distanceTo(s.wegPunkt);if(w>.4){s.weg+=w;s.wegGes=(s.wegGes||0)+w;s.wegPunkt.copy(auge);if(s.modus==='zeigen')anzeigen(s)}}
-  s.auge=auge;if(s.kante===-1&&!s.begonnen){s.begonnen=true;naechste(s)}
+  s.auge=auge;if(s.linie)s.linie.a=winkelZu(s,s.linie.q);if(s.kante===-1&&!s.begonnen){s.begonnen=true;naechste(s)}
   if(s.basis){s.plan.matrix.multiplyMatrices(s.korr,s.basis);s.plan.matrixWorldNeedsUpdate=true}
   if(zeichneFoto)zeichneFoto(M,Pj);
   renderer.render(s.scene,s.cam);
-  const lp=$('lupe');lp.hidden=!(s.linie&&s.modus==='peilen'&&lupe);
-  if(!lp.hidden&&zeit-(s.lupeZeit||0)>60){s.lupeZeit=zeit;try{lupe(lp)}catch(e){lp.hidden=true;s.ohneLupe=true;lupe=null;console.warn('Lupe',e)}}
+  if(s.modus==='peilen'&&s.leser)try{fangen(s,zeit)}catch(e){console.warn('Lupe',e);s.leser.weg();s.leser=null;s.ohneBild=true;anzeigen(s)}
+  const l=s.linie,lp=$('lupe'),an=!!(l&&s.leser&&s.modus==='peilen'),gr=!$('gross').hidden;lp.hidden=!an;
+  if(an&&zeit-(s.lupeZeit||0)>60){s.lupeZeit=zeit;lupeMalen(s,lp,l.a,.10,150);lp.classList.toggle('fest',l.gefangen);
+    if(gr){let m=winkelZu(s,s.mitte);if(Math.abs(wrap(l.a-m))>FELD[s.feld]*.42){s.mitte=l.q.slice();m=l.a}lupeMalen(s,$('gLupe'),m,FELD[s.feld],320);$('gLupe').classList.toggle('fest',l.gefangen)}}
   linienMalen(s);miniMalen(s,zeit);
   if(s.sprung&&zeit-s.sprung<4000&&s.modus==='zeigen')$('lTitel').textContent='Verfolgung gesprungen: Umrisse prüfen';
 }
 let renderer=null;
 function rendererNeu(){if(!renderer){renderer=new THREE.WebGLRenderer({canvas:$('sim'),antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.autoClear=false}return renderer}
 function beenden(){const s=lauf;if(!s)return;if(s.sitzung)s.sitzung.end().catch(()=>ende(s));else ende(s)}
-function ende(s,meldung){if(lauf!==s)return;lauf=null;zug=null;renderer.setAnimationLoop(null);renderer.xr.enabled=false;cancelAnimationFrame(s.raf);s.leser?.weg();s.anker?.delete?.();$('ar').hidden=$('sim').hidden=true;
+function ende(s,meldung){if(lauf!==s)return;lauf=null;zug=null;renderer.setAnimationLoop(null);renderer.xr.enabled=false;cancelAnimationFrame(s.raf);s.leser?.weg();if(s.simTex)renderer.getContext().deleteTexture(s.simTex);grossZu();$('kGross').hidden=true;$('ar').classList.remove('handy');s.anker?.delete?.();$('ar').hidden=$('sim').hidden=true;
   s.scene.traverse(o=>{o.geometry?.dispose();[].concat(o.material||[]).forEach(m=>{m.map?.dispose();m.alphaMap?.dispose();m.dispose()})});s.foto?.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()});
   if(meldung){$('hinweis').className='warn';$('hinweis').textContent=meldung}planZeichnen()}
 
@@ -375,7 +487,7 @@ $('losAR').onclick=async()=>{
   try{
     rendererNeu();$('ar').hidden=false;
     sitzung=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['local','dom-overlay'],optionalFeatures:['camera-access','anchors','depth-sensing'],domOverlay:{root:$('ar')},depthSensing:{usagePreference:['cpu-optimized'],dataFormatPreference:['luminance-alpha','float32']}});
-    s=lauf=neuerLauf({sitzung});renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(sitzung);
+    s=lauf=neuerLauf({sitzung});$('ar').classList.add('handy');renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(sitzung);
     s.raum=renderer.xr.getReferenceSpace();sitzung.addEventListener('end',()=>ende(s,s.fehler),{once:true});
     s.raum.addEventListener('reset',()=>{s.P=[];s.fit=null;s.basis=null;s.anker=null;s.korr.identity();s.modus='peilen';s.nach=false;s.begonnen=false;s.kante=-1;s.meldung='Raumbezug verloren. Bitte neu beginnen.'});
     anzeigen(s);
@@ -396,9 +508,9 @@ function xrBild(s,zeit,frame){
     if(!ap){pause(s,'Bezug wird gesucht','Handy auf den Boden am ersten Standort richten.');return}
     s.korr.multiplyMatrices(new THREE.Matrix4().fromArray(ap.transform.matrix),s.ankerInv)}
   if(s.pausiert){s.pausiert=false;anzeigen(s)}
-  tiefe(s,frame,view);
-  let lupe=null;if(view.camera&&!s.ohneLupe)lupe=lp=>{s.leser=s.leser||bildLeser(s);s.leser.lies(view,lp)};
-  bild(s,zeit,{matrix:view.transform.matrix,projektion:view.projectionMatrix},null,lupe);
+  tiefe(s,frame,view);s.view=view;
+  if(!s.leser&&!s.ohneBild)try{if(!view.camera||!window.XRWebGLBinding)throw Error('kein Kamerabild');const b=new XRWebGLBinding(s.sitzung,renderer.getContext());if(!b.getCameraImage)throw Error('kein Bildzugriff');s.leser=bildLeser(()=>b.getCameraImage(s.view.camera),s)}catch(e){s.ohneBild=true;anzeigen(s)}
+  bild(s,zeit,{matrix:view.transform.matrix,projektion:view.projectionMatrix});
   if(s.meldung){$('lText').textContent=s.meldung;s.meldung=null}
 }
 function tiefe(s,frame,view){
@@ -408,23 +520,28 @@ function tiefe(s,frame,view){
   s.tiefe.image.data.set(flt?new Float32Array(d.data):new Uint8Array(d.data));s.tiefe.needsUpdate=true;VERD.uTiefe.value=s.tiefe;VERD.uUv.value.fromArray(d.normDepthBufferFromNormView.matrix);VERD.uMeter.value=d.rawValueToMeters;VERD.uFloat.value=flt?1:0;
   const L=s.sitzung.renderState.baseLayer;if(L&&L.framebufferWidth)VERD.uGroesse.value.set(L.framebufferWidth,L.framebufferHeight);else renderer.getDrawingBufferSize(VERD.uGroesse.value);VERD.uAn.value=1;
 }
-// Lupe: Kamerabild um die Peillinie vergrößert, Lotrechte bleiben senkrecht. Bleibt auf dem Gerät.
-function lupeStriche(g,n){g.strokeStyle='#ffcf33';g.lineWidth=2;g.beginPath();g.moveTo(n/2,0);g.lineTo(n/2,n*.36);g.moveTo(n/2,n*.64);g.lineTo(n/2,n);g.stroke();g.lineWidth=.8;g.beginPath();g.moveTo(n/2,n*.36);g.lineTo(n/2,n*.64);g.stroke()}
-function bildLeser(s){
-  const gl=renderer.getContext(),N=150;if(!window.XRWebGLBinding)throw Error('kein Kamerabild');const bind=new XRWebGLBinding(s.sitzung,gl);if(!bind.getCameraImage)throw Error('kein Bildzugriff');
-  const pr=gl.createProgram(),fb=gl.createFramebuffer(),tx=gl.createTexture();
-  for(const [t,q] of [[gl.VERTEX_SHADER,'void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}'],[gl.FRAGMENT_SHADER,`precision highp float;uniform mat4 vp;uniform sampler2D bild;uniform vec3 aim;out vec4 o;
-void main(){vec2 p=(gl_FragCoord.xy-75.)*(.10/150.);vec4 c=vp*vec4(aim+vec3(-aim.z*p.x,p.y,aim.x*p.x),0.);vec2 uv=c.xy/c.w*.5+.5;o=any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.)))?vec4(0.,0.,0.,1.):vec4(texture(bild,uv).rgb,1.);}`]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\n'+q);gl.compileShader(h);gl.attachShader(pr,h);gl.deleteShader(h)}
+// Bildausschnitt um eine Richtung lesen (Lupe und Kantenfang): Lotrechte bleiben senkrecht, Handhaltung ist herausgerechnet. Bleibt auf dem Gerät.
+function bildLeser(textur,s){
+  const gl=renderer.getContext(),M=320,pr=gl.createProgram(),fb=gl.createFramebuffer(),tx=gl.createTexture();
+  for(const [t,q] of [[gl.VERTEX_SHADER,'void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}'],[gl.FRAGMENT_SHADER,`precision highp float;uniform mat4 vp;uniform sampler2D bild;uniform vec3 aim;uniform vec3 mass;out vec4 o;
+void main(){vec2 p=(gl_FragCoord.xy-mass.xy*.5)/mass.z;vec4 c=vp*vec4(aim+vec3(-aim.z*p.x,p.y,aim.x*p.x),0.);vec2 uv=c.xy/c.w*.5+.5;o=c.w<=0.||any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.)))?vec4(0.):vec4(texture(bild,uv).rgb,1.);}`]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\n'+q);gl.compileShader(h);gl.attachShader(pr,h);gl.deleteShader(h)}
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('Lupe nicht verfügbar');
-  const uA=gl.getUniformLocation(pr,'aim'),uV=gl.getUniformLocation(pr,'vp'),dat=new Uint8Array(N*N*4),zw=document.createElement('canvas');zw.width=zw.height=N;const zg=zw.getContext('2d'),im=zg.createImageData(N,N);let da=false;
-  return {weg(){gl.deleteTexture(tx);gl.deleteFramebuffer(fb);gl.deleteProgram(pr)},lies(view,lp){
-    const cam=bind.getCameraImage(view.camera);if(!cam)return;const alt={a:gl.getParameter(gl.ACTIVE_TEXTURE),v:gl.getParameter(gl.VIEWPORT),p:gl.getParameter(gl.CURRENT_PROGRAM),f:gl.getParameter(gl.FRAMEBUFFER_BINDING),vao:gl.getParameter(gl.VERTEX_ARRAY_BINDING)},an=[gl.BLEND,gl.SCISSOR_TEST,gl.CULL_FACE,gl.DEPTH_TEST].filter(x=>gl.isEnabled(x));
+  const uA=gl.getUniformLocation(pr,'aim'),uV=gl.getUniformLocation(pr,'vp'),uM=gl.getUniformLocation(pr,'mass'),dat=new Uint8Array(M*M*4);let da=false;
+  return {weg(){gl.deleteTexture(tx);gl.deleteFramebuffer(fb);gl.deleteProgram(pr)},lies(a,h,f,W,H){
+    const cam=textur();if(!cam)return null;const alt={a:gl.getParameter(gl.ACTIVE_TEXTURE),v:gl.getParameter(gl.VIEWPORT),p:gl.getParameter(gl.CURRENT_PROGRAM),f:gl.getParameter(gl.FRAMEBUFFER_BINDING),vao:gl.getParameter(gl.VERTEX_ARRAY_BINDING)},an=[gl.BLEND,gl.SCISSOR_TEST,gl.CULL_FACE,gl.DEPTH_TEST].filter(x=>gl.isEnabled(x));
     gl.activeTexture(gl.TEXTURE0);const at=gl.getParameter(gl.TEXTURE_BINDING_2D);
-    try{gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);if(!da){gl.bindTexture(gl.TEXTURE_2D,tx);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,N,N);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);da=true}
-      an.forEach(x=>gl.disable(x));gl.viewport(0,0,N,N);gl.useProgram(pr);gl.bindTexture(gl.TEXTURE_2D,cam);const d=new THREE.Vector3(Math.sin(s.linie.a),s.linie.h,-Math.cos(s.linie.a)).applyMatrix4(new THREE.Matrix4().extractRotation(s.korr));
-      gl.uniform3f(uA,d.x,d.y,d.z);gl.uniformMatrix4fv(uV,false,s.vp.elements);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,dat);
+    try{gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);if(!da){gl.bindTexture(gl.TEXTURE_2D,tx);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,M,M);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);da=true}
+      an.forEach(x=>gl.disable(x));gl.viewport(0,0,W,H);gl.useProgram(pr);gl.bindTexture(gl.TEXTURE_2D,cam);const d=new THREE.Vector3(Math.sin(a),h,-Math.cos(a)).applyMatrix4(new THREE.Matrix4().extractRotation(s.korr));
+      gl.uniform3f(uA,d.x,d.y,d.z);gl.uniform3f(uM,W,H,f);gl.uniformMatrix4fv(uV,false,s.vp.elements);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,dat);
     }finally{gl.bindFramebuffer(gl.FRAMEBUFFER,alt.f);gl.useProgram(alt.p);gl.bindTexture(gl.TEXTURE_2D,at);gl.activeTexture(alt.a);gl.viewport(...alt.v);gl.bindVertexArray(alt.vao);an.forEach(x=>gl.enable(x))}
-    for(let y=0;y<N;y++)im.data.set(dat.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);zg.putImageData(im,0,0);const g=lp.getContext('2d');g.drawImage(zw,0,0,lp.width,lp.height);lupeStriche(g,lp.width)}};
+    return dat}};
+}
+const zwischen={};
+function lupeMalen(s,lp,mitte,feld,N){
+  const f=N/feld,dat=s.leser.lies(mitte,s.linie.h,f,N,N);if(!dat)return;const z=zwischen[N]=zwischen[N]||(()=>{const c=Object.assign(document.createElement('canvas'),{width:N,height:N}),g=c.getContext('2d');return {c,g,im:g.createImageData(N,N)}})();
+  for(let y=0;y<N;y++)z.im.data.set(dat.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);z.g.putImageData(z.im,0,0);
+  const g=lp.getContext('2d'),n=lp.width,x=n/2+Math.tan(wrap(s.linie.a-mitte))*f*n/N;g.fillStyle='#000';g.fillRect(0,0,n,n);g.drawImage(z.c,0,0,n,n);
+  const st=(y0,y1,w)=>{for(const [b,c] of [[w+2,'#0007'],[w,s.linie.gefangen?'#38a1ff':'#ffcf33']]){g.lineWidth=b;g.strokeStyle=c;g.beginPath();g.moveTo(x,y0);g.lineTo(x,y1);g.stroke()}};st(0,n*.36,3);st(n*.64,n,3);g.lineWidth=1;g.strokeStyle=s.linie.gefangen?'#38a1ff':'#ffcf33';g.beginPath();g.moveTo(x,n*.36);g.lineTo(x,n*.64);g.stroke();
 }
 
 // ── PROBELAUF AM PC ODER HANDY OHNE KAMERA ──
@@ -435,15 +552,15 @@ $('losSim').onclick=()=>{
   const f=s.foto=new THREE.Scene(),pl=new THREE.Group();f.add(pl);f.background=new THREE.Color(0xa9c4d8);const li=new THREE.DirectionalLight(0xffffff,.7);li.position.set(-40,-60,70);pl.add(li,li.target,new THREE.HemisphereLight(0xffffff,0x8a8478,.6));
   pl.add(new THREE.Mesh(s.boden,new THREE.MeshLambertMaterial({color:0x8c9a72})));for(const [,G] of s.wandP){const g=G.clone();g.computeVertexNormals();pl.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xd8cfc2,side:THREE.DoubleSide})))}
   const z0=gelaende(...w)+handhoehe(),o=ST.planZuRaum({S:w,th:q.th,ref:[0,0]},[0,0]);pl.position.set(o[0],-z0,-o[1]);pl.quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),q.th).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-Math.PI/2));
-  const cam=new THREE.PerspectiveCamera(60,1,.1,1500);$('sim').hidden=$('ar').hidden=false;anzeigen(s);
+  const cam=new THREE.PerspectiveCamera(60,1,.1,1500);$('sim').hidden=$('ar').hidden=false;
+  const gl=renderer.getContext();s.simTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,s.simTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.bindTexture(gl.TEXTURE_2D,null);renderer.state.reset();s.leser=bildLeser(()=>s.simTex,s);anzeigen(s);
   const los=zeit=>{if(lauf!==s)return;s.raf=requestAnimationFrame(los);const W=innerWidth,H=innerHeight,p=Math.min(2,devicePixelRatio||1);renderer.setPixelRatio(p);if(s.w!==W||s.h!==H){renderer.setSize(W,H,false);s.w=W;s.h=H}
-    cam.aspect=W/H;cam.fov=W<H?62:45;cam.updateProjectionMatrix();cam.rotation.order='YXZ';cam.rotation.set(Math.atan(q.neig),-q.gier,0);const S=ST.raumZuPlan({S:w,th:q.th,ref:[0,0]},q.pos);cam.position.set(q.pos[0],(gelaende(...S)||z0-handhoehe())+handhoehe()-z0,-q.pos[1]);cam.updateMatrixWorld(true);
+    cam.aspect=W/H;cam.fov=W<H?62:45;cam.updateProjectionMatrix();cam.rotation.order='YXZ';{const w=q.wackel||0,z=()=>(Math.random()+Math.random()-1)*w;cam.rotation.set(Math.atan(q.neig)+z(),-q.gier+z(),z());q.zit=[z()*2,z()*2]}const S=ST.raumZuPlan({S:w,th:q.th,ref:[0,0]},q.pos);cam.position.set(q.pos[0]+q.zit[0],(gelaende(...S)||z0-handhoehe())+handhoehe()-z0,-q.pos[1]-q.zit[1]);cam.updateMatrixWorld(true);
     s.cam.matrixAutoUpdate=false;s.cam.matrix.copy(cam.matrixWorld);s.cam.matrixWorld.copy(cam.matrixWorld);s.cam.matrixWorldInverse.copy(cam.matrixWorldInverse);s.cam.projectionMatrix.copy(cam.projectionMatrix);s.cam.projectionMatrixInverse.copy(cam.projectionMatrixInverse);
     renderer.setClearColor(0,0);renderer.clear();
-    bild(s,zeit,{matrix:cam.matrixWorld.elements,projektion:cam.projectionMatrix.elements},()=>{renderer.render(f,cam);if(s.linie)s.fotoBild=true;if(s.linie&&s.modus==='peilen')simLupe(s);renderer.clearDepth()},lp=>{const g=lp.getContext('2d');if(s.lupeBild)g.drawImage(s.lupeBild,0,0,lp.width,lp.height);lupeStriche(g,lp.width)})};
+    bild(s,zeit,{matrix:cam.matrixWorld.elements,projektion:cam.projectionMatrix.elements},()=>{renderer.render(f,cam);const at=gl.getParameter(gl.TEXTURE_BINDING_2D);gl.bindTexture(gl.TEXTURE_2D,s.simTex);gl.copyTexImage2D(gl.TEXTURE_2D,0,gl.RGBA,0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,0);gl.bindTexture(gl.TEXTURE_2D,at);renderer.clearDepth()})};
   s.raf=requestAnimationFrame(los);
 };
-function simLupe(s){const m=bildpunkt(s,s.linie.a,s.linie.h);if(!m)return;const c=s.lupeBild=s.lupeBild||Object.assign(document.createElement('canvas'),{width:300,height:300}),p=renderer.getPixelRatio(),b=innerHeight/(2*Math.tan((innerWidth<innerHeight?62:45)*R/2))*.1*p;c.getContext('2d').fillRect(0,0,300,300);c.getContext('2d').drawImage(renderer.domElement,m[0]*p-b/2,m[1]*p-b/2,b,b,0,0,300,300)}
 document.querySelectorAll('[data-s]').forEach(b=>{let t;const tu=()=>{const q=lauf&&lauf.sim;if(!q)return;const a=b.dataset.s;if(a==='l')q.gier-=.02;if(a==='r')q.gier+=.02;if(a==='v'||a==='z'){const d=a==='v'?.08:-.08;q.pos=[q.pos[0]+Math.sin(q.gier)*d,q.pos[1]+Math.cos(q.gier)*d]}};
   b.onpointerdown=()=>{clearInterval(t);tu();t=setInterval(tu,30)};for(const e of ['pointerup','pointerleave','pointercancel'])b.addEventListener(e,()=>clearInterval(t))});
 </script>
