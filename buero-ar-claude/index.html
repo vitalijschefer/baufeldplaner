@@ -67,7 +67,7 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 <div id="unten" hidden><p id="hinweis">Tippe an, wo du stehst. Etwa 5 m genau genügt.</p>
 <div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div>
 <div class="reihe"><button id="losAR" class="haupt w" disabled>Kamera starten</button><button id="losSim" disabled>Probelauf</button></div><p class="leise" id="arHinweis"></p></div>
-<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 16:18</small>
+<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 16:28</small>
 <p id="laedt" hidden>Modell wird geladen …</p>
 <canvas id="sim" hidden></canvas>
 <div id="einr" hidden>
@@ -4421,6 +4421,9 @@ function blattZeigen(){
 </script>
 <script>// Freier Test ohne Projektpaket: GLB laden, in 3D zu einer Raumecke einrichten, dann in der Kamera Ecke und Wand anvisieren.
 let GLB=null,EIN=null; // GLB: {name, wurzel, mass:[x,y,z], min, max, drei, glas}; EIN: laufende 3D-Einrichtung
+// Hülle aus den echten Punkten. Box3.setFromObject dreht nur die Hüllquader der Teile und wird bei gedrehten Teilen zu groß: das Modell schwebt
+function genaueHuelle(w){const b=new THREE.Box3(),v=new THREE.Vector3(),m=new THREE.Matrix4();w.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,ix=o.geometry.index;if(!p)return;
+  const n=o.isInstancedMesh?o.count:1;for(let k=0;k<n;k++){if(o.isInstancedMesh){o.getMatrixAt(k,m);m.premultiply(o.matrixWorld)}else m.copy(o.matrixWorld);const punkt=i=>b.expandByPoint(v.fromBufferAttribute(p,i).applyMatrix4(m));if(ix&&ix.count<p.count)for(let i=0;i<ix.count;i++)punkt(ix.getX(i));else for(let i=0;i<p.count;i++)punkt(i)}});return b}
 async function glbLesen(buf,name){
   let j;const u=new DataView(buf);
   try{if(buf.byteLength>20&&u.getUint32(0,true)===0x46546C67)j=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,u.getUint32(12,true))));else j=JSON.parse(new TextDecoder().decode(buf))}catch{throw Error('Das ist keine GLB-Datei.')}
@@ -4428,7 +4431,7 @@ async function glbLesen(buf,name){
   if((j.extensionsRequired||[]).some(e=>/draco|meshopt|basisu/i.test(e)))throw Error('Die GLB ist komprimiert gespeichert (Draco, Meshopt oder KTX2). Bitte ohne Komprimierung exportieren.');
   if([...(j.buffers||[]),...(j.images||[])].some(e=>e.uri&&!/^data:/.test(e.uri)))throw Error('Die Datei verweist auf weitere Dateien. Bitte als eine GLB mit Texturen exportieren.');
   const g=await new Promise((ok,nein)=>new THREE.GLTFLoader().parse(buf,'',ok,e=>nein(Error('GLB nicht lesbar: '+(e.message||e)))));
-  const w=g.scene||g.scenes[0];if(!w)throw Error('Die GLB enthält keine Szene.');w.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(w);if(b.isEmpty())throw Error('Die GLB enthält keine Körper.');
+  const w=g.scene||g.scenes[0];if(!w)throw Error('Die GLB enthält keine Szene.');w.updateMatrixWorld(true);const b=genaueHuelle(w);if(b.isEmpty())throw Error('Die GLB enthält keine Körper.');
   let drei=0,glas=false;const weg=[];w.traverse(o=>{if(o.isLight||o.isCamera)weg.push(o);if(!o.isMesh)return;drei+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;o.frustumCulled=!o.isSkinnedMesh;
     for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.userData.glas=glas=true;m.visible=false;m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;verdeckbar(m)}}); // echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
   weg.forEach(o=>o.parent&&o.parent.remove(o));
