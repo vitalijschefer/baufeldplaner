@@ -40,6 +40,10 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 [data-schritt=ecke] .p1,[data-schritt=wand] .p2{opacity:1!important;animation:puls 1.3s infinite}[data-schritt=wand] .la,[data-schritt=modell] .la{stroke:#1f6fb5!important}[data-schritt=wand] .lb,[data-schritt=modell] .lb{stroke:#d9780f!important}[data-schritt=modell] .kiste{opacity:1!important}@keyframes puls{50%{transform:scale(1.55)}}
 .frei>#fLupe{position:absolute;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 134px);width:176px;height:176px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px #0006;background:#000;pointer-events:none}.frei.handy>#fLupe{top:182px}.frei>#fLupe.links{right:auto;left:12px}
 .frei>#fFuss{position:absolute;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));gap:8px;z-index:2}#fWerk{background:#fffffff2;border-radius:18px;padding:7px;box-shadow:0 2px 14px #0004}#fWerk .haupt{background:#12365a;color:#fff}#fAnsicht{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fffffff2;border-radius:16px;padding:8px;box-shadow:0 2px 14px #0004}#fAnsicht button{font-size:13px;padding:8px 4px;border:0;background:#eef3f7}#fAnsicht .gew{background:#12365a;color:#fff}
+#bewTitel{font-size:16px}#bewListe{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-height:38vh;overflow-y:auto;touch-action:pan-y}.bewZeile{display:flex;gap:12px;align-items:center}.bewSpiel{width:50px;height:50px;border-radius:50%;padding:0;border:0;background:#12365a;color:#fff;font-size:17px;flex:none}.bewName{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:#142b40}.bewName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bewName b{flex:none;font-variant-numeric:tabular-nums}
+.bewZeile input{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;touch-action:none}.bewZeile input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#12365a var(--v,0%),#d9e2ea var(--v,0%))}.bewZeile input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid #12365a;box-shadow:0 1px 5px #0004}
+.bewZeile>.w{flex:1;min-width:0}.bewArten{display:flex;gap:7px;overflow-x:auto;touch-action:pan-x;margin:0 -14px;padding:0 14px 4px;scrollbar-width:none}.bewArten button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 13px 6px 8px;border:2px solid transparent;border-radius:22px;background:#eef3f7;font-size:14px}.bewArten i{width:26px;height:26px;border-radius:50%;border:1px solid #0003;flex:none}.bewArten .gew{border-color:#12365a;background:#fff;font-weight:600}
+#bewGrund{border:0;background:none;color:#41525f;margin-left:auto;padding:8px}.bewKnopf:not([hidden]){display:flex;gap:9px;align-items:center;justify-content:center}.bewKnopf i{font-style:normal;font-size:12px}#eBew{justify-self:center;border-radius:22px;padding:8px 18px;min-height:44px}#fAnsicht .bewKnopf{grid-column:span 3;min-height:44px;font-size:14px}
 #bbTipp{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;text-align:left;border:2px solid #12365a;border-radius:16px;padding:10px 12px}#bbTipp svg{width:104px}#bbTipp b{display:block;font-size:17px;line-height:1.25}#bbTipp small{color:#41525f;font-size:14px;font-weight:400}#bodenBlatt .leise{border:0;background:none;color:#41525f;font-weight:500;min-height:42px}.tippt>#fLupe{display:none!important}#fHilfe{justify-content:space-between}#fHilfe button{min-height:38px;padding:6px 13px;font-size:13.5px;border:0;border-radius:20px;box-shadow:0 2px 8px #0004}#fHilfe .offen{background:#fff0c7;color:#5d4300}#fFein button{min-height:46px;border:0;background:#fffffff0;box-shadow:0 2px 8px #0004;touch-action:none}#fHaupt button{box-shadow:0 2px 12px #0005}#fSimLeiste{background:#fffd;border-radius:12px;padding:4px 4px 4px 12px}#fSimLeiste button{min-height:38px;padding:6px 14px}
 .frei>#fBearb{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);opacity:.85;border-radius:24px;padding:10px 22px;visibility:hidden}.sehen>#fBearb{visibility:visible}.sehen>#fKarte,.sehen>#fFuss,.sehen>#griffe{visibility:hidden!important}.sehen>#griffe *{visibility:hidden}
 #ar{position:fixed;inset:0;z-index:10;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}
@@ -67,13 +71,13 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 <div id="unten" hidden><p id="hinweis">Tippe an, wo du stehst. Etwa 5 m genau genügt.</p>
 <div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div>
 <div class="reihe"><button id="losAR" class="haupt w" disabled>Kamera starten</button><button id="losSim" disabled>Probelauf</button></div><p class="leise" id="arHinweis"></p></div>
-<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 16:45</small>
+<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 16:54</small>
 <p id="laedt" hidden>Modell wird geladen …</p>
 <canvas id="sim" hidden></canvas>
 <div id="einr" hidden>
 <div class="kopf"><button id="eZurueck" class="rund" aria-label="Zurück">‹</button><div class="w"><b id="eName"></b><small id="eMass"></small></div><button id="ePlan">Grundriss</button><button id="eModell" class="rund" aria-label="Einheit und Modelldaten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
 <p id="eMeld" class="karte" hidden></p>
-<div id="eFuss" class="knopfleiste"><div class="werk"><button id="eEcke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><rect x="7" y="9" width="8" height="8" rx="1"/></svg>In die Ecke</button><button id="eAnA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18"/><rect x="7" y="7" width="11" height="10" rx="1"/></svg>An Wand A</button><button id="eAnB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18"/><rect x="7" y="7" width="10" height="11" rx="1"/></svg>An Wand B</button><button id="e90"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg>90° drehen</button></div>
+<div id="eFuss" class="knopfleiste"><button id="eBew" class="bewKnopf" hidden><i>▶</i><span></span></button><div class="werk"><button id="eEcke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><rect x="7" y="9" width="8" height="8" rx="1"/></svg>In die Ecke</button><button id="eAnA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18"/><rect x="7" y="7" width="11" height="10" rx="1"/></svg>An Wand A</button><button id="eAnB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18"/><rect x="7" y="7" width="10" height="11" rx="1"/></svg>An Wand B</button><button id="e90"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg>90° drehen</button></div>
 <div class="reihe"><button id="eSim" class="gross">Probelauf</button><button id="eAR" class="gross haupt w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>In der Kamera zeigen</button></div><small id="eKein" hidden>Die Kamera-Ansicht gibt es nur auf Android in Chrome.</small></div>
 <div id="modellBlatt" class="blatt" hidden><div class="bkopf"><b>Modell</b><button id="mZu" class="fertig">Fertig</button></div><p id="mInfo" style="white-space:pre-line;margin:0"></p><p style="margin:0">Einheit der Datei</p><div class="wahl"><button data-e="1">Meter</button><button data-e="0.01">Zentimeter</button><button data-e="0.001">Millimeter</button></div></div>
 <div id="griffe"><button id="cA" class="chip" hidden aria-label="Abstand zu Wand A ändern"><i>A</i><span id="cAw"></span></button><button id="cB" class="chip" hidden aria-label="Abstand zu Wand B ändern"><i>B</i><span id="cBw"></span></button><button id="knauf" hidden aria-label="Modell drehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button><span id="nA" class="name" hidden>Wand A</span><span id="nB" class="name" hidden>Wand B</span></div>
@@ -82,6 +86,7 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 <canvas id="blBand" aria-label="Maßband, seitlich ziehen"></canvas><div id="blFein" class="reihe"><button id="blWeniger" class="w"></button><button id="blMehr" class="w"></button></div>
 <div id="blTasten" hidden><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="weg">⌫</button><button data-t="4">4</button><button data-t="5">5</button><button data-t="6">6</button><button data-t="pm">±</button><button data-t="7">7</button><button data-t="8">8</button><button data-t="9">9</button><button data-t=",">,</button><button data-t="0" style="grid-column:span 4">0</button></div></div>
 </div>
+<div id="bewBlatt" class="blatt" hidden><div class="bkopf"><b id="bewTitel"></b><button id="bewGrund">Zurücksetzen</button><button id="bewZu" class="fertig">Fertig</button></div><div id="bewListe"></div></div>
 <div id="ar" hidden><canvas id="ziel"></canvas>
 <div id="oben"><div id="stand"><b id="sTitel"></b><span id="sText"></span></div><canvas id="mini" width="264" height="264"></canvas></div>
 <div style="flex:1;min-height:0"><canvas id="lupe" width="300" height="300" hidden></canvas></div>
@@ -94,7 +99,7 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 <div id="fKarte" class="karte nurfrei"><svg id="fBild" viewBox="0 0 96 84" aria-hidden="true"><path class="boden" d="M48 40 10 60l38 20 38-20z"/><path class="wa" d="M48 6v34L10 60V26z"/><path class="wb" d="M48 6v34l38 20V26z"/><path class="la" d="M48 40 10 60"/><path class="lb" d="M48 40l38 20"/><g class="kiste"><path d="M48 50l14 7-14 7-14-7z"/><path d="M34 57v-9l14-7 14 7v9l-14 7z"/></g><circle class="p1" cx="48" cy="40" r="5"/><circle class="p2" cx="18" cy="56" r="5"/><circle class="p2" cx="78" cy="56" r="5"/></svg>
 <div class="w"><div id="fSchritte"><span id="fs1">1 Ecke</span><span id="fs2">2 Wand</span><span id="fs3">3 Modell</span></div><b id="fTitel"></b><p id="fText"></p></div><button id="fEnde" class="rund" aria-label="Kamera beenden">✕</button></div>
 <canvas id="fLupe" class="nurfrei" width="300" height="300" hidden></canvas>
-<div id="fFuss" class="nurfrei"><div id="fAnsicht" class="karte" hidden><button id="fDurch">Durchsichtig</button><button id="fGlas">Scheiben</button><button id="fMasse">Maße</button><button id="fLinien">Wandlinien</button><button id="fVerd">Verdeckung</button><button id="fHoch">Modell anheben</button><button id="fHandy">Boden einstellen</button></div>
+<div id="fFuss" class="nurfrei"><div id="fAnsicht" class="karte" hidden><button id="fBew" class="bewKnopf" hidden><i>▶</i><span></span></button><button id="fDurch">Durchsichtig</button><button id="fGlas">Scheiben</button><button id="fMasse">Maße</button><button id="fLinien">Wandlinien</button><button id="fVerd">Verdeckung</button><button id="fHoch">Modell anheben</button><button id="fHandy">Boden einstellen</button></div>
 <div id="fSimLeiste" class="reihe" hidden><small class="w">Probelauf: ziehen = umsehen</small><button data-s="v">Näher</button><button data-s="z">Weiter weg</button></div>
 <div class="reihe" id="fHilfe"><button id="fBoden"></button><button id="fAuto">Automatik</button></div>
 <div class="reihe" id="fFein"><button data-fein="l" class="w" aria-label="nach links">◀</button><button data-fein="h" class="w nurecke" aria-label="weiter weg">▲</button><button data-fein="t" class="w nurecke" aria-label="näher heran">▼</button><button data-fein="r" class="w" aria-label="nach rechts">▶</button></div>
@@ -4405,8 +4410,8 @@ let chipZog=-1e9; // nach dem Ziehen an einem Maßschild kein Maßblatt öffnen
 // ── MASSBLATT ── großer Wert, Maßband zum Ziehen, Feintasten, Ziffernfeld (die Handytastatur steht im Kamerabild nicht sicher bereit)
 let blatt=null;
 const BLATT={a:{t:'Abstand zu Wand A',f:FA,s:.01,px:220,n:2,e:' m'},b:{t:'Abstand zu Wand B',f:FB,s:.01,px:220,n:2,e:' m'},dreh:{t:'Drehung',f:'#12365a',s:1,px:2.4,n:0,e:'°'},linse:{t:'Unterkante Handy bis Kameralinse',f:'#12365a',s:.1,px:40,n:1,e:' cm'},handy:{t:'Handyhöhe über dem Boden',f:'#12365a',s:.01,px:400,n:2,e:' m'},dz:{t:'Höhe über Boden',f:'#12365a',s:.01,px:400,n:2,e:' m'}};
-function blattAuf(k){blatt={k,tipp:null};$('blatt').hidden=false;document.body.classList.add('blattAn');blattZeigen()}
-function blattZu(){blatt=null;$('blatt').hidden=true;document.body.classList.remove('blattAn')}
+function blattAuf(k){bewBlatt(false);blatt={k,tipp:null};$('blatt').hidden=false;document.body.classList.add('blattAn');blattZeigen()}
+function blattZu(){bewBlatt(false);blatt=null;$('blatt').hidden=true;document.body.classList.remove('blattAn')}
 function blattZeigen(){
   if(!blatt)return;const D=BLATT[blatt.k],v=massVon(blatt.k),laenge=blatt.k==='a'||blatt.k==='b',tip=blatt.tipp!=null;$('blTitel').textContent=D.t;$('blatt').style.setProperty('--f',D.f);$('blWert').textContent=tip?(blatt.tipp||'0')+D.e:de(v,D.n)+D.e;$('blWert').classList.toggle('tippt',tip);
   $('blAb').hidden=!laenge||tip;$('blViertel').hidden=blatt.k!=='dreh'||tip;$('blBand').hidden=$('blFein').hidden=tip;$('blTasten').hidden=!tip;$('blMitte').classList.toggle('gew',LAGE.ab==='mitte');$('blKante').classList.toggle('gew',LAGE.ab==='kante');$('blWeniger').textContent=$('blMehr').textContent='';{const x=blatt.k==='dreh'?'1°':blatt.k==='linse'?'1 mm':'1 cm';$('blWeniger').textContent='−'+x;$('blMehr').textContent='+'+x}
@@ -4423,6 +4428,48 @@ function blattZeigen(){
  $('blTasten').onclick=e=>{const t=e.target.dataset.t;if(!t||!blatt)return;let v=blatt.tipp;if(t==='weg')v=v.slice(0,-1);else if(t==='pm')v=v[0]==='-'?v.slice(1):'-'+v;else if(t===','?!v.includes(','):v.replace(/[-,]/g,'').length<5)v+=t;blatt.tipp=v;blattZeigen()};
  for(const k of ['a','b'])$('c'+k.toUpperCase()).onclick=()=>{if(performance.now()-chipZog>300)blattAuf(k)}}
 </script>
+<script>// Bewegungen (glTF-Animationen) und Ausführungen (KHR_materials_variants) einer GLB. Allgemein: zeigt nur, was in der Datei steht, und deutet nichts.
+// bewegungLesen(...) → {clips:[{name,dauer,rund,stand,an,spielt}], arten:[{name,farbe}], art, setzen, abspielen, takt, artSetzen}
+const lesbar=(n,ersatz)=>(n||'').replace(/\.\d+$/,'').replace(/[_]+/g,' ').trim()||ersatz;
+async function bewegungLesen(j,g,wurzel,fertig){
+  const mixer=new THREE.AnimationMixer(wurzel),namen={},eindeutig=n=>{namen[n]=(namen[n]||0)+1;return namen[n]>1?n+' ('+namen[n]+')':n};
+  const clips=(g.animations||[]).filter(c=>c.tracks.length&&c.duration>0).map((c,i)=>{const a=mixer.clipAction(c);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;
+    // Anfang gleich Ende: die Bewegung ist in der Datei als Kreislauf angelegt und läuft beim Abspielen weiter
+    const rund=c.tracks.every(t=>{const n=t.getValueSize(),v=t.values,q=/quaternion$/.test(t.name);let d=0,p=0;for(let k=0;k<n;k++){const x=v[k],y=v[v.length-n+k];d=Math.max(d,Math.abs(x-y));p+=x*y}return d<1e-3||q&&Math.abs(p)>.999999});
+    return {name:eindeutig(lesbar(c.name,'Bewegung '+(i+1))),dauer:c.duration,rund,aktion:a,spuren:new Set(c.tracks.map(t=>t.name)),stand:0,an:false,spielt:false}});
+  const X={clips,arten:[],art:0,zeit:null,
+    // zwei Bewegungen derselben Teile schließen sich aus: die zuletzt bediente gilt, die andere geht auf 0
+    setzen(c,v){c.stand=Math.max(0,Math.min(1,v));if(!c.an){for(const o of clips)if(o!==c&&o.an&&[...o.spuren].some(s=>c.spuren.has(s))){o.an=o.spielt=false;o.stand=0;o.aktion.stop()}c.an=true;c.aktion.reset().play()}
+      c.aktion.enabled=true;c.aktion.paused=true;c.aktion.time=c.stand*c.dauer;mixer.update(0)},
+    abspielen(c,an=!c.spielt){if(an){this.setzen(c,c.stand>=1?0:c.stand);this.zeit=null}c.spielt=an},
+    takt(zeit){const dt=this.zeit==null?0:Math.min(.1,(zeit-this.zeit)/1000);this.zeit=zeit;let neu=false;for(const c of clips)if(c.spielt){let v=c.stand+dt/c.dauer;if(v>=1){if(c.rund)v%=1;else{v=1;c.spielt=false}}this.setzen(c,v);neu=true}return neu},
+    grund(){for(const c of clips){c.an=c.spielt=false;c.stand=0;c.aktion.stop()}}};
+  // Ausführungen: je Fläche die Werkstoffe aller Varianten bereitlegen. Ohne Zuordnung gilt der Werkstoff der Datei
+  const liste=j.extensions?.KHR_materials_variants?.variants||[],flaechen=[];
+  if(liste.length){const L=[];wurzel.traverse(o=>{const m=o.isMesh&&o.userData.gltfExtensions?.KHR_materials_variants?.mappings;if(m)L.push([o,m])});
+    for(const [o,m] of L){const f={o,grund:o.material,je:[]};for(const z of m){o.material=await g.parser.getDependency('material',z.material);g.parser.assignFinalMaterial(o);fertig(o.material);for(const v of z.variants)f.je[v]=o.material}o.material=f.grund;flaechen.push(f)}
+    if(flaechen.length){X.arten=liste.map((v,i)=>{const f=flaechen.find(f=>new Set(f.je.filter(Boolean)).size>1),m=f&&f.je[i];return {name:eindeutig(lesbar(v.name,'Ausführung '+(i+1))),i,farbe:m&&m.color&&!m.map?'#'+m.color.clone().convertLinearToSRGB().getHexString():null}});
+      X.art=X.arten.findIndex(a=>flaechen.every(f=>(f.je[a.i]||f.grund)===f.grund));if(X.art<0){X.arten.unshift({name:'Wie in der Datei',i:-1,farbe:null});X.art=0}X.art0=X.art}}
+  X.artSetzen=k=>{X.art=k;for(const f of flaechen)f.o.material=f.je[X.arten[k].i]||f.grund};
+  return X;
+}
+
+// ── BEDIENBLATT ── dasselbe in der 3D-Einrichtung und in der Kamera
+const bewDa=()=>GLB&&GLB.bew&&(GLB.bew.clips.length||GLB.bew.arten.length>1);
+const bewTitel=()=>[GLB.bew.clips.length&&(GLB.bew.clips.length>1?'Bewegungen':'Bewegung'),GLB.bew.arten.length>1&&'Ausführung'].filter(Boolean).join(' & ');
+function bewKnoepfe(){for(const id of ['eBew','fBew']){$(id).hidden=!bewDa();if(bewDa())$(id).lastChild.textContent=bewTitel()}}
+function bewBlatt(an){const e=$('bewBlatt');if(an===!e.hidden)return;e.hidden=!an;document.body.classList.toggle('blattAn',an);if(an)bewBauen();if(EIN)passend(EIN)}
+function bewBauen(){const X=GLB.bew,L=$('bewListe');$('bewTitel').textContent=bewTitel();L.textContent='';
+  const neu=(t,k,p)=>{const e=document.createElement(t);e.className=k;p.append(e);return e};
+  for(const c of X.clips){const z=neu('div','bewZeile',L),b=neu('button','bewSpiel',z),w=neu('div','w',z),t=neu('div','bewName',w),n=neu('span','',t),p=neu('b','',t),r=neu('input','',w);n.textContent=c.name;r.type='range';r.min=0;r.max=1000;r.step=1;r.setAttribute('aria-label',c.name);
+    r.oninput=()=>{c.spielt=false;X.setzen(c,r.value/1000);bewZeigen()};b.onclick=()=>{X.abspielen(c);bewZeigen()};c.zeile={b,p,r}}
+  if(X.arten.length>1){const w=neu('div','bewArten',L);X.arten.forEach((a,k)=>{const b=neu('button','',w);if(a.farbe)neu('i','',b).style.background=a.farbe;b.append(a.name);b.onclick=()=>artWaehlen(k)});requestAnimationFrame(()=>{const g=w.querySelector('.gew');if(g)w.scrollLeft=g.offsetLeft-w.offsetLeft-(w.clientWidth-g.offsetWidth)/2})}
+  bewZeigen()}
+function artWaehlen(k){GLB.bew.artSetzen(k);durchSetzen(BUE,BUE.durch);glasSetzen(BUE,BUE.glas);bewZeigen()}
+function bewZeigen(){if($('bewBlatt').hidden)return;const X=GLB.bew;for(const c of X.clips){const {b,p,r}=c.zeile;r.value=Math.round(c.stand*1000);r.style.setProperty('--v',c.stand*100+'%');p.textContent=Math.round(c.stand*100)+' %';if(b.dataset.s!==String(c.spielt)){b.dataset.s=c.spielt;b.textContent=c.spielt?'❚❚':'▶';b.setAttribute('aria-label',(c.spielt?'Anhalten: ':'Abspielen: ')+c.name)}}
+  document.querySelectorAll('.bewArten button').forEach((b,k)=>b.classList.toggle('gew',k===X.art));$('bewGrund').disabled=!X.clips.some(c=>c.an)&&X.art===(X.art0||0)}
+const bewTakt=zeit=>{if(GLB&&GLB.bew&&GLB.bew.takt(zeit))bewZeigen()};
+</script>
 <script>// Freier Test ohne Projektpaket: GLB laden, in 3D zu einer Raumecke einrichten, dann in der Kamera Ecke und Wand anvisieren.
 let GLB=null,EIN=null; // GLB: {name, wurzel, mass:[x,y,z], min, max, drei, glas}; EIN: laufende 3D-Einrichtung
 // Hülle aus den echten Punkten. Box3.setFromObject dreht nur die Hüllquader der Teile und wird bei gedrehten Teilen zu groß: das Modell schwebt
@@ -4436,10 +4483,11 @@ async function glbLesen(buf,name){
   if([...(j.buffers||[]),...(j.images||[])].some(e=>e.uri&&!/^data:/.test(e.uri)))throw Error('Die Datei verweist auf weitere Dateien. Bitte als eine GLB mit Texturen exportieren.');
   const g=await new Promise((ok,nein)=>new THREE.GLTFLoader().parse(buf,'',ok,e=>nein(Error('GLB nicht lesbar: '+(e.message||e)))));
   const w=g.scene||g.scenes[0];if(!w)throw Error('Die GLB enthält keine Szene.');w.updateMatrixWorld(true);const b=genaueHuelle(w);if(b.isEmpty())throw Error('Die GLB enthält keine Körper.');
-  let drei=0,glas=false;const weg=[];w.traverse(o=>{if(o.isLight||o.isCamera)weg.push(o);if(!o.isMesh)return;drei+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;o.frustumCulled=!o.isSkinnedMesh;
-    for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.userData.glas=glas=true;m.visible=false;m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;verdeckbar(m)}}); // echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
+  let drei=0,glas=false;const weg=[],stoffFertig=mm=>{for(const m of [].concat(mm)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.userData.glas=glas=true;m.visible=false;m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;verdeckbar(m)}}; // echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
+  w.traverse(o=>{if(o.isLight||o.isCamera)weg.push(o);if(!o.isMesh)return;drei+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;o.frustumCulled=!o.isSkinnedMesh&&!o.morphTargetInfluences;stoffFertig(o.material)});
   weg.forEach(o=>o.parent&&o.parent.remove(o));
-  GLB={name,wurzel:w,min:b.min.toArray(),max:b.max.toArray(),mass:b.getSize(new THREE.Vector3()).toArray(),drei,glas};
+  const bew=await bewegungLesen(j,g,w,stoffFertig);
+  GLB={name,bew,wurzel:w,min:b.min.toArray(),max:b.max.toArray(),mass:b.getSize(new THREE.Vector3()).toArray(),drei,glas};
 }
 const licht=g=>{const li=new THREE.DirectionalLight(0xffffff,.75);li.position.set(5,9,6);g.add(li,li.target,new THREE.HemisphereLight(0xffffff,0xb8b0a4,.25))};
 $('glbDatei').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('fehler').hidden=true;$('laedt').hidden=false;await new Promise(r=>setTimeout(r,30));
@@ -4451,16 +4499,16 @@ function ersteLage(){LAGE.dreh=0;LAGE.dz=0;const [x,z]=halb(),r=v=>Math.ceil((v+
 // ── 3D-EINRICHTUNG ──
 function einrichten(meldung){
   $('start').hidden=$('karte').hidden=$('unten').hidden=true;document.querySelector('header').hidden=true;$('einr').hidden=false;$('sim').hidden=false;rendererNeu();VERD.uAn.value=0;renderer.outputEncoding=THREE.sRGBEncoding;
-  $('eName').textContent=GLB.name;$('einr').append($('griffe'),$('blatt'));$('eAR').hidden=!arDa;$('eSim').classList.toggle('haupt',!arDa);$('eKein').hidden=arDa;eMeldung(meldung);eInfo();
+  $('eName').textContent=GLB.name;$('einr').append($('griffe'),$('blatt'),$('bewBlatt'));bewKnoepfe();$('eAR').hidden=!arDa;$('eSim').classList.toggle('haupt',!arDa);$('eKein').hidden=arDa;eMeldung(meldung);eInfo();
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,300);scene.background=new THREE.Color(0xe6ebef);scene.environment=umwelt();licht(scene);BUE=buehneBauen(true);scene.add(BUE.wurzel);glasSetzen(BUE,false);durchSetzen(BUE,false);
   EIN={scene,cam,az:45,el:27,d:8,ziel:new THREE.Vector3(),soll:null,plan:false,raf:0,
     fertig(){BUE.raumMessen();BUE.stellen();passend(this)}};const v=EIN;passend(v);Object.assign(v,v.soll,{ziel:v.soll.ziel.clone()});
-  const los=()=>{if(EIN!==v)return;v.raf=requestAnimationFrame(los);const W=innerWidth,H=innerHeight,p=Math.min(2,devicePixelRatio||1);if(v.w!==W||v.h!==H){renderer.setPixelRatio(p);renderer.setSize(W,H,false);v.w=W;v.h=H;passend(v)}
+  const los=zeit=>{if(EIN!==v)return;bewTakt(zeit);v.raf=requestAnimationFrame(los);const W=innerWidth,H=innerHeight,p=Math.min(2,devicePixelRatio||1);if(v.w!==W||v.h!==H){renderer.setPixelRatio(p);renderer.setSize(W,H,false);v.w=W;v.h=H;passend(v)}
     if(v.soll){const k=.16;for(const n of ['az','el','d'])v[n]+=(v.soll[n]-v[n])*k;v.ziel.lerp(v.soll.ziel,k);if(Math.abs(v.soll.d-v.d)<.004&&Math.abs(v.soll.el-v.el)<.05&&Math.abs(v.soll.az-v.az)<.05)v.soll=null}
     kameraStellen(v,cam);BUE.breite=v.d*(v.el>88?.0007:.0042);BUE.stellen();renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,cam);BUE.wurzel.updateMatrixWorld();griffeZeichnen(eAnsicht())};
   v.raf=requestAnimationFrame(los);
 }
-const eUnten=()=>{const e=$('blatt').hidden?$('eFuss'):$('blatt');return e.getBoundingClientRect().top};
+const eUnten=()=>{const e=['blatt','bewBlatt'].map($).find(q=>!q.hidden)||$('eFuss');return e.getBoundingClientRect().top};
 function kameraStellen(v,cam,el=v.el,az=v.az,d=v.d,z=v.ziel){const W=innerWidth,H=innerHeight,o=64,u=eUnten();cam.aspect=W/H;cam.fov=el>88?8:W<H?46:34;cam.setViewOffset(W,H,0,H/2-(o+u)/2,W,H);const c=Math.cos(el*R);cam.up.set(0,1,0);if(el>88)cam.up.set(-Math.sin(az*R),0,-Math.cos(az*R));cam.position.set(z.x+d*c*Math.sin(az*R),z.y+d*Math.sin(el*R),z.z+d*c*Math.cos(az*R));cam.lookAt(z);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 const eAnsicht=()=>EIN&&{vp:EIN.cam.projectionMatrix.clone().multiply(EIN.cam.matrixWorldInverse),welt:BUE.wurzel.matrixWorld,W:innerWidth,H:innerHeight,oben:64,unten:eUnten()};
 function passend(v){ // Ausschnitt so wählen, dass Ecke, beide Maße und Modell zwischen Kopfzeile und Leiste passen
@@ -4489,7 +4537,7 @@ function durchSetzen(b,d){b.durch=d;b.huelle.traverse(o=>{if(o.isMesh)for(const 
 function freierLauf(extra){
   renderer.outputEncoding=THREE.sRGBEncoding;const scene=new THREE.Scene(),plan=new THREE.Group(),b=BUE=buehneBauen(false);scene.environment=umwelt();scene.add(plan);plan.matrixAutoUpdate=false;plan.add(b.wurzel);b.wurzel.visible=false;licht(plan);b.breite=.016;
   const ring=new THREE.Mesh(new THREE.RingGeometry(.05,.066,48).rotateX(-Math.PI/2),flach(0xffcf33,1,false)),punkt=new THREE.Mesh(new THREE.CircleGeometry(.009,20).rotateX(-Math.PI/2),flach(0xffcf33,1,false));ring.renderOrder=punkt.renderOrder=9;const ziel=new THREE.Group();const senk=new THREE.Mesh(new THREE.BoxGeometry(.012,2.4,.012).translate(0,1.2,0),flach(0xffcf33,.9,false));senk.renderOrder=9;ziel.add(ring,punkt,senk);plan.add(ziel);
-  glasSetzen(b,false);durchSetzen(b,false);$('ar').classList.add('frei');$('ar').append($('griffe'),$('blatt'));
+  glasSetzen(b,false);durchSetzen(b,false);$('ar').classList.add('frei');$('ar').append($('griffe'),$('blatt'),$('bewBlatt'));bewKnoepfe();
   return Object.assign({frei:true,modus:'frei',schritt:'ecke',scene,plan,b,zielMarke:ziel,cam:new THREE.PerspectiveCamera(60,1,.05,500),korr:new THREE.Matrix4(),P:[],kante:-1,begonnen:true,weg:0,verd:true,proben:[],hoehen:[],hand:null,fund:null,phi:null,boden0:null},extra);
 }
 function freiNeu(s){Object.assign(s,{schritt:'ecke',proben:[],hand:null,griff:null,fund:null,ziel:null,eckeR:null,phi:null,phiArt:null,boden0:s.bodenTipp?s.boden0:null,tippen:null,nurSehen:false});s.b.wurzel.visible=false;$('fAnsicht').hidden=true;blattZu();anzeigen(s)}
@@ -4572,7 +4620,7 @@ function freiBild(s,zeit,foto,M,Pj){
   s.zuWeit=weit;s.bereit=bereit;if(merk!==s.merk){s.merk=merk;anzeigen(s)}
   s.zielMarke.visible=zielt&&!!p;if(p){const farbe=new THREE.Color(blau?0x38a1ff:s.hand||s.griff||st==='wand'&&s.phiArt==='hand'?0x37e08b:0xffcf33).convertSRGBToLinear(),w=Math.max(.6,Math.hypot(p[0]-s.auge.x,p[1]-s.auge.z)/2.2);s.zielMarke.position.set(p[0],bodenY(s),p[1]);s.zielMarke.children.forEach((o,i)=>{o.material.color.copy(farbe);if(i<2)o.scale.setScalar(w);else{o.visible=st==='ecke';o.scale.set(w,1,w)}})}
   if(s.b.wurzel.visible){const m=s.b.wurzel,r=Math.max(1,Math.hypot(m.position.x-s.auge.x,m.position.z-s.auge.z));s.b.breite=Math.min(.05,Math.max(.01,r*.0045));s.b.stellen()}
-  if(foto)foto(M,Pj);renderer.render(s.scene,s.cam);const q=aAnsicht();if(q)griffeZeichnen(q);
+  bewTakt(zeit);if(foto)foto(M,Pj);renderer.render(s.scene,s.cam);const q=aAnsicht();if(q)griffeZeichnen(q);
   const lp=$('fLupe'),lpAn=!!(zielt&&s.leser&&p&&(s.griff&&s.griff.zieht||zeit<(s.lupeBis||0)));if(lp.hidden===lpAn)lp.hidden=!lpAn;
   try{if(st==='ecke')fangEcke(s,zeit);else if(st==='wand')fangWand(s,zeit);
     if(lpAn&&zeit-(s.lupeZeit||0)>30){s.lupeZeit=zeit;freiLupe(s,lp,p)}
@@ -4622,6 +4670,7 @@ $('fSetzen').onclick=()=>{const s=lauf;if(!s||!s.frei||s.pausiert||!s.auge)retur
 $('fHandy').onclick=()=>{$('fAnsicht').hidden=true;bodenBlatt(true)};$('fZurueck').onclick=$('fNeu').onclick=()=>lauf&&freiNeu(lauf);
 $('f90').onclick=()=>{lageSetzen({dreh:LAGE.dreh+90});blattZeigen()};$('fMehr').onclick=()=>{$('fAnsicht').hidden=!$('fAnsicht').hidden};$('fHoch').onclick=()=>{$('fAnsicht').hidden=true;blattAuf('dz')};
 const sehen=an=>{const s=lauf;s.nurSehen=an;s.b.vorher=an?[s.b.masse,s.b.linien]:s.b.vorher;[s.b.masse,s.b.linien]=an?[false,false]:s.b.vorher;s.b.griffe=!an;$('fAnsicht').hidden=true;blattZu();s.b.stellen();anzeigen(s)};
+$('eBew').onclick=()=>{blattZu();bewBlatt(true)};$('fBew').onclick=()=>{$('fAnsicht').hidden=true;bewBlatt(true)};$('bewZu').onclick=()=>bewBlatt(false);$('bewGrund').onclick=()=>{const X=GLB.bew;X.grund();if(X.arten.length)artWaehlen(X.art0);else bewZeigen()};
 $('fSehen').onclick=()=>sehen(true);$('fBearb').onclick=()=>sehen(false);
 $('fDurch').onclick=()=>{durchSetzen(lauf.b,!lauf.b.durch);anzeigen(lauf)};$('fGlas').onclick=()=>{glasSetzen(lauf.b,!lauf.b.glas);anzeigen(lauf)};$('fLinien').onclick=()=>{lauf.b.linien=lauf.b.linien===false;anzeigen(lauf)};$('fMasse').onclick=()=>{lauf.b.masse=!lauf.b.masse;anzeigen(lauf)};$('fVerd').onclick=()=>{lauf.verd=!lauf.verd;anzeigen(lauf)};
 $('fEnde').onclick=()=>beenden();
