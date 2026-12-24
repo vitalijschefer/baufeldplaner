@@ -62,7 +62,7 @@ header{background:#12365a;color:#fff;padding:10px 14px;display:flex;align-items:
 <span>Entlang der Wand <b id="fuW"></b></span><button data-f="u,-0.05">−</button><button data-f="u,0.05">+</button>
 <span>Von der Wand weg <b id="fvW"></b></span><button data-f="v,-0.05">−</button><button data-f="v,0.05">+</button>
 <span>Drehung <b id="fdW"></b></span><button data-f="dreh,-5">−</button><button data-f="dreh,5">+</button></div>
-<div id="fAnsicht" hidden><div class="reihe"><button id="fDarst" class="w"></button><button id="fLinien" class="w"></button><button id="fVerd" class="w"></button></div><div class="reihe" style="margin-top:8px"><span class="w" style="font-size:14px">Höhe <b id="fzW"></b></span><button data-f="dz,-0.01">−1 cm</button><button data-f="dz,0.01">+1 cm</button></div></div>
+<div id="fAnsicht" hidden><div class="reihe"><button id="fDarst" class="w"></button><button id="fLinien" class="w"></button><button id="fVerd" class="w"></button><button id="fGlas" class="w" hidden></button></div><div class="reihe" style="margin-top:8px"><span class="w" style="font-size:14px">Höhe <b id="fzW"></b></span><button data-f="dz,-0.01">−1 cm</button><button data-f="dz,0.01">+1 cm</button></div></div>
 <div class="reihe"><button id="fSetzen" class="haupt w"></button><button id="fNeu">Ecke neu</button><button id="fAus">Maße</button><button id="fMehr">Ansicht</button></div></div>
 <div class="reihe" id="rSim" hidden><button data-s="l" class="w">↶</button><button data-s="v" class="w">Vor</button><button data-s="z" class="w">Zurück</button><button data-s="r" class="w">↷</button><button data-s="h" class="w">↑</button><button data-s="t" class="w">↓</button></div>
 <div class="reihe" id="rWeiter"><button id="bZurueck" class="w">Letzte löschen</button><button id="bZeigen" class="w">Planung zeigen</button><button id="bMehr" class="w">Ansicht</button><button id="bNach" class="w">Nachpeilen</button><button id="bEnde">Beenden</button></div></div>
@@ -4231,10 +4231,10 @@ async function glbLesen(buf,name){
   if([...(j.buffers||[]),...(j.images||[])].some(e=>e.uri&&!/^data:/.test(e.uri)))throw Error('Die Datei verweist auf weitere Dateien. Bitte als eine GLB mit Texturen exportieren.');
   const g=await new Promise((ok,nein)=>new THREE.GLTFLoader().parse(buf,'',ok,e=>nein(Error('GLB nicht lesbar: '+(e.message||e)))));
   const w=g.scene||g.scenes[0];if(!w)throw Error('Die GLB enthält keine Szene.');w.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(w);if(b.isEmpty())throw Error('Die GLB enthält keine Körper.');
-  let drei=0;const weg=[];w.traverse(o=>{if(o.isLight||o.isCamera)weg.push(o);if(!o.isMesh)return;drei+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;o.frustumCulled=!o.isSkinnedMesh;
-    for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;if(m.metalness>.35)m.metalness=.35;verdeckbar(m)}}); // ohne Spiegelumgebung wären Metalle schwarz; echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
+  let drei=0,glas=false;const weg=[];w.traverse(o=>{if(o.isLight||o.isCamera)weg.push(o);if(!o.isMesh)return;drei+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;o.frustumCulled=!o.isSkinnedMesh;
+    for(const m of [].concat(o.material)){if(m.userData.fertig)continue;m.userData.fertig=true;if(m.transmission>0){m.userData.glas=glas=true;m.visible=false;m.transmission=0;m.transparent=true;m.opacity=Math.max(.35,Math.min(m.opacity,.6));m.depthWrite=false}m.userData.deck=m.opacity;m.userData.trans=m.transparent;if(m.metalness>.35)m.metalness=.35;verdeckbar(m)}}); // ohne Spiegelumgebung wären Metalle schwarz; echtes Glas (Transmission) bräuchte einen zweiten Bilddurchgang und wird zu getöntem Glas
   weg.forEach(o=>o.parent&&o.parent.remove(o));
-  GLB={name,wurzel:w,min:b.min.toArray(),max:b.max.toArray(),mass:b.getSize(new THREE.Vector3()).toArray(),drei};
+  GLB={name,wurzel:w,min:b.min.toArray(),max:b.max.toArray(),mass:b.getSize(new THREE.Vector3()).toArray(),drei,glas};
 }
 const massstab=()=>+$('fEinheit').value;
 function freiInfo(){const f=massstab(),[x,y,z]=GLB.mass.map(v=>v*f),gross=Math.max(x,y,z);$('titel').textContent='Freier Test · '+GLB.name;
@@ -4259,7 +4259,7 @@ function freierLauf(extra){
   const f=massstab(),nul=$('fBezug').value==='null',m=[(GLB.min[0]+GLB.max[0])/2,GLB.min[1],(GLB.min[2]+GLB.max[2])/2];if(nul)m.fill(0);
   const umr=(()=>{const [a,,c]=GLB.min.map((v,i)=>(v-m[i])*f),[b,,d]=GLB.max.map((v,i)=>(v-m[i])*f);return strichG([a,0,c,b,0,c,b,0,c,b,0,d,b,0,d,a,0,d,a,0,d,a,0,c],0xe4003a)})();
   const w=new THREE.Group();w.add(GLB.wurzel);w.scale.setScalar(f);w.position.set(-m[0]*f,-m[1]*f,-m[2]*f);halter.add(w,umr,kreuz);raum.add(wandA,wandB,lot,halter);
-  return Object.assign({frei:true,modus:'frei',schritt:'ecke',scene,plan,ecksystem:raum,halter,ring,faden,hilfen:[wandA,wandB,lot,umr,kreuz],huelle:w,cam:new THREE.PerspectiveCamera(60,1,.05,500),korr:new THREE.Matrix4(),P:[],kante:-1,begonnen:true,weg:0,verd:true,darst:0,linien:true,masse:false,
+  return Object.assign({frei:true,modus:'frei',schritt:'ecke',scene,plan,ecksystem:raum,halter,ring,faden,hilfen:[wandA,wandB,lot,umr,kreuz],huelle:w,cam:new THREE.PerspectiveCamera(60,1,.05,500),korr:new THREE.Matrix4(),P:[],kante:-1,begonnen:true,weg:0,verd:true,darst:0,linien:true,masse:false,glas:false,
     u:zahl('fU',1.5),v:zahl('fV',1.5),dreh:zahl('fDreh',0),dz:0,proben:[],hoehen:[],boden:null,seitenZ:1},extra);
 }
 function freiNeu(s){s.schritt='ecke';s.ecksystem.visible=false;s.proben=[];s.boden=null;s.fest=null;anzeigen(s)}
@@ -4304,6 +4304,7 @@ function freiAnzeigen(s){
   $('lText').textContent=st==='ecke'?(s.eckeFest?'Senkrechte Ecke gefangen. Kreis genau auf den Fußpunkt halten, dann setzen.':'Kreis auf den Punkt halten, an dem beide Wände den Boden treffen.'):st==='wand'?'Kreis möglichst weit von der Ecke auf den Wandfuß halten. Mindestens 60 cm, besser 2 m.':s.masse?'Mit dem Finger verschieben oder Maße einstellen.':'Mit dem Finger verschieben. „Maße an“ stellt die Abstände genau ein.';
   if(m){$('fuW').textContent=de(s.u,2)+' m';$('fvW').textContent=de(s.v,2)+' m';$('fdW').textContent=de(s.dreh)+'°';$('fzW').textContent=de(s.dz*100)+' cm';$('fMehr').textContent=s.mehr?'Weniger':'Ansicht';$('fAus').textContent=s.masse?'Maße aus':'Maße an';
     $('fDarst').textContent=['Modell: Körper','Modell: durchsichtig','Modell: aus'][s.darst];$('fLinien').textContent='Linien '+(s.linien?'an':'aus');$('fVerd').textContent='Verdeckung '+(s.verd?'an':'aus');
+    $('fGlas').hidden=!GLB||!GLB.glas;$('fGlas').textContent='Scheiben '+(s.glas?'an':'aus');s.huelle.traverse(o=>{if(o.isMesh)for(const q of [].concat(o.material))if(q.userData.glas)q.visible=s.glas});
     s.hilfen.forEach(o=>o.visible=s.linien);s.huelle.visible=s.darst<2;const d=s.darst===1;if(s.durch!==d){s.durch=d;s.huelle.traverse(o=>{if(o.isMesh)for(const q of [].concat(o.material)){q.opacity=q.userData.deck*(d?.45:1);q.transparent=d||q.userData.trans;q.needsUpdate=true}})}}
 }
 $('fSetzen').onclick=()=>{const s=lauf;if(!s||!s.frei||s.pausiert)return;
@@ -4314,7 +4315,7 @@ $('fSetzen').onclick=()=>{const s=lauf;if(!s||!s.frei||s.pausiert)return;
   else{[s.u,s.v]=inRaum(s,p);freiLage(s)}
   anzeigen(s)};
 $('fNeu').onclick=()=>lauf&&freiNeu(lauf);$('fMehr').onclick=()=>{lauf.mehr=!lauf.mehr;anzeigen(lauf)};$('fAus').onclick=()=>{lauf.masse=!lauf.masse;anzeigen(lauf)};
-$('fDarst').onclick=()=>{lauf.darst=(lauf.darst+1)%3;anzeigen(lauf)};$('fLinien').onclick=()=>{lauf.linien=!lauf.linien;anzeigen(lauf)};$('fVerd').onclick=()=>{lauf.verd=!lauf.verd;anzeigen(lauf)};
+$('fDarst').onclick=()=>{lauf.darst=(lauf.darst+1)%3;anzeigen(lauf)};$('fGlas').onclick=()=>{lauf.glas=!lauf.glas;anzeigen(lauf)};$('fLinien').onclick=()=>{lauf.linien=!lauf.linien;anzeigen(lauf)};$('fVerd').onclick=()=>{lauf.verd=!lauf.verd;anzeigen(lauf)};
 document.querySelectorAll('[data-f]').forEach(b=>{let t,w,n;const [k,d]=b.dataset.f.split(','),tu=()=>{const s=lauf;if(!s||!s.frei||s.schritt!=='mitte')return aus();const g=n++>25?4:1;s[k]=Math.round((s[k]+d*g)*1000)/1000;if(k==='dreh')s.dreh=((s.dreh+180)%360+360)%360-180;freiLage(s);anzeigen(s)},aus=()=>{clearTimeout(w);clearInterval(t)};
   b.onpointerdown=()=>{aus();n=0;tu();w=setTimeout(()=>t=setInterval(tu,70),350)};for(const e of ['pointerup','pointerleave','pointercancel'])b.addEventListener(e,aus)});
 // Modell mit dem Finger auf dem Boden verschieben
