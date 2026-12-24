@@ -38,7 +38,7 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 #fKarte b{font-size:17px;line-height:1.2;display:block}#fKarte p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#41525f}#fSchritte{display:flex;gap:5px;margin-bottom:5px}#fSchritte span{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:9px;background:#e7edf2;color:#5b6d7c}#fSchritte .jetzt{background:#12365a;color:#fff}#fSchritte .ok{background:#d5f0e0;color:#0c6b3c}#fEnde{font-size:17px;align-self:start}
 #fBild{width:78px}#fBild .boden{fill:#e3e8ec}#fBild .wa{fill:#d3e3f1}#fBild .wb{fill:#f5e4cd}#fBild .la,#fBild .lb{fill:none;stroke-width:3.5;stroke-linecap:round;stroke:none}#fBild circle{fill:#e4003a;opacity:0;transform-box:fill-box;transform-origin:center}#fBild .kiste{opacity:0;fill:#12365a;stroke:#fff}
 [data-schritt=ecke] .p1,[data-schritt=wand] .p2{opacity:1!important;animation:puls 1.3s infinite}[data-schritt=wand] .la,[data-schritt=modell] .la{stroke:#1f6fb5!important}[data-schritt=wand] .lb,[data-schritt=modell] .lb{stroke:#d9780f!important}[data-schritt=modell] .kiste{opacity:1!important}@keyframes puls{50%{transform:scale(1.55)}}
-.frei>#fLupe{position:absolute;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 134px);width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px #0006;background:#000;pointer-events:none}.frei.handy>#fLupe{top:170px}
+.frei>#fLupe{position:absolute;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 134px);width:176px;height:176px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px #0006;background:#000;pointer-events:none}.frei.handy>#fLupe{top:182px}.frei>#fLupe.links{right:auto;left:12px}
 .frei>#fFuss{position:absolute;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));gap:8px;z-index:2}#fWerk{background:#fffffff2;border-radius:18px;padding:7px;box-shadow:0 2px 14px #0004}#fWerk .haupt{background:#12365a;color:#fff}#fAnsicht{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fffffff2;border-radius:16px;padding:8px;box-shadow:0 2px 14px #0004}#fAnsicht button{font-size:13px;padding:8px 4px;border:0;background:#eef3f7}#fAnsicht .gew{background:#12365a;color:#fff}
 #fHilfe{justify-content:space-between}#fHilfe button{min-height:38px;padding:6px 13px;font-size:13.5px;border:0;border-radius:20px;box-shadow:0 2px 8px #0004}#fHilfe .offen{background:#fff0c7;color:#5d4300}#fFein button{min-height:46px;border:0;background:#fffffff0;box-shadow:0 2px 8px #0004;touch-action:none}#fHaupt button{box-shadow:0 2px 12px #0005}#fSimLeiste{background:#fffd;border-radius:12px;padding:4px 4px 4px 12px}#fSimLeiste button{min-height:38px;padding:6px 14px}
 .frei>#fBearb{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);opacity:.85;border-radius:24px;padding:10px 22px;visibility:hidden}.sehen>#fBearb{visibility:visible}.sehen>#fKarte,.sehen>#fFuss,.sehen>#griffe{visibility:hidden!important}.sehen>#griffe *{visibility:hidden}
@@ -67,7 +67,7 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 <div id="unten" hidden><p id="hinweis">Tippe an, wo du stehst. Etwa 5 m genau genügt.</p>
 <div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div>
 <div class="reihe"><button id="losAR" class="haupt w" disabled>Kamera starten</button><button id="losSim" disabled>Probelauf</button></div><p class="leise" id="arHinweis"></p></div>
-<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 16:01</small>
+<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:10px">Fassung 24.12.2026, 16:18</small>
 <p id="laedt" hidden>Modell wird geladen …</p>
 <canvas id="sim" hidden></canvas>
 <div id="einr" hidden>
@@ -4517,7 +4517,7 @@ function suchen(auftrag,fertig){
   if(!SUCHER){let w=null;try{w=new Worker(URL.createObjectURL(new Blob([$('eckeCode').textContent+';onmessage=e=>{const [n,...a]=e.data;let r=null;try{r=ECKE[n](...a)}catch(x){}postMessage(r)}'],{type:'text/javascript'})));w.onerror=()=>{SUCHER.w=null;const f=SUCHER.f;SUCHER.f=null;f&&f(null)};w.onmessage=e=>{const f=SUCHER.f;SUCHER.f=null;f&&f(e.data)}}catch{}SUCHER={w,f:null}}
   if(SUCHER.f)return false;if(SUCHER.w){SUCHER.f=fertig;SUCHER.w.postMessage(auftrag)}else{const [n,...a]=auftrag;fertig(ECKE[n](...a))}return true}
 function fangEcke(s,zeit){
-  if(!s.leser||s.hand||s.griff||zeit-(s.fangZeit||0)<130||SUCHER&&SUCHER.f||s.neigung>-.08||s.neigung<-2.2)return;s.fangZeit=zeit;const a=s.gier,h=s.neigung+.06,d=s.leser.lies(a,h,230,240,240);if(!d)return;const o=[s.auge.x,s.auge.y,s.auge.z];
+  if(!s.leser||s.hand||s.griff||zeit-(s.fangZeit||0)<(s.eckeFest&&s.fund.n>6?260:90)||SUCHER&&SUCHER.f||s.neigung>-.08||s.neigung<-2.2)return;s.fangZeit=zeit;const a=s.gier,h=s.neigung+.06,d=s.leser.lies(a,h,230,240,240);if(!d)return;const o=[s.auge.x,s.auge.y,s.auge.z];
   suchen(['finden',d.slice(0,240*240*4),240,240,230,a,h],r=>{if(lauf!==s||s.schritt!=='ecke'||s.hand)return;const T=s.zeit,k=s.fund;if(!r){if(k)k.fehl++;return}
     const n={o,a:r.a,h:r.h,phi:r.phi},p=fuss(s,n);if(!p)return;const q=k&&T-k.zeit<900?fuss(s,k):null,dw=q?Math.abs(wrap(2*(n.phi-k.phi))/2):9;
     if(q&&Math.hypot(p[0]-q[0],p[1]-q[1])<.12&&dw<6*R){k.L.push(n);if(k.L.length>7)k.L.shift();const m=f=>{const w=k.L.map(f).sort((x,y)=>x-y);return w[w.length>>1]},P=k.L.map(l=>fuss(s,l)).filter(Boolean),mx=P.map(v=>v[0]).sort((x,y)=>x-y)[P.length>>1],mz=P.map(v=>v[1]).sort((x,y)=>x-y)[P.length>>1];Object.assign(k,strahlZu(s,[mx,mz]),{phi:n.phi+m(l=>wrap(l.phi-n.phi)),zeit:T,n:k.n+1,fehl:0})}
@@ -4528,13 +4528,25 @@ function fangWand(s,zeit){ // angezielte Wandlinie auf die sichtbare Bodenkante 
   suchen(['wand',d.slice(0,240*240*4),240,240,230,a,h,e,s.phi],r=>{if(lauf===s&&s.schritt==='wand')s.wandFund=r?{phi:r.phi,zeit:s.zeit}:null});
 }
 
+// Lupe nur beim Stellen von Hand: vergrößertes Kamerabild mit genau den Linien, die gerade gestellt werden
+function freiLupe(s,lp,p){
+  const an={...aAnsicht(),welt:s.plan.matrix},drin=q=>{const b=inBild(an,q[0],bodenY(s),q[1]);return b&&b[0]>45&&b[0]<an.W-45&&b[1]>an.oben+20&&b[1]<an.unten-20?b:null};
+  if(s.schritt==='wand'&&!s.griff&&s.ecke&&s.phi!=null){const c=Math.cos(s.phi),d=Math.sin(s.phi),R2=[[c,d],[-d,c]];if(s.wandName==='A')R2.reverse();let q=null;for(const [x,y] of R2)for(let t=5;t>.25&&!q;t-=.15){const k=[s.ecke[0]+t*x,s.ecke[1]+t*y];if(drin(k))q=k}if(!q){lp.hidden=true;return}p=q}
+  const r=strahlZu(s,p),N=150,feld=.2,f=N/feld,dat=s.leser.lies(r.a,r.h,f,N,N);if(!dat)return;
+  const z=zwischen.frei=zwischen.frei||(()=>{const c=Object.assign(document.createElement('canvas'),{width:N,height:N}),g=c.getContext('2d');return {c,g,im:g.createImageData(N,N)}})();for(let y=0;y<N;y++)z.im.data.set(dat.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);z.g.putImageData(z.im,0,0);
+  const g=lp.getContext('2d'),n=lp.width,k=f*n/N,H=s.auge.y-bodenY(s),ort=q=>{const x=q[0]-s.auge.x,w=q[1]-s.auge.z,v=x*Math.sin(r.a)-w*Math.cos(r.a),u=x*Math.cos(r.a)+w*Math.sin(r.a);return v<.1?null:[n/2+u/v*k,n/2-(-H/v-r.h)*k]};g.fillStyle='#1c2a35';g.fillRect(0,0,n,n);g.drawImage(z.c,0,0,n,n);
+  const zug=(a,b,c)=>{if(!a||!b)return;for(const [w,x] of [[5,'#0006'],[2.5,c]]){g.lineWidth=w;g.strokeStyle=x;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}};
+  if(s.schritt==='ecke'){zug([n/2,0],[n/2,n/2],'#37e08b');zug([n/2-26,n/2],[n/2+26,n/2],'#37e08b')}
+  else if(s.ecke&&s.phi!=null){const e=s.ecke,c=Math.cos(s.phi),d=Math.sin(s.phi),st=(x,y,f)=>{let v=null,w=null;for(let t=0;t<=8;t+=.1){const q=ort([e[0]+t*x,e[1]+t*y]);if(q){v=v||q;w=q}else if(v)break}zug(v,w,f)};st(-d,c,FA);st(c,d,FB);const o=ort(e);if(o)zug(o,[o[0],o[1]-n],'#37e08b')}
+  const b=inBild(an,p[0],bodenY(s),p[1]);if(b)lp.classList.toggle('links',b[0]>innerWidth/2)
+}
 const zielPunkt=s=>s.hand?fuss(s,s.hand):s.eckeFest?fuss(s,s.fund):fuss(s,strahlJetzt(s));
 const aAnsicht=()=>{const s=lauf;if(!s||!s.frei||!s.vp||s.pausiert)return null;return {vp:s.vp,welt:s.b.wurzel.matrixWorld,W:innerWidth,H:innerHeight,oben:s.nurSehen?0:$('fKarte').getBoundingClientRect().bottom+4,unten:s.nurSehen?innerHeight:($('blatt').hidden?$('fFuss'):$('blatt')).getBoundingClientRect().top-4,schieben:s.schritt==='modell'&&!s.nurSehen,namen:s.schritt!=='modell'}};
 function freiBild(s,zeit,foto,M,Pj){
   s.plan.matrix.copy(s.korr);s.plan.matrixWorldNeedsUpdate=true;const st=s.schritt,zielt=st!=='modell';let p=null,blau=false;
   if(s.griff)griffZiehen(s);
   if(st==='ecke'){
-    s.eckeFest=!s.hand&&!!s.fund&&s.fund.n>=3&&zeit-s.fund.zeit<900;p=zielPunkt(s);blau=s.eckeFest;
+    s.eckeFest=!s.hand&&!!s.fund&&s.fund.n>=2&&zeit-s.fund.zeit<900;p=zielPunkt(s);blau=s.eckeFest;
     if(!s.hand&&!blau){s.proben.push({...strahlJetzt(s),zeit});while(zeit-s.proben[0].zeit>450)s.proben.shift()}
     s.eckeR=blau?s.fund:null;s.phi=blau?s.fund.phi:null;if(blau)lageRechnen(s);else s.b.wurzel.visible=false;
   }else if(st==='wand'){
@@ -4547,9 +4559,9 @@ function freiBild(s,zeit,foto,M,Pj){
   s.zielMarke.visible=zielt&&!!p;if(p){const farbe=new THREE.Color(blau?0x38a1ff:s.hand||s.griff||st==='wand'&&s.phiArt==='hand'?0x37e08b:0xffcf33).convertSRGBToLinear(),w=Math.max(.6,Math.hypot(p[0]-s.auge.x,p[1]-s.auge.z)/2.2);s.zielMarke.position.set(p[0],bodenY(s),p[1]);s.zielMarke.children.forEach((o,i)=>{o.material.color.copy(farbe);if(i<2)o.scale.setScalar(w);else{o.visible=st==='ecke';o.scale.set(w,1,w)}})}
   if(s.b.wurzel.visible){const m=s.b.wurzel,r=Math.max(1,Math.hypot(m.position.x-s.auge.x,m.position.z-s.auge.z));s.b.breite=Math.min(.05,Math.max(.01,r*.0045));s.b.stellen()}
   if(foto)foto(M,Pj);renderer.render(s.scene,s.cam);const q=aAnsicht();if(q)griffeZeichnen(q);
-  const lp=$('fLupe');lp.hidden=!(zielt&&s.leser&&p);
+  const lp=$('fLupe'),lpAn=!!(zielt&&s.leser&&p&&(s.griff&&s.griff.zieht||zeit<(s.lupeBis||0)));if(lp.hidden===lpAn)lp.hidden=!lpAn;
   try{if(st==='ecke')fangEcke(s,zeit);else if(st==='wand')fangWand(s,zeit);
-    if(!lp.hidden&&zeit-(s.lupeZeit||0)>60){s.lupeZeit=zeit;const r=strahlZu(s,p),c=blau?'#38a1ff':s.hand||s.griff?'#37e08b':'#ffcf33';s.linie={a:r.a,h:r.h,gefangen:blau};lupeMalen(s,lp,r.a,.16,150);s.linie=null;const g=lp.getContext('2d');g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(110,150);g.lineTo(190,150);g.stroke();lp.classList.toggle('fest',blau)}
+    if(lpAn&&zeit-(s.lupeZeit||0)>30){s.lupeZeit=zeit;freiLupe(s,lp,p)}
   }catch(e){console.warn('Lupe',e);s.linie=null;s.leser.weg();s.leser=null;s.ohneBild=true}
 }
 
@@ -4565,9 +4577,9 @@ $('ar').addEventListener('pointerdown',e=>{const s=lauf;if(!s||!s.frei||s.pausie
   s.griff={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,ecke:s.schritt==='wand'&&nah(s.ecke,50)};e.preventDefault();e.stopImmediatePropagation()});
 $('ar').addEventListener('pointermove',e=>{const s=lauf,g=s&&s.griff;if(!g||g.id!==e.pointerId)return;g.x=e.clientX;g.y=e.clientY;if(Math.hypot(g.x-g.x0,g.y-g.y0)>7)g.zieht=true});
 for(const n of ['pointerup','pointercancel'])$('ar').addEventListener(n,e=>{const s=lauf,g=s&&s.griff;if(!g||g.id!==e.pointerId)return;if(n==='pointerup'&&!g.zieht&&s.schritt!=='modell'){const r=strahl(s,g.x,g.y);if(r)handSetzen(s,strahlJetzt(s,r.a,r.h))}s.griff=null;navigator.vibrate?.(12);anzeigen(s)});
-document.querySelectorAll('[data-fein]').forEach(b=>{let w,t;const tu=()=>{const s=lauf;if(!s||!s.frei||!s.auge||s.pausiert)return;const k=b.dataset.fein;
+document.querySelectorAll('[data-fein]').forEach(b=>{let w,t;const tu=()=>{const s=lauf;if(!s||!s.frei||!s.auge||s.pausiert)return;const k=b.dataset.fein;s.lupeBis=(s.zeit||0)+2500;
     if(s.schritt==='ecke'){if(!s.hand){const p=zielPunkt(s);if(!p)return;s.hand=strahlZu(s,p)}const n={...s.hand};if(k==='l')n.a-=.0015;if(k==='r')n.a+=.0015;if(k==='h')n.h+=.0015;if(k==='t')n.h-=.0015;if(fuss(s,n))s.hand=n}
-    else if(s.schritt==='wand'&&s.phi!=null){s.phiArt='hand';s.wandP=null;s.phi+=k==='l'?-.0025:.0025;lageRechnen(s)}},aus=()=>{clearTimeout(w);clearInterval(t)};
+    else if(s.schritt==='wand'&&s.phi!=null){s.phiArt='hand';s.phi+=k==='l'?-.0025:.0025;{const m=s.wandP||[s.ecke[0]+Math.cos(s.phi),s.ecke[1]+Math.sin(s.phi)],l=Math.hypot(m[0]-s.ecke[0],m[1]-s.ecke[1]),A=s.wandP&&s.wandName==='A';s.wandP=[s.ecke[0]+l*(A?-Math.sin(s.phi):Math.cos(s.phi)),s.ecke[1]+l*(A?Math.cos(s.phi):Math.sin(s.phi))]}lageRechnen(s)}},aus=()=>{clearTimeout(w);clearInterval(t)};
   b.onpointerdown=()=>{aus();tu();w=setTimeout(()=>t=setInterval(tu,50),300)};for(const n of ['pointerup','pointerleave','pointercancel'])b.addEventListener(n,aus)});
 $('fAuto').onclick=()=>{const s=lauf;s.hand=null;s.fund=null;if(s.schritt==='wand'){s.phi=null;s.phiArt=null;s.wandP=null}anzeigen(s)};
 $('fBoden').onclick=()=>blattAuf('handy');
