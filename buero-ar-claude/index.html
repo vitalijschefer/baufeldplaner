@@ -72,22 +72,38 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 #leiste{position:relative;background:#12365aee;border-radius:12px;padding:10px;display:grid;gap:8px}#leiste b{font-size:16px}#leiste p{margin:0;font-size:14px;color:#dbe6ef}
 #ar .haupt{background:#e4003a;border-color:#e4003a}
 #leiste button{padding:8px 10px;font-size:14px}
+/* Vorlage A: eine Leiste, wenig Fläche, Bild frei */
+.sy{width:44px;min-height:44px;height:44px;padding:0;display:grid;place-items:center;flex:none;border:0;background:#eef3f7;border-radius:12px}.sy svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{padding:max(0px,env(safe-area-inset-top)) 12px 0;min-height:46px;gap:6px;font-size:16px}header .sy{background:none;color:#fff;margin-left:-8px}header:not(:has(.sy:not([hidden]))){padding-left:14px}
+#gps,#auPass{position:absolute;right:12px;left:auto;top:auto;width:42px;height:42px;min-height:42px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0004}#gps{bottom:28px}#auPass{bottom:78px}
+#unten{border-radius:18px 18px 0 0;margin-top:-16px;position:relative;z-index:2;box-shadow:0 -3px 14px #12365a22;gap:9px}
+#hinweis{font-size:14px;color:#41525f}#hinweis.warn{color:#a3001f}#aufName{font-size:16px}#unten .gross,#losReihe button:not(.sy){min-height:46px;font-size:15.5px;border-radius:12px}#losReihe #losFrei:not(.haupt){border:0;background:#eef3f7;padding:0 12px;flex:0 1 auto}#aufTausch,#modellDazu{border:0;background:#eef3f7;border-radius:12px;min-height:44px}
+#einst summary{display:none}#einst:not([open]){display:none}#einstAn[aria-expanded=true]{background:#12365a;color:#fff}
+#ar #oben{align-items:center}#ar #bEnde{background:#0c2338b8;color:#fff;border-radius:50%;align-self:flex-start}#stand{flex:0 1 auto;margin-right:auto;align-self:flex-start;background:#0c2338b8;border-radius:22px;padding:5px 14px 6px 12px;font-size:12px;line-height:1.3;min-height:44px;display:grid;align-content:center}#stand b{font-size:14px}#stand.gut,#stand.mittel,#stand.schlecht{border-left:0;padding-left:26px;position:relative}#stand:before{content:'';position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#ff5a5f}#stand.gut:before{background:#2fbf71}#stand.mittel:before{background:#f2b705}
+#mini{width:92px;height:92px;border-radius:50%}#lupe{width:116px;height:116px;border-radius:50%}
+#ar:not(.frei){padding-left:0;padding-right:0;padding-bottom:0}#ar:not(.frei) :is(#oben,#lupe){margin-left:10px;margin-right:10px}
+#leiste{background:#fff;color:#12365a;border-radius:18px 18px 0 0;padding:8px 10px max(10px,env(safe-area-inset-bottom)) 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;box-shadow:0 -3px 14px #0003}#leiste .reihe{display:contents}#leiste .reihe[hidden]{display:none!important}
+#lTexte{flex:1 1 130px;min-width:0}#leiste b{display:block;font-size:15px;line-height:1.25}#leiste p{color:#4a5c6b;font-size:13px;line-height:1.3}#leiste button:not(.sy){border:0;background:#eef3f7;border-radius:12px;min-height:44px;font-size:14.5px;padding:8px 13px}#leiste button.haupt.haupt:not(.sy){background:#e4003a;color:#fff;padding:8px 18px}#leiste .an{background:#12365a!important;color:#fff!important}
+#ar.zeigt #lTitel.still{display:none}#ar.peilt #lTexte{flex-basis:100%}#ar.peilt #bZurueck{order:-1}#ar.peilt #lTexte{order:-2}#ar.peilt #bAndere{margin-right:auto}#rSim .w,#rSim button{flex:none}
+#leiste :is(#rSicht,#rHoehe):not([hidden]){display:flex;flex:1 0 100%;order:-3}#ar #leiste .haupt{min-height:44px;font-size:15px}
+#leiste #rSim:not([hidden]){display:flex;position:absolute;right:10px;bottom:calc(100% + 10px);gap:6px}#leiste #rSim button{background:#0c2338b8;color:#fff;border-radius:22px;padding:6px 12px;font-size:13px;min-width:44px;flex:none}
+.frei>#fKarte{grid-template-columns:52px 1fr 40px;gap:9px;padding:6px 6px 7px 9px;border-radius:14px}#fBild{width:52px}#fKarte b{font-size:15px}#fKarte p{font-size:13px;margin-top:0;line-height:1.25}#fSchritte{margin-bottom:2px;gap:4px}#fSchritte span{font-size:11px;padding:0 7px}#fEnde{width:40px;height:40px;min-height:40px;border:0;background:#eef3f7}.frei>#fLupe{width:132px;height:132px;top:calc(max(10px,env(safe-area-inset-top)) + 100px)}.frei.handy>#fLupe{top:146px}
+#ar.frei .gross,#einr .gross{min-height:46px;font-size:15px;border-radius:12px}.werk button{padding:7px 2px 6px;font-size:12px}.knopfleiste .werk button svg,#fWerk button svg{width:22px;height:22px;margin-bottom:2px}#fWerk{padding:5px;border-radius:15px}
 </style></head><body>
-<header><b id="titel">Baufeldplaner · Vor Ort</b><button id="neuDatei" hidden>Anderes Paket</button><button id="zuPlaner" hidden>Zurück zum Planer</button></header>
+<header><button id="zuPlaner" class="sy" aria-label="Zurück zum Planer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="titel">Baufeldplaner · Vor Ort</b><button id="neuDatei" hidden>Anderes Paket</button></header>
 <div id="start"><h2 id="startTitel" style="margin:0">Planung vor Ort ansehen</h2><button id="hierLos" class="haupt gross" style="flex:none;padding:0 22px" hidden>3D-Modell hier im Gelände zeigen</button><p id="paketText">Vor-Ort-Paket aus dem Baufeldplaner öffnen. Die Datei bleibt auf diesem Gerät.</p>
 <label id="paketWahl" class="datei haupt" style="color:#fff;font-size:17px;padding:15px 22px">Paket öffnen<input id="datei" type="file" hidden></label><label class="datei" style="padding:15px 22px"><span id="glbText">Freier Test: GLB öffnen</span><input id="glbDatei" type="file" hidden></label><p class="leise">Ohne Projekt, auch im Gebäude: Raumecke festlegen und Modell platzieren.</p><p class="warn" id="fehler" hidden></p>
 <p class="leise">Prototyp. Nur zum Zeigen und Abstimmen, nicht zum Abstecken und nicht für Sicherheitsabstände.</p></div>
-<div id="karte" hidden><canvas id="plan"></canvas><button id="gps">Mein Standort</button><button id="auPass" aria-label="Alles zeigen">Alles zeigen</button></div>
+<div id="karte" hidden><canvas id="plan"></canvas><button id="auPass" class="sy" aria-label="Alles zeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="gps" class="sy" aria-label="Mein Standort"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 <div id="unten" hidden><p id="spurText" class="melde" hidden></p>
 <div id="modellWahl" hidden><div class="reihe"><b class="w" style="font-size:18px">Welches 3D-Modell?</b><button id="mwZu" class="rund" aria-label="Schließen" hidden>✕</button></div>
 <div id="mwListe"></div><label class="datei haupt gross">GLB vom Handy wählen<input id="auDatei" type="file" hidden></label><p class="warn" id="fehler2" hidden></p></div>
-<div id="aufReihe" class="reihe" hidden><button id="aufInfo" class="w" aria-label="Größe ändern"><b id="aufName"></b><small id="aufMass"></small></button><button id="auf90">90°</button><button id="aufTausch">Tauschen</button></div>
+<div id="aufReihe" class="reihe" hidden><button id="aufInfo" class="w" aria-label="Größe ändern"><b id="aufName"></b><small id="aufMass"></small></button><button id="auf90" class="sy" aria-label="Um 90° drehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button><button id="aufTausch">Tauschen</button></div>
 <div id="aufGroesse" class="reihe" hidden><label class="w" for="aufLaenge" id="aufGrund">Länge (m)</label><input type="text" id="aufLaenge" inputmode="decimal" style="width:96px"></div>
 <p id="hinweis"></p>
-<div class="reihe" id="losReihe"><button id="losAR" class="haupt gross w" disabled>Kamera starten</button><button id="losSim" class="gross" disabled>Probelauf</button><button id="losFrei" class="haupt gross w" hidden>Frei vor mich stellen</button></div>
+<div class="reihe" id="losReihe"><button id="losAR" class="haupt gross w" disabled>Kamera starten</button><button id="losSim" class="gross" disabled>Probelauf</button><button id="losFrei" class="haupt gross w" hidden>Frei vor mich stellen</button><button id="einstAn" class="sy" aria-label="Einstellungen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
 <button id="modellDazu" hidden>3D-Modell dazustellen</button>
-<details id="einst"><summary>Einstellungen</summary><div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div><p class="leise" id="arHinweis"></p></details></div>
-<small id="stand0" style="display:block;text-align:center;color:#5b6d7c;padding:4px;font-size:11px">Fassung 25.12.2026, 13:46</small>
+<details id="einst"><summary>Einstellungen</summary><div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div><p class="leise" id="arHinweis"></p><small id="stand0" class="leise">Fassung 26.12.2026, 19:12</small></details></div>
 <p id="laedt" hidden>Modell wird geladen …</p>
 <canvas id="sim" hidden></canvas>
 <div id="einr" hidden>
@@ -104,15 +120,15 @@ svg{display:block}.rund{width:44px;height:44px;min-height:44px;padding:0;border-
 </div>
 <div id="bewBlatt" class="blatt" hidden><div class="bkopf"><b id="bewTitel"></b><button id="bewGrund">Zurücksetzen</button><button id="bewZu" class="fertig">Fertig</button></div><div id="bewListe"></div></div>
 <div id="ar" hidden><canvas id="ziel"></canvas>
-<div id="oben"><div id="stand"><b id="sTitel"></b><span id="sText"></span></div><canvas id="mini" width="264" height="264"></canvas></div>
+<div id="oben"><button id="bEnde" class="sy" aria-label="Kamera beenden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="stand"><b id="sTitel"></b><span id="sText"></span></div><canvas id="mini" width="264" height="264"></canvas></div>
 <div style="flex:1;min-height:0"><canvas id="lupe" width="300" height="300" hidden></canvas></div>
-<div id="leiste"><b id="lTitel"></b><p id="lText"></p>
-<div class="reihe" id="rPeil"><button id="bAndere" class="w">Andere Kante</button><button id="bSetzen" class="haupt w">Setzen</button></div>
+<div id="leiste"><div id="lTexte"><b id="lTitel"></b><p id="lText"></p></div>
+<div class="reihe" id="rPeil"><button id="bAndere">Andere</button><button id="bSetzen" class="haupt">Setzen</button></div>
 <div class="reihe" id="rSicht" hidden><button id="bModell" class="w">Modell</button><button id="bUmriss" class="w">Umrisse</button><button id="bVerd" class="w">Verdeckung</button></div>
-<div class="reihe" id="rAuf" hidden><button id="bDrehL" class="w">↺ 15°</button><button id="bDrehR" class="w">↻ 15°</button></div>
+<div class="reihe" id="rAuf" hidden><button id="bDrehL" class="sy" aria-label="15° nach links drehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 3v5h5"/></svg></button><button id="bDrehR" class="sy" aria-label="15° nach rechts drehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button></div>
 <div class="reihe" id="rHoehe" hidden><button id="bTief" class="w">Höhe −5 cm</button><button id="bHoch" class="w">Höhe +5 cm</button></div>
 <div class="reihe" id="rSim" hidden><button data-s="l" class="w">↶</button><button data-s="v" class="w">Vor</button><button data-s="z" class="w">Zurück</button><button data-s="r" class="w">↷</button></div>
-<div class="reihe" id="rWeiter"><button id="bZurueck" class="w">Letzte löschen</button><button id="bZeigen" class="w">Planung zeigen</button><button id="bMehr" class="w">Ansicht</button><button id="bNach" class="w">Nachpeilen</button><button id="bEnde">Beenden</button></div></div>
+<div class="reihe" id="rWeiter"><button id="bZurueck">Letzte löschen</button><button id="bZeigen">Zeigen</button><button id="bNach" class="sy" aria-label="Nachpeilen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button><button id="bMehr" class="sy" aria-label="Ansicht" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></div>
 <div id="fKarte" class="karte nurfrei"><svg id="fBild" viewBox="0 0 96 84" aria-hidden="true"><path class="boden" d="M48 40 10 60l38 20 38-20z"/><path class="wa" d="M48 6v34L10 60V26z"/><path class="wb" d="M48 6v34l38 20V26z"/><path class="la" d="M48 40 10 60"/><path class="lb" d="M48 40l38 20"/><g class="kiste"><path d="M48 50l14 7-14 7-14-7z"/><path d="M34 57v-9l14-7 14 7v9l-14 7z"/></g><circle class="p1" cx="48" cy="40" r="5"/><circle class="p2" cx="18" cy="56" r="5"/><circle class="p2" cx="78" cy="56" r="5"/></svg>
 <div class="w"><div id="fSchritte"><span id="fs1">1 Ecke</span><span id="fs2">2 Wand</span><span id="fs3">3 Modell</span></div><b id="fTitel"></b><p id="fText"></p></div><button id="fEnde" class="rund" aria-label="Kamera beenden">✕</button></div>
 <canvas id="fLupe" class="nurfrei" width="300" height="300" hidden></canvas>
@@ -4098,7 +4114,7 @@ function standortSetzen(p){gpsLauf++;$('losFrei').hidden=true;
   if(z!==z){h.textContent='Der Punkt liegt außerhalb des Geländes im Paket.';return}
   if(PK.gebaeude.some(g=>!g.ersetzt&&ST.inRing(p,g.ring))){h.textContent='Der Punkt liegt in einem Gebäude. Bitte daneben tippen.';return}
   S0=p;const n=moeglich(p);h.className=n<4?'warn':'';
-  h.textContent=n>=4?(AUF?'Modell an seinen Platz ziehen, am Griff drehen. Der blaue Punkt bist du.':'Der blaue Punkt bist du. Stimmt er nicht, richtig antippen.'):n>=3?'Nur 3 Gebäudekanten in Sicht: Die Lage wird grob.':'Hier sind zu wenige Gebäude in Sicht, um genau einzumessen. Du kannst das Modell frei vor dich stellen.';
+  h.textContent=n>=4?(AUF?'Modell ziehen, am Griff drehen. Du bist der blaue Punkt.':'Der blaue Punkt bist du. Stimmt er nicht, richtig antippen.'):n>=3?'Nur 3 Gebäudekanten in Sicht: Die Lage wird grob.':'Hier sind zu wenige Gebäude in Sicht, um genau einzumessen. Du kannst das Modell frei vor dich stellen.';
   $('losFrei').hidden=!AUF&&n>=3;$('losFrei').classList.toggle('haupt',n<3);$('losFrei').textContent=n<3?'Frei vor mich stellen':'Ohne Einmessen';$('losAR').hidden=!arDa||n<3;$('losSim').hidden=n<3;leisteZeigen();
   $('losAR').disabled=!arDa||n<3;$('losSim').disabled=n<3;planZeichnen();
 }
@@ -4163,24 +4179,24 @@ function naechste(s){
 function anzeigen(s){
   if(s.frei)return freiAnzeigen(s);
   const n=s.P.length,peil=s.modus==='peilen',f=s.fit,st=$('stand');
-  $('rPeil').hidden=$('bZurueck').hidden=!peil;$('rSicht').hidden=$('rHoehe').hidden=peil||!s.mehr;$('bMehr').hidden=$('bNach').hidden=peil;$('bMehr').textContent=s.mehr?'Weniger':'Ansicht';$('rSim').hidden=!s.sim;
-  $('bZurueck').textContent=s.nach?'Abbrechen':f&&!f.passt&&f.verdacht>=0?`Kante ${f.verdacht+1} löschen`:'Letzte löschen';$('bZurueck').disabled=!n;$('bZeigen').disabled=!f||n<3||s.nach;$('bZeigen').hidden=s.nach||!peil;
+  $('rPeil').hidden=$('bZurueck').hidden=!peil;$('rSicht').hidden=$('rHoehe').hidden=peil||!s.mehr;$('bMehr').hidden=$('bNach').hidden=peil;$('bMehr').classList.toggle('an',!!s.mehr);$('bMehr').setAttribute('aria-expanded',!!s.mehr);$('ar').classList.toggle('peilt',peil);$('ar').classList.toggle('zeigt',!peil);$('rSim').hidden=!s.sim;
+  {const b=$('bZurueck'),t=s.nach?'Abbrechen':f&&!f.passt&&f.verdacht>=0?`Kante ${f.verdacht+1} löschen`:'',sy=!t;b.setAttribute('aria-label',t||'Letzte löschen');if(sy)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg>';else b.textContent=t;b.classList.toggle('sy',sy)}$('bZurueck').disabled=!n;$('bZeigen').disabled=!f||n<3||s.nach;$('bZeigen').hidden=s.nach||!peil;
   $('rAuf').hidden=peil||!s.auf;$('bNach').hidden=peil||s.ohneKanten;
   if(s.ohneKanten){st.className='mittel';$('sTitel').textContent='Frei aufgestellt';$('sText').textContent='Nicht eingemessen, nur zum Ansehen.'}
   else if(f&&n>=3){const cm=s.abw=Math.hypot(ST.fehlerBei(f,s.ziel),peil?0:1.85*ST.wandern(s.weg))*100,schlecht=!f.passt||f.mehrdeutig;st.className=schlecht||cm>100?'schlecht':cm>50||n<4?'mittel':'gut';
-    $('sTitel').textContent=schlecht?(f.mehrdeutig?'Standort nicht eindeutig':'Kanten passen nicht zusammen'):'Erwartet: ± '+de(Math.ceil(cm/5)*5)+' cm am Modell';
+    $('sTitel').textContent=schlecht?(f.mehrdeutig?'Standort nicht eindeutig':'Kanten passen nicht zusammen'):'Lage auf ± '+de(Math.ceil(cm/5)*5)+' cm';
     $('sText').textContent=!f.passt?(f.verdacht>=0?`Kante ${f.verdacht+1} ist vermutlich falsch gesetzt.`:'Eine Kante ist vermutlich falsch. Letzte löschen und neu peilen.'):n<4?'Noch ohne Kontrolle. Eine vierte Kante prüft das Ergebnis.':`${n} Kanten, geprüft`+(s.weg>.5?` · ${de(s.weg)} m gegangen`:'');
     $('bZeigen').disabled=s.nach||schlecht}
-  else{st.className='schlecht';$('sTitel').textContent=`${n} von mindestens 4 Kanten`;$('sText').textContent=n?'Am Ort bleiben, nur drehen.':'Am Ort bleiben. Kanten möglichst rundum anpeilen.'}
-  if(peil){const k=s.kante;if(k<0){$('lTitel').textContent='Keine weitere geeignete Kante';$('lText').textContent=n>=3?'„Planung zeigen“ wählen.':'Beenden und einen anderen Standort wählen.'}
+  else{st.className='schlecht';$('sTitel').textContent=`${n} von 4 Kanten`;$('sText').textContent=n?'Am Ort bleiben, nur drehen.':'Am Ort bleiben. Kanten möglichst rundum anpeilen.'}
+  if(peil){const k=s.kante;if(k<0){$('lTitel').textContent='Keine weitere geeignete Kante';$('lText').textContent=n>=3?'„Zeigen“ wählen.':'Beenden und einen anderen Standort wählen.'}
     else{const L=Math.hypot(K[k].p[0]-s.S[0],K[k].p[1]-s.S[1]);$('lTitel').textContent=`${s.nach?'Nachpeilen':'Kante '+(n+1)}: ${ST.lageText(k,K,s.sicht,s.S)}, ${de(L)} m entfernt`;
       const l=s.linie;$('lText').textContent=l?l.gefangen?'Gefangen. Stimmt die Linie? Dann „Setzen“.':l.art==='tipp'?'Hier ist keine klare Kante. Lupe antippen und Linie fein ausrichten.':'Von Hand ausgerichtet. Zum Verfeinern die Lupe antippen.'
         :s.ohneBild?'Kein Kamerabild für den Kantenfang. Kante antippen und Linie ziehen.':'Handy auf diese Hauskante richten. Sie wird von selbst gefangen.'}
     $('bSetzen').disabled=$('bSetzen2').disabled=!s.linie||k<0;$('bAndere').disabled=k<0}
-  else{const u=s.weg>25;$('lTitel').textContent=u?'Bitte nachpeilen':'Planung am Standort';$('lText').textContent=u?`Nach ${de(s.weg)} m Weg kann sich die Lage verschieben.`:s.auf?'Modell mit dem Finger schieben, mit zwei Fingern drehen.':'Umrisse der Gebäude müssen auf den echten Kanten liegen.';
+  else{const u=s.weg>25;$('lTitel').classList.toggle('still',!u);$('bNach').classList.toggle('an',u);$('lTitel').textContent=u?'Bitte nachpeilen':'Planung am Standort';$('lText').textContent=u?`Nach ${de(s.weg)} m Weg kann sich die Lage verschieben.`:s.auf?'Ein Finger schiebt, zwei Finger drehen.':'Umrisse der Gebäude müssen auf den echten Kanten liegen.';
     $('bModell').textContent=['Modell: Körper','Modell: Kontur','Modell: aus'][s.darst];$('bUmriss').textContent='Umrisse '+(s.umriss?'an':'aus');$('bVerd').textContent='Verdeckung '+(s.verd?'an':'aus')}
   s.plan.visible=!!f&&!peil||!!f&&n>=3&&f.passt&&!f.mehrdeutig;s.modell.visible=!peil&&s.darst===0;s.kontur.visible=!peil&&s.darst===1;s.umrisse.visible=peil||s.umriss;s.blende.visible=s.verd&&!peil;
-  if(peil){const reif=!$('bZeigen').disabled&&n>=4;$('bZeigen').hidden=s.nach||$('bZeigen').disabled;$('bZurueck').hidden=!n;$('bZeigen').classList.toggle('haupt',reif);$('bSetzen').classList.toggle('haupt',!reif||!!s.linie)}
+  if(peil){const reif=!$('bZeigen').disabled&&n>=4;$('bZeigen').hidden=s.nach||$('bZeigen').disabled;$('bZurueck').hidden=!n;$('bZeigen').classList.toggle('haupt',reif);$('bSetzen').hidden=reif&&!s.linie;$('bSetzen').classList.toggle('haupt',!reif||!!s.linie)}
   grossText(s);
 }
 function planLage(s){ // Plan in die Raumverfolgung setzen; Höhe: Gelände am Standort + Haltehöhe = Augenhöhe bei der ersten Peilung
@@ -4274,6 +4290,7 @@ $('bKarteZu').onclick=()=>$('kGross').hidden=true;
 function grosseKarte(s){if($('kGross').hidden)return;const peil=s.modus==='peilen',da=s.P.map(q=>q.k);karteMalen($('gKarte'),s.kSicht,{S:lage(s),blick:s.fit?s.gier+s.fit.th:null,kante:peil?s.kante:-1,gesetzt:da,waehlbar:peil?s.sicht.filter(k=>!da.includes(k)):[],px:devicePixelRatio||1})}
 kartenGeste($('gKarte'),()=>lauf&&lauf.kSicht,()=>lauf&&grosseKarte(lauf),(p,v)=>{const s=lauf;if(!s||s.modus!=='peilen')return;let b=-1,w=28*(devicePixelRatio||1)/v.k;const da=s.P.map(q=>q.k);
   for(const k of s.sicht){if(!s.nach&&da.includes(k))continue;const d=Math.hypot(K[k].p[0]-p[0],K[k].p[1]-p[1]);if(d<w){w=d;b=k}}if(b>=0){s.kante=b;s.linie=null;s.kandidat=null;$('kGross').hidden=true;anzeigen(s)}});
+$('einstAn').onclick=()=>{const o=$('einst').open=!$('einst').open;$('einstAn').setAttribute('aria-expanded',o);requestAnimationFrame(planZeichnen)};
 $('bMehr').onclick=()=>{lauf.mehr=!lauf.mehr;anzeigen(lauf)};
 $('ar').addEventListener('pointercancel',()=>zug=null);
 $('ar').addEventListener('beforexrselect',e=>e.preventDefault());
@@ -4314,7 +4331,7 @@ function bild(s,zeit,ansicht,zeichneFoto){
   if(an&&zeit-(s.lupeZeit||0)>60){s.lupeZeit=zeit;lupeMalen(s,lp,l.a,.10,150);lp.classList.toggle('fest',l.gefangen);
     if(gr){let m=winkelZu(s,s.mitte);if(Math.abs(wrap(l.a-m))>FELD[s.feld]*.42){s.mitte=l.q.slice();m=l.a}lupeMalen(s,$('gLupe'),m,FELD[s.feld],320);$('gLupe').classList.toggle('fest',l.gefangen)}}
   linienMalen(s);miniMalen(s,zeit);
-  if(s.sprung&&zeit-s.sprung<4000&&s.modus==='zeigen')$('lTitel').textContent='Verfolgung gesprungen: Umrisse prüfen';
+  if(s.sprung&&zeit-s.sprung<4000&&s.modus==='zeigen')$('lTitel').classList.remove('still'),$('lTitel').textContent='Verfolgung gesprungen: Umrisse prüfen';
 }
 let renderer=null;
 function rendererNeu(){if(!renderer){renderer=new THREE.WebGLRenderer({canvas:$('sim'),antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.autoClear=false;$('sim').addEventListener('webglcontextlost',()=>{if(lauf)lauf.fehler='Dem Handy ist der Grafikspeicher ausgegangen. Andere Apps schließen oder ein kleineres Modell nehmen.';beenden()})}return renderer}
