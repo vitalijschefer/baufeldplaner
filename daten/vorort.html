@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>Baufeldplaner · Vor Ort</title>
+<title>Baufeldplaner · AR</title>
 <style>
 *{box-sizing:border-box}:root{font:16px/1.4 "Segoe UI",system-ui,sans-serif;color:#1b2a38;background:#f4f6f8}
 body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}[hidden]{display:none!important}
@@ -90,8 +90,8 @@ header{padding:max(0px,env(safe-area-inset-top)) 12px 0;min-height:46px;gap:6px;
 .frei>#fKarte{grid-template-columns:52px 1fr 40px;gap:9px;padding:6px 6px 7px 9px;border-radius:14px}#fBild{width:52px}#fKarte b{font-size:15px}#fKarte p{font-size:13px;margin-top:0;line-height:1.25}#fSchritte{margin-bottom:2px;gap:4px}#fSchritte span{font-size:11px;padding:0 7px}#fEnde{width:40px;height:40px;min-height:40px;border:0;background:#eef3f7}.frei>#fLupe{width:132px;height:132px;top:calc(max(10px,env(safe-area-inset-top)) + 100px)}.frei.handy>#fLupe{top:146px}
 #ar.frei .gross,#einr .gross{min-height:46px;font-size:15px;border-radius:12px}.werk button{padding:7px 2px 6px;font-size:12px}.knopfleiste .werk button svg,#fWerk button svg{width:22px;height:22px;margin-bottom:2px}#fWerk{padding:5px;border-radius:15px}
 </style></head><body>
-<header><button id="zuPlaner" class="sy" aria-label="Zurück zum Planer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="titel">Baufeldplaner · Vor Ort</b><button id="neuDatei" hidden>Anderes Paket</button></header>
-<div id="start"><h2 id="startTitel" style="margin:0">Planung vor Ort ansehen</h2><button id="hierLos" class="haupt gross" style="flex:none;padding:0 22px" hidden>3D-Modell hier im Gelände zeigen</button><p id="paketText">Vor-Ort-Paket aus dem Baufeldplaner öffnen. Die Datei bleibt auf diesem Gerät.</p>
+<header><button id="zuPlaner" class="sy" aria-label="Zurück zum Planer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="titel">Baufeldplaner · AR</b><button id="neuDatei" hidden>Anderes Paket</button></header>
+<div id="start"><h2 id="startTitel" style="margin:0">Planung in AR ansehen</h2><button id="hierLos" class="haupt gross" style="flex:none;padding:0 22px" hidden>3D-Modell hier im Gelände zeigen</button><p id="paketText">AR-Paket aus dem Baufeldplaner öffnen. Die Datei bleibt auf diesem Gerät.</p>
 <label id="paketWahl" class="datei haupt" style="color:#fff;font-size:17px;padding:15px 22px">Paket öffnen<input id="datei" type="file" hidden></label><label class="datei" style="padding:15px 22px"><span id="glbText">Freier Test: GLB öffnen</span><input id="glbDatei" type="file" hidden></label><p class="leise">Ohne Projekt, auch im Gebäude: Raumecke festlegen und Modell platzieren.</p><p class="warn" id="fehler" hidden></p>
 <p class="leise">Prototyp. Nur zum Zeigen und Abstimmen, nicht zum Abstecken und nicht für Sicherheitsabstände.</p></div>
 <div id="karte" hidden><canvas id="plan"></canvas><button id="auPass" class="sy" aria-label="Alles zeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="gps" class="sy" aria-label="Mein Standort"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
@@ -103,7 +103,7 @@ header{padding:max(0px,env(safe-area-inset-top)) 12px 0;min-height:46px;gap:6px;
 <p id="hinweis"></p>
 <div class="reihe" id="losReihe"><button id="losAR" class="haupt gross w" disabled>Kamera starten</button><button id="losSim" class="gross" disabled>Probelauf</button><button id="losFrei" class="haupt gross w" hidden>Frei vor mich stellen</button><button id="einstAn" class="sy" aria-label="Einstellungen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
 <button id="modellDazu" hidden>3D-Modell dazustellen</button>
-<details id="einst"><summary>Einstellungen</summary><div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div><p class="leise" id="arHinweis"></p><small id="stand0" class="leise">Fassung 28.12.2026, 17:03</small></details></div>
+<details id="einst"><summary>Einstellungen</summary><div class="reihe"><label class="w" for="hoehe">Handy über Boden (m)</label><input type="text" id="hoehe" inputmode="decimal" value="1,55"></div><p class="leise" id="arHinweis"></p><small id="stand0" class="leise">Fassung 29.12.2026, 18:37</small></details></div>
 <p id="laedt" hidden>Modell wird geladen …</p>
 <canvas id="sim" hidden></canvas>
 <div id="einr" hidden>
@@ -4047,22 +4047,22 @@ const handhoehe=()=>{const v=parseFloat($('hoehe').value.replace(',','.'));retur
 async function paketLesen(buf){
   let t;const u=new Uint8Array(buf);
   if(u[0]===0x1f&&u[1]===0x8b)t=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();else t=new TextDecoder().decode(u);
-  let p;try{p=JSON.parse(t)}catch{throw Error('Die Datei ist kein Vor-Ort-Paket.')}
-  if(p.format!=='nesseler-vorort')throw Error(p.format==='nesseler-gelaendedaten'?'Das ist die Projektdatei. Hier wird das Vor-Ort-Paket (.vorort) gebraucht.':'Die Datei ist kein Vor-Ort-Paket.');
+  let p;try{p=JSON.parse(t)}catch{throw Error('Die Datei ist kein AR-Paket.')}
+  if(p.format!=='nesseler-vorort')throw Error(p.format==='nesseler-gelaendedaten'?'Das ist die Projektdatei. Hier wird das AR-Paket (.vorort) gebraucht.':'Die Datei ist kein AR-Paket.');
   if(p.version>1)throw Error('Das Paket stammt aus einer neueren Version.');
   paketNehmen(p);
 }
 function paketNehmen(p,mitStandort){
   p.dgm.h=roh(p.dgm.z,Int32Array);PK=p;K=ST.kantenAus(p.gebaeude);S0=null;planSicht=null;luftbild=null;AUF=null;
   if(p.bild){const i=new Image();i.onload=()=>{luftbild=i;planZeichnen()};i.src=p.bild}
-  $('titel').textContent='Vor Ort · '+p.name;$('start').hidden=true;$('karte').hidden=$('unten').hidden=false;$('neuDatei').hidden=EINGEBETTET;$('losAR').disabled=$('losSim').disabled=true;
+  $('titel').textContent='AR · '+p.name;$('start').hidden=true;$('karte').hidden=$('unten').hidden=false;$('neuDatei').hidden=EINGEBETTET;$('losAR').disabled=$('losSim').disabled=true;
   $('hinweis').textContent='Tippe an, wo du ungefähr stehst.';$('hinweis').className='';leisteZeigen();planZeichnen();if(!mitStandort)$('gps').onclick();
 }
 async function dateiGewaehlt(e){const f=e.target.files[0];e.target.value='';if(!f)return;$('fehler').hidden=true;try{await paketLesen(await f.arrayBuffer())}catch(x){$('start').hidden=false;$('karte').hidden=$('unten').hidden=true;$('fehler').hidden=false;$('fehler').textContent=x.message}}
 // Im Baufeldplaner (Reiter VR) läuft die App in einem Rahmen: Paket kommt direkt, statt „Anderes Paket“ geht es zurück zum Planer
 let EINGEBETTET=false;
 function eingebettet({paket,zu,standort}){EINGEBETTET=true;$('zuPlaner').hidden=false;$('zuPlaner').onclick=()=>{if(!lauf)zu()};
-  if(paket){paketNehmen(paket,!!standort);if(standort)standortSetzen(freiNahe(ausGrad(...standort)));if(S0){planSicht={m:S0.slice(),k:$('plan').width/70};planZeichnen()}}else{$('paketWahl').hidden=$('paketText').hidden=true;$('startTitel').textContent='3D-Modell im Raum zeigen';$('glbText').textContent='GLB öffnen';$('titel').textContent='Baufeldplaner · VR'}}
+  if(paket){paketNehmen(paket,!!standort);if(standort)standortSetzen(freiNahe(ausGrad(...standort)));if(S0){planSicht={m:S0.slice(),k:$('plan').width/70};planZeichnen()}}else{$('paketWahl').hidden=$('paketText').hidden=true;$('startTitel').textContent='3D-Modell im Raum zeigen';$('glbText').textContent='GLB öffnen';$('titel').textContent='Baufeldplaner · AR'}}
 $('datei').onchange=dateiGewaehlt;$('neuDatei').onclick=()=>$('datei').click();
 
 // ── KARTE ──
@@ -4944,7 +4944,7 @@ function ohneKantenBeginn(s){s.P=[{k:-1,e:augeXY(s),h:s.auge.y,a:0,weg:0}];s.fit
 $('losFrei').onclick=()=>{if(!S0||lauf)return;if(arDa)arStart(freiStehend);else probelauf(freiStehend)};
 
 // ── ÜBERGABE AUS DEM PLANER ──
-async function vomPlaner(){VOM_PLANER=true;try{MODELLE.liste=await vHol('modelle')||[];const q=await vHol('paket');if(!q)throw Error('Kein Projekt übergeben. Bitte im Baufeldplaner „VR“ öffnen.');
+async function vomPlaner(){VOM_PLANER=true;try{MODELLE.liste=await vHol('modelle')||[];const q=await vHol('paket');if(!q)throw Error('Kein Projekt übergeben. Bitte im Baufeldplaner „AR“ öffnen.');
     eingebettet({paket:q.paket,standort:q.standort,zu(){location.href='../#vorort'}});if(spurAlt)standMeldung('Das Handy hat die App beendet bei: '+spurAlt+'. Du kannst hier weitermachen.')}
   catch(e){$('fehler').hidden=false;$('fehler').textContent=e.message}}
 const standMeldung=t=>{$('spurText').hidden=!t;$('spurText').textContent=t};
